@@ -1,0 +1,11 @@
+# Temporary visual QA renders & heavy deep-scroll intermediate captures
+_qa/
+qa-out/
+styles/captures/*-deep/*.png
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

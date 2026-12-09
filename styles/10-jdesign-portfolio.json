@@ -1,0 +1,75 @@
+{
+  "id": "10-jdesign-portfolio",
+  "name": "暗墨衬线叠卡展陈（JDesign）",
+  "enName": "Midnight Serif Stacked Deck",
+  "bestFor": ["高端设计师作品集", "品牌案例展陈站", "创意机构官网", "杂志感产品发布页"],
+  "inspiration": ["https://jdesign-portfolio-deploy.vercel.app/", "Awwwards Editorial Deck", "High-Contrast Chinese Serif Noir"],
+  "summary": "纯黑剧场底色（#000000）、午夜暗紫墨叠层展卡（#0D0B14 + 底部三层物理堆叠投影）、高张力中文粗宋体排版（Source Han Serif / 宋体）与极具辨识度的荧光酸绿矩形行动块（#BFEE16，4px 微锐角 + 右上角斜箭头），自带高级美术馆画册与交互电影感。",
+  "extractedFrom": {
+    "url": "https://jdesign-portfolio-deploy.vercel.app/",
+    "capturedAt": "2026-12-08",
+    "mode": "dark",
+    "refined": true,
+    "heroCtaSample": {
+      "text": "探索我的设计 / 了解更多",
+      "bg": "#BFEE16",
+      "ink": "#0D0B14",
+      "radius": "4px"
+    }
+  },
+  "tokens": {
+    "--ut-bg-canvas": "#000000",
+    "--ut-bg-surface": "#0D0B14",
+    "--ut-bg-elevated": "#13111C",
+    "--ut-bg-inverted": "#FFFFFF",
+    "--ut-ink-primary": "#F7F6FA",
+    "--ut-ink-secondary": "#A8A6B3",
+    "--ut-ink-muted": "#72707E",
+    "--ut-ink-on-inverted": "#0D0B14",
+    "--ut-border-subtle": "rgba(255, 255, 255, 0.12)",
+    "--ut-border-strong": "rgba(255, 255, 255, 0.24)",
+    "--ut-accent": "#BFEE16",
+    "--ut-accent-hover": "#D4FF38",
+    "--ut-accent-soft": "rgba(191, 238, 22, 0.14)",
+    "--ut-accent-ink": "#0D0B14",
+    "--ut-danger": "#FF3B4E",
+    "--ut-success": "#BFEE16",
+    "--ut-radius-card": "10px",
+    "--ut-radius-control": "4px",
+    "--ut-radius-pill": "4px",
+    "--ut-border-width": "1px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "0 10px 0 -4px #1E1D26, 0 20px 0 -9px #2E2D38, 0 28px 64px rgba(0, 0, 0, 0.72)",
+    "--ut-shadow-control": "none",
+    "--ut-shadow-control-active": "none",
+    "--ut-press-y": "1px",
+    "--ut-grain-opacity": "0.025",
+    "--ut-grid-pattern": "none",
+    "--ut-grid-size": "24px 24px",
+    "--ut-backdrop-blur": "10px",
+    "--ut-font-display": "\"Source Han Serif SC\", \"Noto Serif CJK SC\", \"Songti SC\", \"STSong\", \"SimSun\", Georgia, serif",
+    "--ut-font-body": "\"Source Han Serif SC\", \"Noto Serif CJK SC\", \"Songti SC\", \"STSong\", \"SimSun\", Georgia, serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "700",
+    "--ut-display-tracking": "-0.02em",
+    "--ut-ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "--ut-duration": "220ms"
+  },
+  "layoutGrammar": [
+    "全黑剧场式滚动叙事：首屏可采用居中圆角视窗开场（Cinema Aperture），滚入主体后切换为全宽叠层展卡（Stacked Deck）",
+    "单张全宽展卡内部采用「左标题栏 + 中上主视觉窗 + 右下编辑说明与行动块」的非对称博物馆铭牌构图，拒绝居中堆砌",
+    "展卡底部带 2~3 层逐级内收的灰色叠卡边缘投影，营造实体画册/牌组层叠翻阅的物理纵深",
+    "信息分隔全部使用极细 1px 水平细线（rgba(255,255,255,0.12)）与左右两端对齐元数据（如 UI/UX/Motion ←→ 视觉&动效）"
+  ],
+  "signatureMoves": [
+    "全站标题与正文罕见地统一采用高辨识中文衬线体（思源宋体/宋体），在暗黑背景下瞬间拉开与常规黑体科技站的代差",
+    "核心行动按钮做成偏高、偏宽的荧光酸绿矩形块（#BFEE16，4px 微锐圆角），文字沉底居左、极细斜箭头 ↗ 钉在右上角",
+    "黑白极暗底色与唯一电光酸绿形成刀锋般视觉对比，不掺杂任何第三种彩色"
+  ],
+  "forbidden": [
+    "禁止把中文衬线体换成默认 PingFang / 微软雅黑，否则立刻丧失出版物/艺术展灵魂",
+    "禁止在暗黑卡片上叠加柔和霓虹发光或紫色渐变背景",
+    "禁止把标志性的宽矩形酸绿行动块改回普通小圆角胶囊按钮"
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "url": "https://jdesign-portfolio-deploy.vercel.app/",
+  "capturedAt": "2026-12-08T15:16:35.352Z",
+  "structure": {
+    "title": "J'Design | 视觉即语言",
+    "scrollHeight": 9295,
+    "viewportH": 900,
+    "sticky": [
+      {
+        "tag": "DIV",
+        "top": "auto",
+        "h": 677,
+        "text": " 回到顶部 视觉即语言 。 J'Design 是独立视觉设计工作室。专注于品牌识别、数字体验与创意视觉设计，为具有前瞻思"
+      }
+    ],
+    "fixed": [
+      {
+        "tag": "HEADER",
+        "w": 1320,
+        "h": 68,
+        "text": ""
+      },
+      {
+        "tag": "DIV",
+        "w": 320,
+        "h": 68,
+        "text": ""
+      }
+    ],
+    "headings": [
+      {
+        "tag": "H2",
+        "size": "55.008px",
+        "weight": "700",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "移动端UX设计"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "鲸融数字交易所"
+      },
+      {
+        "tag": "H2",
+        "size": "55.008px",
+        "weight": "700",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "桌面端UX设计 桌面端交易所设计"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "鲸控桌面端交易所"
+      },
+      {
+        "tag": "H2",
+        "size": "55.008px",
+        "weight": "700",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "高端芯片设计 高精尖芯片，万款设计供选择"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "高端三维芯片视觉"
+      },
+      {
+        "tag": "H2",
+        "size": "55.008px",
+        "weight": "700",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "游戏角色设计 灵动的游戏角色"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "APEX角色设计"
+      },
+      {
+        "tag": "H2",
+        "size": "48px",
+        "weight": "700",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "AIGC DESIGN 最先进的设计趋势"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "AIGC设计一站式"
+      },
+      {
+        "tag": "H2",
+        "size": "70px",
+        "weight": "700",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "每一个项目，都是一次深度对话。"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "700",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "倾听与发现"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "概念与策略"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "设计与迭代"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "落地与交付"
+      },
+      {
+        "tag": "H2",
+        "size": "70px",
+        "weight": "500",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "好的设计 从一次对话开始。"
+      },
+      {
+        "tag": "H3",
+        "size": "36px",
+        "weight": "700",
+        "font": "\"JDesign Serif SC\", \"Source Han Serif SC\", \"Noto S",
+        "text": "视觉即语言 。"
+      }
+    ],
+    "interactive": [
+      {
+        "tag": "A",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "radius": "0px",
+        "w": 207,
+        "h": 56
+      },
+      {
+        "tag": "BUTTON",
+        "text": "探索 我的设计",
+        "bg": "rgb(191, 238, 22)",
+        "color": "rgb(13, 11, 20)",
+        "radius": "4px",
+        "w": 154,
+        "h": 56
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "radius": "0px",
+        "w": 56,
+        "h": 56
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "radius": "0px",
+        "w": 56,
+        "h": 56
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "radius": "0px",
+        "w": 56,
+        "h": 56
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "radius": "0px",
+        "w": 56,
+        "h": 56
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(0, 0, 0)",
+        "radius": "0px",
+        "w": 56,
+        "h": 56
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "w": 682,
+        "h": 584
+      },
+      {
+        "tag": "A",
+        "text": "了解更多",
+        "bg": "rgb(191, 238, 22)",
+        "color": "rgb(13, 11, 20)",
+        "radius": "4px",
+        "w": 171,
+        "h": 56
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "w": 668,
+        "h": 572
+      },
+      {
+        "tag": "A",
+        "text": "了解更多",
+        "bg": "rgb(191, 238, 22)",
+        "color": "rgb(13, 11, 20)",
+        "radius": "4px",
+        "w": 168,
+        "h": 55
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "w": 654,
+        "h": 561
+      },
+      {
+        "tag": "A",
+        "text": "了解更多",
+        "bg": "rgb(191, 238, 22)",
+        "color": "rgb(13, 11, 20)",
+        "radius": "4px",
+        "w": 164,
+        "h": 54
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "w": 641,
+        "h": 549
+      },
+      {
+        "tag": "A",
+        "text": "了解更多",
+        "bg": "rgb(191, 238, 22)",
+        "color": "rgb(13, 11, 20)",
+        "radius": "4px",
+        "w": 161,
+        "h": 53
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "w": 627,
+        "h": 537
+      },
+      {
+        "tag": "A",
+        "text": "了解更多",
+        "bg": "rgb(191, 238, 22)",
+        "color": "rgb(13, 11, 20)",
+        "radius": "4px",
+        "w": 157,
+        "h": 52
+      },
+      {
+        "tag": "A",
+        "text": "了解更多",
+        "bg": "rgb(191, 238, 22)",
+        "color": "rgb(13, 11, 20)",
+        "radius": "4px",
+        "w": 474,
+        "h": 56
+      },
+      {
+        "tag": "A",
+        "text": "联系我们",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(191, 238, 22)",
+        "radius": "0px",
+        "w": 71,
+        "h": 26
+      },
+      {
+        "tag": "A",
+        "text": "发送 邮件",
+        "bg": "rgb(191, 238, 22)",
+        "color": "rgb(13, 11, 20)",
+        "radius": "4px",
+        "w": 165,
+        "h": 56
+      },
+      {
+        "tag": "A",
+        "text": " 回到顶部",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(166, 168, 169)",
+        "radius": "0px",
+        "w": 80,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "text": "品牌识别",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "w": 64,
+        "h": 23
+      },
+      {
+        "tag": "A",
+        "text": "网页设计",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "w": 64,
+        "h": 23
+      },
+      {
+        "tag": "A",
+        "text": "包装设计",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "w": 64,
+        "h": 23
+      }
+    ]
+  },
+  "shots": [
+    "D:\\ui-taste-vault\\styles\\captures\\jdesign-deep\\scroll-1-y672.png",
+    "D:\\ui-taste-vault\\styles\\captures\\jdesign-deep\\scroll-2-y2099.png",
+    "D:\\ui-taste-vault\\styles\\captures\\jdesign-deep\\scroll-3-y3778.png",
+    "D:\\ui-taste-vault\\styles\\captures\\jdesign-deep\\scroll-4-y5709.png",
+    "D:\\ui-taste-vault\\styles\\captures\\jdesign-deep\\scroll-5-y7556.png"
+  ]
+}

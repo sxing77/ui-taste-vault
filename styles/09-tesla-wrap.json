@@ -1,0 +1,78 @@
+{
+  "id": "09-tesla-wrap",
+  "name": "暗曜展台工业极简（Tesla Wrap）",
+  "enName": "Obsidian Showroom Studio",
+  "bestFor": ["3D/视觉展示工具站", "作品画廊与素材库", "高转化独立产品站", "暗黑极速工作台"],
+  "inspiration": ["https://tesla-wrap.design/zh", "Automotive Dark Showroom", "Vercel / Linear Monochrome"],
+  "summary": "纯黑暗曜影棚底色（#0A0A0A）、三级精密深灰表面（#171717 / #262626）、1px 极淡冷白描边与高反差瓷白主按钮（#FAFAFA）；已剔除源站季节性圣诞装饰，完整保留极速、克制、高对比的暗房展台质感，并以暖琥珀金（#FFD230）作为精品精选唯一点缀。",
+  "extractedFrom": {
+    "url": "https://tesla-wrap.design/zh",
+    "capturedAt": "2026-12-08",
+    "mode": "dark",
+    "refined": true,
+    "rootVars": {
+      "--background": "rgb(10, 10, 10)",
+      "--foreground": "rgb(250, 250, 250)",
+      "--card": "rgb(23, 23, 23)",
+      "--secondary": "rgb(38, 38, 38)",
+      "--border": "rgba(245, 255, 255, 0.1)",
+      "--radius": "10px"
+    }
+  },
+  "tokens": {
+    "--ut-bg-canvas": "#0A0A0A",
+    "--ut-bg-surface": "#141416",
+    "--ut-bg-elevated": "#171719",
+    "--ut-bg-inverted": "#FAFAFA",
+    "--ut-ink-primary": "#FAFAFA",
+    "--ut-ink-secondary": "#A1A1AA",
+    "--ut-ink-muted": "#71717A",
+    "--ut-ink-on-inverted": "#0A0A0A",
+    "--ut-border-subtle": "rgba(255, 255, 255, 0.10)",
+    "--ut-border-strong": "rgba(255, 255, 255, 0.20)",
+    "--ut-accent": "#FAFAFA",
+    "--ut-accent-hover": "#E4E4E7",
+    "--ut-accent-soft": "rgba(255, 210, 48, 0.13)",
+    "--ut-accent-ink": "#0A0A0A",
+    "--ut-accent-gold": "#FFD230",
+    "--ut-danger": "#E82127",
+    "--ut-success": "#22C55E",
+    "--ut-radius-card": "12px",
+    "--ut-radius-control": "10px",
+    "--ut-radius-pill": "999px",
+    "--ut-border-width": "1px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px rgba(0, 0, 0, 0.48)",
+    "--ut-shadow-control": "0 1px 2px rgba(0, 0, 0, 0.45)",
+    "--ut-shadow-control-active": "none",
+    "--ut-press-y": "1px",
+    "--ut-grain-opacity": "0.02",
+    "--ut-grid-pattern": "radial-gradient(680px circle at 72% 28%, rgba(255, 255, 255, 0.045), transparent 62%), radial-gradient(460px circle at 22% 85%, rgba(255, 210, 48, 0.055), transparent 60%)",
+    "--ut-grid-size": "100% 100%",
+    "--ut-backdrop-blur": "14px",
+    "--ut-font-display": "Inter, \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "--ut-font-body": "Inter, \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "800",
+    "--ut-display-tracking": "-0.03em",
+    "--ut-ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "--ut-duration": "150ms"
+  },
+  "layoutGrammar": [
+    "极薄单行磨砂顶栏（height ~56px）：左侧极简徽标 + 3~4 个低饱和文字导航，右侧用唯一瓷白实心主按钮（#FAFAFA）+ 弱化描边次按钮收口，零臃肿感",
+    "首屏采用非对称 45/55 展台构图：左侧极简微胶囊 Kicker + 粗黑超大中文标题 + 克制短描述 + 一实一虚双按钮；右侧留给无边框沉浸式主视觉/3D 交互舞台（仅靠极淡径向影棚光托底）",
+    "二屏精品横排画廊：5 列高密度暗调展台卡，每张卡片内置暗灰影棚地面渐变（#161618 -> #2A2A2E）与 1px 极细金边（精品专属 #FFD230/45%），突出主体作品而非卡片边框",
+    "三屏检索过滤矩阵：标题左置 + 圆角暗色搜索框右置，下方单行胶囊筛选标签（1px 细边、不滥用彩色底）+ 透明棋盘格/影棚底素材瀑布网格"
+  ],
+  "signatureMoves": [
+    "主行动按钮坚持高反差纯白底黑字（#FAFAFA / #0A0A0A），次按钮用纯黑底 1px 细白线，形成极强视觉锚点",
+    "整站克制黑白灰为主基调，仅在“精品/付费/皇冠”高价值锚点释放唯一一抹暖琥珀金（#FFD230）",
+    "展示作品图自身自带色彩张力，UI 容器严格退后当“黑色美术馆墙壁”，绝不抢戏"
+  ],
+  "forbidden": [
+    "严禁复制源站的特斯拉品牌元素、季节性圣诞树/飘雪装饰与原站涂装素材",
+    "禁止在暗黑底上滥用青紫/粉紫霓虹渐变或粗重发光外框",
+    "禁止把筛选标签和次要按钮做成五颜六色的彩虹胶囊"
+  ]
+}

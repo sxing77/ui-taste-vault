@@ -1,0 +1,63 @@
+{
+  "id": "04-velour-sculpture",
+  "name": "雕塑光影与胶片暗曜",
+  "enName": "Velour Spatial Sculpture",
+  "bestFor": ["AI 产品官网", "先锋品牌站", "个人作品集", "创意工作室"],
+  "inspiration": ["Awwwards SOTD", "Stripe Press", "Apple Spatial Craft"],
+  "summary": "暗曜天鹅绒底色、3.5% 真实胶片噪点、纤细衬线与现代无衬线对撞、香槟金低饱和追光边线与轻盈悬浮胶囊顶栏。",
+  "tokens": {
+    "--ut-bg-canvas": "#0A0B0E",
+    "--ut-bg-surface": "#12141A",
+    "--ut-bg-elevated": "#181B23",
+    "--ut-bg-inverted": "#F2EFE9",
+    "--ut-ink-primary": "#F2EFE9",
+    "--ut-ink-secondary": "#A5A29B",
+    "--ut-ink-muted": "#72706B",
+    "--ut-ink-on-inverted": "#0A0B0E",
+    "--ut-border-subtle": "rgba(255, 255, 255, 0.09)",
+    "--ut-border-strong": "rgba(230, 199, 156, 0.42)",
+    "--ut-accent": "#E6C79C",
+    "--ut-accent-hover": "#F3DFC1",
+    "--ut-accent-soft": "rgba(230, 199, 156, 0.14)",
+    "--ut-accent-ink": "#0A0B0E",
+    "--ut-danger": "#E55353",
+    "--ut-success": "#4ADE80",
+    "--ut-radius-card": "20px",
+    "--ut-radius-control": "999px",
+    "--ut-radius-pill": "999px",
+    "--ut-border-width": "1px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "0 24px 64px rgba(0, 0, 0, 0.42)",
+    "--ut-shadow-control": "0 8px 24px rgba(0, 0, 0, 0.28)",
+    "--ut-shadow-control-active": "0 2px 8px rgba(0, 0, 0, 0.3)",
+    "--ut-press-y": "1px",
+    "--ut-grain-opacity": "0.04",
+    "--ut-grid-pattern": "radial-gradient(600px circle at 18% 12%, rgba(230,199,156,0.12), transparent 65%)",
+    "--ut-grid-size": "100% 100%",
+    "--ut-backdrop-blur": "18px",
+    "--ut-font-display": "\"Georgia\", \"Songti SC\", \"STSong\", serif",
+    "--ut-font-body": "\"PingFang SC\", \"Helvetica Neue\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "400",
+    "--ut-display-tracking": "-0.025em",
+    "--ut-ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "--ut-duration": "240ms"
+  },
+  "layoutGrammar": [
+    "顶部使用居中的极轻磨砂玻璃悬浮胶囊，杜绝臃肿全宽导航条和笨重登录按钮",
+    "首屏用非对称左右叙事：左侧巨幅轻字重衬线标题（关键词斜体香槟金），右侧克制短文案与单个胶囊行动钮",
+    "下方采用不对称主从展台布局（左大交互雕塑区 + 右双叠叙事卡），坚决不做等宽三列特性格",
+    "全局叠加 3.5% SVG feTurbulence 胶片颗粒消除数码塑料感"
+  ],
+  "signatureMoves": [
+    "卡片悬停时鼠标追踪 1px 香槟金微光晕",
+    "大面积留白 + 超低饱和环境光斑营造空气纵深感",
+    "支持一键无缝切换暗曜/暖金胶片/建筑暖白空间氛围"
+  ],
+  "forbidden": [
+    "禁止使用高饱和青紫霓虹光污染",
+    "禁止在卡片里塞满过多标签和彩色小图标",
+    "禁止字重过粗破坏纤细雕塑气质"
+  ]
+}

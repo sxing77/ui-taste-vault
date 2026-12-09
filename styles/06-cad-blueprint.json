@@ -1,0 +1,60 @@
+{
+  "id": "06-cad-blueprint",
+  "name": "建筑蓝图 CAD 工程图纸",
+  "enName": "Architectural CAD Blueprint",
+  "bestFor": ["技术文档站", "API/架构工具站", "AI 评测导航", "工程作品集"],
+  "inspiration": ["Architectural Blueprints", "NASA Technical Manuals", "Linear Engineering Specs"],
+  "summary": "深钴工程蓝图底色、精密白线坐标网格、十字准星角标与制图尺寸标注线，让工具与技术内容散发极强专业权威感。",
+  "tokens": {
+    "--ut-bg-canvas": "#0E3473",
+    "--ut-bg-surface": "#123D85",
+    "--ut-bg-elevated": "#174899",
+    "--ut-bg-inverted": "#F2F7FF",
+    "--ut-ink-primary": "#F2F7FF",
+    "--ut-ink-secondary": "#B9D1FA",
+    "--ut-ink-muted": "#7EA6E8",
+    "--ut-ink-on-inverted": "#0E3473",
+    "--ut-border-subtle": "rgba(242, 247, 255, 0.24)",
+    "--ut-border-strong": "rgba(242, 247, 255, 0.82)",
+    "--ut-accent": "#FFE066",
+    "--ut-accent-hover": "#FFF0A6",
+    "--ut-accent-soft": "rgba(255, 224, 102, 0.16)",
+    "--ut-accent-ink": "#0E3473",
+    "--ut-danger": "#FF6B6B",
+    "--ut-success": "#5CE1E6",
+    "--ut-radius-card": "0px",
+    "--ut-radius-control": "2px",
+    "--ut-radius-pill": "2px",
+    "--ut-border-width": "1px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "none",
+    "--ut-shadow-control": "3px 3px 0 rgba(5, 19, 46, 0.45)",
+    "--ut-shadow-control-active": "1px 1px 0 rgba(5, 19, 46, 0.45)",
+    "--ut-press-y": "1px",
+    "--ut-grain-opacity": "0.02",
+    "--ut-grid-pattern": "linear-gradient(rgba(242,247,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(242,247,255,0.09) 1px, transparent 1px)",
+    "--ut-grid-size": "32px 32px",
+    "--ut-backdrop-blur": "0px",
+    "--ut-font-display": "\"Space Grotesk\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-body": "\"PingFang SC\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "700",
+    "--ut-display-tracking": "0.01em",
+    "--ut-ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "--ut-duration": "150ms"
+  },
+  "layoutGrammar": [
+    "全页铺设 32px 工程坐标细线，容器四角标配制图十字准星（+）与图纸图签栏（DWG NO. / SCALE 1:1）",
+    "用虚线标注箭头与标尺刻度串联模块关系，形成建筑施工图般的精密结构",
+    "用唯一高明度工程黄（#FFE066）标记关键行动点与选中状态"
+  ],
+  "signatureMoves": [
+    "右侧或底部配标准工程图签框（作者/版本/比例/日期）",
+    "图形与示意图全部采用 1.5px 白色线框 + 斜线填充（hatch pattern）"
+  ],
+  "forbidden": [
+    "禁止放照片级写实阴影与大圆角柔和按钮",
+    "禁止使用超过 2 种高饱和色破坏蓝图纯粹感"
+  ]
+}

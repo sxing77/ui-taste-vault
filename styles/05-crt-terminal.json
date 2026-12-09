@@ -1,0 +1,62 @@
+{
+  "id": "05-crt-terminal",
+  "name": "复古磷光 CRT 终端",
+  "enName": "Phosphor CRT Terminal",
+  "bestFor": ["极客工具站", "开发者 CLI 门户", "AI 监控仪表台", "安全/数据站"],
+  "inspiration": ["IBM 3270 / VT100", "Fallout Pip-Boy", "Poolsuite / Retro OS"],
+  "summary": "深墨黑荧光管底色、极克制的琥珀金或磷光绿单色字符体系、ASCII 线框分隔与极客命令行节奏，零花哨装饰但辨识度炸裂。",
+  "tokens": {
+    "--ut-bg-canvas": "#0B0D0B",
+    "--ut-bg-surface": "#111611",
+    "--ut-bg-elevated": "#161E16",
+    "--ut-bg-inverted": "#FFB000",
+    "--ut-ink-primary": "#F3D38C",
+    "--ut-ink-secondary": "#A79468",
+    "--ut-ink-muted": "#665E47",
+    "--ut-ink-on-inverted": "#0B0D0B",
+    "--ut-border-subtle": "rgba(255, 176, 0, 0.22)",
+    "--ut-border-strong": "#FFB000",
+    "--ut-accent": "#FFB000",
+    "--ut-accent-hover": "#FFD166",
+    "--ut-accent-soft": "rgba(255, 176, 0, 0.14)",
+    "--ut-accent-ink": "#0B0D0B",
+    "--ut-danger": "#FF4D4D",
+    "--ut-success": "#33FF66",
+    "--ut-radius-card": "0px",
+    "--ut-radius-control": "0px",
+    "--ut-radius-pill": "0px",
+    "--ut-border-width": "1px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "0 0 0 1px rgba(255, 176, 0, 0.12)",
+    "--ut-shadow-control": "none",
+    "--ut-shadow-control-active": "none",
+    "--ut-press-y": "1px",
+    "--ut-grain-opacity": "0.03",
+    "--ut-grid-pattern": "repeating-linear-gradient(0deg, rgba(255,176,0,0.03) 0px, rgba(255,176,0,0.03) 1px, transparent 1px, transparent 3px)",
+    "--ut-grid-size": "100% 3px",
+    "--ut-backdrop-blur": "0px",
+    "--ut-font-display": "\"JetBrains Mono\", Consolas, \"PingFang SC\", monospace",
+    "--ut-font-body": "\"JetBrains Mono\", Consolas, \"PingFang SC\", monospace",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "700",
+    "--ut-display-tracking": "0.02em",
+    "--ut-ease": "steps(4)",
+    "--ut-duration": "120ms"
+  },
+  "layoutGrammar": [
+    "全页使用等宽字符网格与双线/单线终端窗口框（┌─ TITLE ─┐），像操作系统 TUI 界面",
+    "顶部用命令行状态行（SYS.OK | MEM 42% | 快捷键帮助），摒弃传统网站头部",
+    "内容按分屏窗格排布（Pane 01 / Pane 02），支持键盘焦点框选与方块光标",
+    "叠加 3px 极淡水平 CRT 扫描线纹理，但严格保证正文对比度清晰不刺眼"
+  ],
+  "signatureMoves": [
+    "悬停/激活行整行反色成琥珀底黑字",
+    "用 `[ OK ]` `[ RUN ]` `[ ↗ ]` 字符标签代替花哨图标",
+    "所有状态变更以终端日志行形式实时反馈"
+  ],
+  "forbidden": [
+    "禁止使用柔和圆角、现代玻璃拟态或花哨彩色插画",
+    "禁止过度荧光外发光导致文字糊成一团"
+  ]
+}

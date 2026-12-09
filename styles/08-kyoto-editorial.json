@@ -1,0 +1,60 @@
+{
+  "id": "08-kyoto-editorial",
+  "name": "京都暖石与草木纸感",
+  "enName": "Kyoto Warm Stone Editorial",
+  "bestFor": ["桌面软件", "个人 AI 助手", "长阅读/知识产品", "命理/文化/生活 App"],
+  "inspiration": ["Craft / Things 3", "Kyoto Architecture & Paper", "Xiaohulu v2.5 Aesthetic"],
+  "summary": "温润和纸暖白底色、墨石深炭正文、克制草木青绿强调色与细腻双层微阴影，耐看护眼、告别企业 SaaS 冷冰感，也不素成记事本。",
+  "tokens": {
+    "--ut-bg-canvas": "#F6F3EC",
+    "--ut-bg-surface": "#EFEAE0",
+    "--ut-bg-elevated": "#FCFBF8",
+    "--ut-bg-inverted": "#242724",
+    "--ut-ink-primary": "#242724",
+    "--ut-ink-secondary": "#5E625B",
+    "--ut-ink-muted": "#8C8F87",
+    "--ut-ink-on-inverted": "#F6F3EC",
+    "--ut-border-subtle": "rgba(36, 39, 36, 0.10)",
+    "--ut-border-strong": "rgba(36, 39, 36, 0.24)",
+    "--ut-accent": "#2E6F56",
+    "--ut-accent-hover": "#235743",
+    "--ut-accent-soft": "rgba(46, 111, 86, 0.11)",
+    "--ut-accent-ink": "#FCFBF8",
+    "--ut-danger": "#C84B31",
+    "--ut-success": "#2E6F56",
+    "--ut-radius-card": "14px",
+    "--ut-radius-control": "10px",
+    "--ut-radius-pill": "999px",
+    "--ut-border-width": "1px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "0 1px 2px rgba(36,39,36,0.05), 0 10px 28px rgba(36,39,36,0.06)",
+    "--ut-shadow-control": "0 1px 2px rgba(36,39,36,0.08)",
+    "--ut-shadow-control-active": "none",
+    "--ut-press-y": "1px",
+    "--ut-grain-opacity": "0.025",
+    "--ut-grid-pattern": "none",
+    "--ut-grid-size": "24px 24px",
+    "--ut-backdrop-blur": "12px",
+    "--ut-font-display": "\"Georgia\", \"Songti SC\", \"PingFang SC\", serif",
+    "--ut-font-body": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "600",
+    "--ut-display-tracking": "-0.015em",
+    "--ut-ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "--ut-duration": "200ms"
+  },
+  "layoutGrammar": [
+    "去重型企业侧栏，改用轻盈顶栏或可折叠细边导航，把 80% 视觉面积还给主内容画布",
+    "利用画布(#F6F3EC) → 表面(#EFEAE0) → 浮起纸卡(#FCFBF8) 三级细腻色差建立层次，而非靠粗重黑线",
+    "标题使用温润衬线体，正文保持 1.75 舒适行高与充足呼吸留白"
+  ],
+  "signatureMoves": [
+    "卡片顶部 1px 暖白内高光 + 极柔双层投影，避免平板记事本感",
+    "草木青绿仅用于主行动点与当前激活焦点，大面积留给温润中性纸色"
+  ],
+  "forbidden": [
+    "禁止纯黑 #000000 和刺眼纯白 #FFFFFF 直接硬撞",
+    "禁止企业后台蓝与密集高饱和彩色状态徽章"
+  ]
+}

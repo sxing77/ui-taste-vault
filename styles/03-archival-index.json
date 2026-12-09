@@ -1,0 +1,63 @@
+{
+  "id": "03-archival-index",
+  "name": "新包豪斯档案索引",
+  "enName": "Archival Swiss Index",
+  "bestFor": ["导航站", "资源目录", "设计灵感库", "知识检索站"],
+  "inspiration": ["Are.na", "Godly.website", "Monocle / Swiss Catalog"],
+  "summary": "暖米宣纸底、1.5px 锐利黑墨细线、报头式顶栏与杂志索引目录结构，用“索引表 + 悬停预览台”碾压千篇一律的四列卡片导航站。",
+  "tokens": {
+    "--ut-bg-canvas": "#F4F1EA",
+    "--ut-bg-surface": "#EBE6DA",
+    "--ut-bg-elevated": "#FAF8F3",
+    "--ut-bg-inverted": "#161513",
+    "--ut-ink-primary": "#161513",
+    "--ut-ink-secondary": "#4E4B44",
+    "--ut-ink-muted": "#7C786F",
+    "--ut-ink-on-inverted": "#F4F1EA",
+    "--ut-border-subtle": "#D2CCC0",
+    "--ut-border-strong": "#161513",
+    "--ut-accent": "#D9381E",
+    "--ut-accent-hover": "#1A45E5",
+    "--ut-accent-soft": "rgba(217, 56, 30, 0.10)",
+    "--ut-accent-ink": "#FFFFFF",
+    "--ut-danger": "#B91C1C",
+    "--ut-success": "#15803D",
+    "--ut-radius-card": "0px",
+    "--ut-radius-control": "0px",
+    "--ut-radius-pill": "0px",
+    "--ut-border-width": "1.5px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "5px 5px 0 #D2CCC0",
+    "--ut-shadow-control": "none",
+    "--ut-shadow-control-active": "none",
+    "--ut-press-y": "1px",
+    "--ut-grain-opacity": "0.02",
+    "--ut-grid-pattern": "none",
+    "--ut-grid-size": "24px 24px",
+    "--ut-backdrop-blur": "0px",
+    "--ut-font-display": "\"Georgia\", \"Songti SC\", \"STSong\", serif",
+    "--ut-font-body": "\"PingFang SC\", \"Helvetica Neue\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "700",
+    "--ut-display-tracking": "-0.02em",
+    "--ut-ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "--ut-duration": "140ms"
+  },
+  "layoutGrammar": [
+    "顶部使用三栏编辑报头（期号 / 居中衬线刊名 / 视图切换器）+ 通栏细线搜索条",
+    "主区采用非对称 65/35 分栏：左侧高密度可搜索档案索引行，右侧固定策展人实时预览台",
+    "鼠标划过左侧任意行时反色高亮，并实时刷新右侧预览画面与提取色卡",
+    "提供“索引表 / 画报栅格”双视图切换，杜绝单调四列图标方块"
+  ],
+  "signatureMoves": [
+    "衬线体标题与等宽数字编号 001/002 形成出版物高级感",
+    "朱砂红策展标签 + 复古钴蓝悬停跳转反馈",
+    "支持键盘 `/` 秒聚焦搜索与 `ESC` 清空"
+  ],
+  "forbidden": [
+    "禁止做千篇一律的 4 列白底小圆角图标导航卡片",
+    "禁止使用悬浮彩色阴影或塑料感渐变按钮",
+    "禁止隐藏信息密度导致用户要翻 10 屏才找到站点"
+  ]
+}

@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="obsidian">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>天枢 · 紫微活体星仪工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       FLOATING GLASS CAPSULE COMMAND DOCK
+       ====================================================================== -->
+  <header class="dock-wrap">
+    <div class="wrap">
+      <div class="dock">
+        <button class="brand" onclick="switchView('paipan')" aria-label="返回星仪排盘">
+          <span class="brand-seal">紫</span>
+          <span class="brand-name">天枢星仪</span>
+          <span class="brand-sub">ZIWEI · LAB</span>
+        </button>
+
+        <nav class="nav-track" id="mainNavTrack" aria-label="主导航">
+          <span class="nav-slider" id="mainNavSlider"></span>
+          <button class="nav-btn active" data-view="paipan" onclick="switchView('paipan')">排盘</button>
+          <button class="nav-btn" data-view="heming" onclick="switchView('heming')">合盘</button>
+          <button class="nav-btn" data-view="library" onclick="switchView('library')">原典</button>
+          <button class="nav-btn" data-view="stars" onclick="switchView('stars')">主星</button>
+          <button class="nav-btn" data-view="account" onclick="switchView('account')">档案</button>
+        </nav>
+
+        <div class="dock-right">
+          <div class="live-pill" title="2026 丙午流年实时四化">
+            <span class="live-dot"></span>
+            <span>丙午 · 2026</span>
+          </div>
+          <button class="theme-pill" id="themeBtn" onclick="toggleTheme()"><span class="theme-full">素宣日览</span><span class="theme-short" style="display:none;">日览</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ====================================================================
+         VIEW 1: 星仪排盘工作台
+         ==================================================================== -->
+    <section class="view active" id="view-paipan">
+      <!-- ASYMMETRIC COCKPIT HERO -->
+      <div class="cockpit-hero">
+        <div class="hero-left">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="telemetry-bar">
+              <span class="tele-label"><span class="live-dot"></span> 丙午实时四化</span>
+              <span class="tele-sep"></span>
+              <div class="tele-chips">
+                <span class="sh-chip sh-lu">禄 天同</span>
+                <span class="sh-chip sh-quan">权 天机</span>
+                <span class="sh-chip sh-ke">科 文昌</span>
+                <span class="sh-chip sh-ji">忌 廉贞</span>
+              </div>
+            </div>
+
+            <h1 class="hero-title">
+              以天度校时，<br />
+              见<span class="accent-word">十二宫</span>流转。
+            </h1>
+
+            <p class="hero-sub">
+              先依全国 2,724 区县经度与历史夏令时回拨真太阳时，再将本命、大限与流年四化叠入星盘，点按星曜直通原典。
+            </p>
+          </div>
+
+          <!-- LIVING ORBITAL DIAL + CELEBRITY PERSONA DOCK -->
+          <div class="bezel-outer-sm">
+            <div class="bezel-inner-sm spotlight orbital-stage">
+              <div class="dial-box">
+                <svg class="dial-svg" viewBox="0 0 200 200" id="heroDial" aria-label="实时互动十二宫星仪"></svg>
+              </div>
+              <div class="persona-dock">
+                <div class="dock-eyebrow">
+                  <span>名盘实证<span class="hide-mob"> · 点击实时切盘</span></span>
+                  <span id="dialCoord" style="color:var(--brass);white-space:nowrap;">子 · 命宫</span>
+                </div>
+                <div class="persona-pills" id="personaPills"></div>
+                <p class="persona-readout" id="personaReadout"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: DOUBLE-BEZEL HARDWARE BIRTH-CALIBRATION CONSOLE -->
+        <div class="bezel-outer">
+          <div class="bezel-inner spotlight console-inner">
+            <div class="console-head">
+              <div>
+                <h2 class="console-title">生辰校准台</h2>
+                <p class="console-sub">自动换算地方均时差与历史夏令时</p>
+              </div>
+              <span class="solar-badge" id="liveSolarOffset">真太阳时 +6m</span>
+            </div>
+
+            <div class="seg-row">
+              <div class="seg-group" id="calSeg">
+                <button class="seg-btn active" type="button" onclick="setSeg('cal','solar',this)">公历</button>
+                <button class="seg-btn" type="button" onclick="setSeg('cal','lunar',this)">农历</button>
+              </div>
+              <div class="seg-group" id="sexSeg">
+                <button class="seg-btn active" type="button" onclick="setSeg('sex','男',this)">乾造 · 男</button>
+                <button class="seg-btn" type="button" onclick="setSeg('sex','女',this)">坤造 · 女</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fDate">出生日期 / DATE</label>
+                <input id="fDate" type="text" value="1979-01-18" />
+              </div>
+              <div class="form-field">
+                <label for="fHour">出生时辰 / SHICHEN</label>
+                <select id="fHour">
+                  <option>子时 · 23–01</option>
+                  <option selected>丑时 · 01–03</option>
+                  <option>寅时 · 03–05</option>
+                  <option>卯时 · 05–07</option>
+                  <option>辰时 · 07–09</option>
+                  <option>巳时 · 09–11</option>
+                  <option>午时 · 11–13</option>
+                  <option>未时 · 13–15</option>
+                  <option>申时 · 15–17</option>
+                  <option>酉时 · 17–19</option>
+                  <option>戌时 · 19–21</option>
+                  <option>亥时 · 21–23</option>
+                </select>
+              </div>
+              <div class="form-field span-2">
+                <label for="fCity">出生地经度 / LONGITUDE</label>
+                <select id="fCity" onchange="updateCityOffset()"></select>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="cta-pill" type="button" onclick="applyBirthForm()">
+                <span id="ctaText">即刻起盘校准</span>
+                <span class="cta-disc">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </button>
+              <div class="console-foot">
+                <span id="cityNote">无夏令时 · 已按经度自动微调</span>
+                <span>14 组安星回归校验</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           MAIN STAGE: 12-PALACE INSTRUMENT BOARD WITH LIVE TIME-LAYER SCRUBBER
+           ==================================================================== -->
+      <section class="board-stage" id="boardStage" aria-label="十二宫实时星盘">
+        <div class="bezel-outer">
+          <div class="bezel-inner">
+            <div class="board-toolbar">
+              <div class="board-id">
+                <h2 id="boardHeading">周杰伦 · 十二宫实盘</h2>
+                <span class="board-meta" id="boardMeta">戊午年 腊月二十 丑时 · 水二局</span>
+              </div>
+
+              <div class="time-track" id="timeTrack" role="tablist" aria-label="时间叠盘模式">
+                <span class="time-slider" id="timeSlider"></span>
+                <button class="time-btn active" data-layer="natal" onclick="setTimeLayer('natal')">本命盘</button>
+                <button class="time-btn" data-layer="daxian" onclick="setTimeLayer('daxian')">大限叠加</button>
+                <button class="time-btn" data-layer="y2026" onclick="setTimeLayer('y2026')">2026 丙午</button>
+                <button class="time-btn" data-layer="y2027" onclick="setTimeLayer('y2027')">2027 丁未</button>
+              </div>
+            </div>
+
+            <div class="board-shell">
+              <div class="palace-grid" id="palaceGrid"></div>
+            </div>
+
+            <div class="board-foot">
+              <div class="legend-items">
+                <span class="legend-item"><span class="lg-line" style="background:var(--vermilion);"></span>对宫冲照</span>
+                <span class="legend-item"><span class="lg-line" style="background:var(--brass);"></span>三合会照</span>
+                <span class="legend-item" id="layerLegend">先天定盘 · 点击任一宫位动态重绘三方四正</span>
+              </div>
+              <div class="legend-items">
+                <span class="sh-chip sh-lu">禄</span>
+                <span class="sh-chip sh-quan">权</span>
+                <span class="sh-chip sh-ke">科</span>
+                <span class="sh-chip sh-ji">忌</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           62/38 LIVING EDITORIAL DESK + STREAMING AI FOLLOW-UP CONSOLE
+           ==================================================================== -->
+      <section class="desk-grid" aria-label="五维批语与实盘流式追问">
+        <div class="bezel-outer-sm">
+          <div class="bezel-inner-sm spotlight desk-pad">
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div class="aspect-track" id="aspectTrack">
+                  <span class="aspect-slider" id="aspectSlider"></span>
+                  <button class="aspect-btn active" data-aspect="overview" onclick="setAspect('overview')">命格总览</button>
+                  <button class="aspect-btn" data-aspect="career" onclick="setAspect('career')">事业官禄</button>
+                  <button class="aspect-btn" data-aspect="wealth" onclick="setAspect('wealth')">财帛田宅</button>
+                  <button class="aspect-btn" data-aspect="love" onclick="setAspect('love')">感情婚姻</button>
+                  <button class="aspect-btn" data-aspect="cycle" onclick="setAspect('cycle')">大限流年</button>
+                </div>
+                <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">点击文中星曜芯片直达原典</span>
+              </div>
+
+              <div class="verdict-copy" id="verdictCopy"></div>
+            </div>
+
+            <div class="years-strip" id="yearsStrip"></div>
+          </div>
+        </div>
+
+        <div class="bezel-outer-sm">
+          <div class="bezel-inner-sm spotlight qa-console">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <span class="eyebrow">LIVE INQUIRY · 实盘流式追问</span>
+                <span style="font-family:var(--mono);font-size:10.5px;color:var(--muted);" id="qaTarget">当前：周杰伦</span>
+              </div>
+              <div class="qa-pills" id="qaPills"></div>
+            </div>
+
+            <div class="qa-stream" id="qaStream">点击上方任一问题，或直接在下方输入你的具体困惑，系统将紧贴当前十二宫星曜与 2026 流年四化流式作答。</div>
+
+            <div class="qa-input-bar">
+              <input id="qaInput" placeholder="输入具体问题，例如：明年换赛道风险多大？" onkeydown="if(event.key==='Enter') runQA()" />
+              <button class="qa-send" type="button" onclick="runQA()">推演 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           INTERACTIVE 1990 CHENGDU SOLAR-TIME CALIBRATION INSTRUMENT
+           ==================================================================== -->
+      <section aria-label="真太阳时天文校时实证">
+        <div class="bezel-outer">
+          <div class="bezel-inner spotlight solar-instrument">
+            <div>
+              <div class="eyebrow">ASTRONOMICAL CALIBRATION · 1990 成都实证</div>
+              <h2 class="solar-title">差两小时，命盘全换。</h2>
+              <p class="solar-desc">
+                以 1990 年 6 月 15 日 11:15（夏令时）生于成都为例。拨动下方开关，观察未校时与真太阳时归正后的星盘移位。
+              </p>
+
+              <div class="solar-switch" role="tablist">
+                <button class="solar-opt" id="solOptWrong" onclick="setSolarProof('wrong')">钟表直排 · 11:15 午时</button>
+                <button class="solar-opt active real" id="solOptReal" onclick="setSolarProof('real')">真太阳时 · 09:13 巳时</button>
+              </div>
+
+              <div class="delta-list">
+                <div class="delta-cell">
+                  <span>01 · 夏令时回拨</span>
+                  <strong>-60 min</strong>
+                </div>
+                <div class="delta-cell">
+                  <span>02 · 东经 104.07°</span>
+                  <strong>-64 min</strong>
+                </div>
+                <div class="delta-cell">
+                  <span>03 · 天文均时差</span>
+                  <strong>+2 min</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="solar-visual">
+              <svg class="solar-ring-svg" viewBox="0 0 180 180" id="solarRingSvg" aria-label="时辰偏移星仪"></svg>
+              <div class="solar-readout">
+                <span class="solar-status real" id="solStatus">● 真太阳时归正 · 实盘</span>
+                <div class="solar-big real" id="solBig">巳时（09:13）</div>
+                <p class="solar-note" id="solNote">
+                  累计回拨 122 分钟准确归入巳时，命宫由错落的戌宫归正，十二宫庙旺与四化随之校准。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: 双人合盘
+         ==================================================================== -->
+    <section class="view" id="view-heming">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">COMPATIBILITY · 双星盘张力对照</div>
+          <h1>双人星仪合盘</h1>
+        </div>
+        <button class="inline-cta" onclick="switchView('paipan')">← 返回排盘台</button>
+      </div>
+
+      <div class="heming-grid">
+        <div class="bezel-outer-sm">
+          <div class="bezel-inner-sm spotlight" style="padding:20px 22px;">
+            <div class="eyebrow" style="margin-bottom:12px;">命造甲方</div>
+            <div class="persona-pills" id="hemA"></div>
+            <p id="hemAInfo" style="margin-top:14px;font-size:13.5px;color:var(--ink-2);line-height:1.75;"></p>
+          </div>
+        </div>
+        <div class="bezel-outer-sm">
+          <div class="bezel-inner-sm spotlight" style="padding:20px 22px;">
+            <div class="eyebrow" style="margin-bottom:12px;">命造乙方</div>
+            <div class="persona-pills" id="hemB"></div>
+            <p id="hemBInfo" style="margin-top:14px;font-size:13.5px;color:var(--ink-2);line-height:1.75;"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bezel-outer">
+        <div class="bezel-inner spotlight heming-result">
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="64" fill="none" stroke="var(--line)" stroke-width="8" />
+              <circle id="hemGaugeArc" class="gauge-arc" cx="80" cy="80" r="64" fill="none" stroke="var(--vermilion)" stroke-width="8" stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="64" transform="rotate(-90 80 80)" />
+              <text x="80" y="76" text-anchor="middle" fill="var(--ink)" font-family="JetBrains Mono,monospace" font-size="34" font-weight="600" id="hemScoreText">82%</text>
+              <text x="80" y="100" text-anchor="middle" fill="var(--muted)" font-size="11" letter-spacing="1.5">契合标尺</text>
+            </svg>
+            <div class="bar-list" id="hemBars"></div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom:12px;">合盘深度推演</div>
+            <div class="qa-stream" id="hemReply" style="max-height:none;min-height:180px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: 明刊原典库
+         ==================================================================== -->
+    <section class="view" id="view-library">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">MING CLASSICS · 明刊古籍原典库</div>
+          <h1>明刊古籍原典</h1>
+        </div>
+        <div class="qa-input-bar" style="width:min(320px,100%);">
+          <input id="libSearch" placeholder="检索典籍书名或断诀原文..." oninput="renderBooks()" />
+        </div>
+      </div>
+      <div class="book-list" id="bookList"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: 十四主星录
+         ==================================================================== -->
+    <section class="view" id="view-stars">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">14 MAJOR STARS · 天纪与古籍互参</div>
+          <h1>十四主星录</h1>
+        </div>
+        <span style="font-size:13px;color:var(--muted);">点击任一主星，滑出精排星曜解析抽屉</span>
+      </div>
+      <div class="star-grid" id="starGrid"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: 档案
+         ==================================================================== -->
+    <section class="view" id="view-account">
+      <div class="view-head">
+        <div>
+          <div class="eyebrow">ARCHIVES · 已存命盘与全书</div>
+          <h1>我的排盘档案</h1>
+        </div>
+        <button class="inline-cta" onclick="openSyncDrawer()">邮箱免密同步 →</button>
+      </div>
+      <div class="book-list" id="reportList"></div>
+    </section>
+
+    <!-- ARCHITECTURAL FOOTER -->
+    <footer class="footer">
+      <div>
+        <div class="brand" style="margin-bottom:10px;">
+          <span class="brand-seal" style="width:24px;height:24px;font-size:12px;border-radius:7px;">紫</span>
+          <span class="brand-name" style="font-size:14.5px;">天枢星仪 · 紫微斗数历法工作台</span>
+        </div>
+        <p style="line-height:1.85;max-width:38em;">
+          依明刊《紫微斗数全集》《紫微斗数全书》《骨髓赋》与天文均时差算法校核排盘。本工作台仅供传统文化研习与自我周期对照参考。
+        </p>
+      </div>
+      <div>
+        <div class="eyebrow">功能索引</div>
+        <div class="footer-links">
+          <button onclick="switchView('paipan')">真太阳时星仪排盘</button>
+          <button onclick="switchView('heming')">双人星盘张力合盘</button>
+          <button onclick="switchView('library')">明刊古籍原典检索</button>
+          <button onclick="switchView('stars')">十四主星录</button>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">天文基准</div>
+        <p style="margin-top:10px;line-height:1.9;">
+          全国 2,724 区县经纬度数据库<br />
+          1986–1991 历史夏令时自动回拨<br />
+          14 组安星回归用例逐日校验
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <span>TIANSHU CELESTIAL INSTRUMENT · MING EDITION</span>
+        <span>TRUE SOLAR TIME EPHEMERIS · CALIBRATED</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- SLIDE-OVER READING DRAWER -->
+  <div class="drawer-mask" id="drawerMask" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer" aria-label="精排详情抽屉">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:20px;">
+      <span class="eyebrow" id="drawerTag">原典释义</span>
+      <button class="theme-pill" style="height:28px;padding:0 11px;font-size:11.5px;" onclick="closeDrawer()">关闭 ✕</button>
+    </div>
+    <div id="drawerBody"></div>
+  </aside>
+
+  <script src="./data.js"></script>
+  <script>
+    const D = window.ZW_V3;
+    const BRANCHES = ['巳','午','未','申','酉','戌','亥','子','丑','寅','卯','辰'];
+    const POS = [
+      [1,1],[1,2],[1,3],[1,4],
+      [2,4],[3,4],[4,4],[4,3],
+      [4,2],[4,1],[3,1],[2,1]
+    ];
+    // Inner-box anchors in 210x100 aspect-matched coords so endpoint circles stay razor-round
+    const HUB_ANCHOR = [
+      [4,3],[52.5,3],[157.5,3],[206,3],
+      [206,25],[206,75],[206,97],[157.5,97],
+      [52.5,97],[4,97],[4,75],[4,25]
+    ];
+
+    let state = {
+      view: 'paipan',
+      personIdx: 0,
+      selectedIdx: 7,
+      timeLayer: 'natal',
+      aspect: 'overview',
+      solarMode: 'real',
+      hemA: 0,
+      hemB: 1,
+      cal: 'solar',
+      sex: '男',
+      streamTimer: null
+    };
+
+    /* ── Slider Pill Physics Helper ─────────────────────────────────────── */
+    function moveSlider(trackId, sliderId, selector) {
+      const track = document.getElementById(trackId);
+      const slider = document.getElementById(sliderId);
+      if (!track || !slider) return;
+      const active = track.querySelector(selector);
+      if (!active) return;
+      const tr = track.getBoundingClientRect();
+      const ar = active.getBoundingClientRect();
+      slider.style.width = `${ar.width}px`;
+      slider.style.transform = `translateX(${ar.left - tr.left}px)`;
+    }
+
+    function syncAllSliders() {
+      moveSlider('mainNavTrack', 'mainNavSlider', '.nav-btn.active');
+      moveSlider('timeTrack', 'timeSlider', '.time-btn.active');
+      moveSlider('aspectTrack', 'aspectSlider', '.aspect-btn.active');
+    }
+
+    /* ── Cursor Spotlight Tracking ──────────────────────────────────────── */
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest('.spotlight, .pal');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+
+    /* ── Theme Toggle (Obsidian <-> Kyoto Stone) ────────────────────────── */
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isObs = html.getAttribute('data-theme') !== 'stone';
+      html.setAttribute('data-theme', isObs ? 'stone' : 'obsidian');
+      document.getElementById('themeBtn').innerHTML = isObs
+        ? '<span class="theme-full">玄砚夜观</span><span class="theme-short" style="display:none;">夜观</span>'
+        : '<span class="theme-full">素宣日览</span><span class="theme-short" style="display:none;">日览</span>';
+    }
+
+    /* ── View Switch ────────────────────────────────────────────────────── */
+    function switchView(v) {
+      state.view = v;
+      document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === `view-${v}`));
+      document.querySelectorAll('#mainNavTrack .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      requestAnimationFrame(syncAllSliders);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ── Segmented Controls & City Solar Offset ─────────────────────────── */
+    function setSeg(key, val, btn) {
+      state[key] = val;
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    }
+
+    function initCities() {
+      const sel = document.getElementById('fCity');
+      sel.innerHTML = D.cities.map((c, i) => `<option value="${i}">${c.name}</option>`).join('');
+      updateCityOffset();
+    }
+
+    function updateCityOffset() {
+      const idx = Number(document.getElementById('fCity').value) || 0;
+      const c = D.cities[idx];
+      const sign = c.offsetMin >= 0 ? '+' : '';
+      document.getElementById('liveSolarOffset').textContent = `真太阳时 ${sign}${c.offsetMin}m`;
+      document.getElementById('cityNote').textContent = `${c.dstNote} · 经度 ${c.lon}°E`;
+    }
+
+    function applyBirthForm() {
+      const btn = document.getElementById('ctaText');
+      const d = document.getElementById('fDate').value.trim() || '1979-01-18';
+      const h = document.getElementById('fHour').value.split('·')[0].trim();
+      const c = D.cities[Number(document.getElementById('fCity').value) || 0];
+      btn.textContent = '已完成真太阳时校准 ✓';
+      document.getElementById('boardMeta').textContent = `${d} ${h} · ${c.name} · 真太阳时 ${c.offsetMin >= 0 ? '+' : ''}${c.offsetMin}m`;
+      document.getElementById('boardStage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => { btn.textContent = '即刻起盘校准'; }, 1600);
+    }
+
+    /* ── Hero Interactive Orbital Celestial Dial ────────────────────────── */
+    function buildHeroDial() {
+      const svg = document.getElementById('heroDial');
+      let ticks = '';
+      for (let i = 0; i < 72; i++) {
+        const a = (i * 5) * Math.PI / 180;
+        const major = i % 6 === 0;
+        const r1 = major ? 85 : 89;
+        const r2 = 95;
+        ticks += `<line x1="${(100 + r1 * Math.cos(a)).toFixed(1)}" y1="${(100 + r1 * Math.sin(a)).toFixed(1)}" x2="${(100 + r2 * Math.cos(a)).toFixed(1)}" y2="${(100 + r2 * Math.sin(a)).toFixed(1)}" stroke="${major ? 'var(--brass)' : 'var(--line-hi)'}" stroke-width="${major ? 1.2 : 0.7}" opacity="${major ? 0.75 : 0.6}"/>`;
+      }
+      const labels = BRANCHES.map((b, i) => {
+        const deg = -120 + i * 30;
+        const rad = deg * Math.PI / 180;
+        const x = (100 + 73 * Math.cos(rad)).toFixed(1);
+        const y = (100 + 73 * Math.sin(rad)).toFixed(1);
+        return `<text id="dialLbl-${i}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif SC,serif" font-size="10.5" fill="var(--muted)">${b}</text>`;
+      }).join('');
+
+      svg.innerHTML = `
+        <g class="dial-ambient-ring">
+          <circle cx="100" cy="100" r="95" fill="none" stroke="var(--line-hi)" stroke-width="0.9"/>
+          ${ticks}
+        </g>
+        <circle cx="100" cy="100" r="61" fill="none" stroke="var(--line)" stroke-width="0.9"/>
+        <circle cx="100" cy="100" r="38" fill="none" stroke="var(--brass-bdr)" stroke-width="0.8" stroke-dasharray="3 3"/>
+        ${labels}
+        <g class="dial-rotor" id="heroDialRotor">
+          <polygon points="100,41 151,129 49,129" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="1.2"/>
+          <line x1="100" y1="41" x2="100" y2="159" stroke="var(--vermilion)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="100" cy="41" r="4" fill="var(--vermilion)"/>
+          <circle cx="151" cy="129" r="3" fill="var(--brass)"/>
+          <circle cx="49" cy="129" r="3" fill="var(--brass)"/>
+        </g>
+        <circle cx="100" cy="100" r="19" fill="var(--panel)" stroke="var(--vermilion-bdr)" stroke-width="1.2"/>
+        <text x="100" y="100" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif SC,serif" font-size="11.5" font-weight="700" fill="var(--vermilion-hi)" id="dialCenterTxt">命</text>
+      `;
+    }
+
+    function updateHeroDial() {
+      const p = D.celebrities[state.personIdx];
+      const pal = p.palaces[state.selectedIdx];
+      // Rotate rotor so top vertex (0 deg = -90) aligns with selected branch (-120 + idx*30)
+      const angle = -30 + state.selectedIdx * 30;
+      const rotor = document.getElementById('heroDialRotor');
+      if (rotor) rotor.style.transform = `rotate(${angle}deg)`;
+      document.getElementById('dialCoord').textContent = `${pal.branch} · ${pal.name}`;
+      document.getElementById('dialCenterTxt').textContent = pal.branch;
+      for (let i = 0; i < 12; i++) {
+        const el = document.getElementById(`dialLbl-${i}`);
+        if (!el) continue;
+        const active = i === state.selectedIdx;
+        el.setAttribute('fill', active ? 'var(--vermilion-hi)' : 'var(--muted)');
+        el.setAttribute('font-weight', active ? '700' : '400');
+      }
+    }
+
+    /* ── Persona Pills ──────────────────────────────────────────────────── */
+    function renderPersonas() {
+      const box = document.getElementById('personaPills');
+      box.innerHTML = D.celebrities.map((c, i) => `
+        <button class="persona-pill ${i === state.personIdx ? 'active' : ''}" onclick="selectPerson(${i})">
+          <span>${c.name}</span>
+          <span class="p-tag">${c.cat}</span>
+        </button>
+      `).join('');
+      const cur = D.celebrities[state.personIdx];
+      document.getElementById('personaReadout').textContent = cur.summary;
+    }
+
+    function selectPerson(i) {
+      state.personIdx = i;
+      const p = D.celebrities[i];
+      const ming = p.palaces.find(x => x.isMing);
+      state.selectedIdx = ming ? ming.idx : 0;
+      document.getElementById('fDate').value = p.date;
+      const selHour = document.getElementById('fHour');
+      for (const opt of selHour.options) {
+        if (opt.text.startsWith(p.hour.slice(0, 2))) { selHour.value = opt.value; break; }
+      }
+      renderAllWorkbench();
+    }
+
+    /* ── Time Layer Scrubber ────────────────────────────────────────────── */
+    function setTimeLayer(layerId) {
+      state.timeLayer = layerId;
+      document.querySelectorAll('#timeTrack .time-btn').forEach(b => b.classList.toggle('active', b.dataset.layer === layerId));
+      moveSlider('timeTrack', 'timeSlider', '.time-btn.active');
+      document.getElementById('layerLegend').textContent = D.timeLayers[layerId].subtitle;
+      renderBoard();
+    }
+
+    /* ── 12-Palace Instrument Board ─────────────────────────────────────── */
+    function siHuaClass(h) {
+      return h === '禄' ? 'sh-lu' : h === '权' ? 'sh-quan' : h === '科' ? 'sh-ke' : 'sh-ji';
+    }
+
+    function renderBoard() {
+      const p = D.celebrities[state.personIdx];
+      const layer = D.timeLayers[state.timeLayer];
+      document.getElementById('boardHeading').textContent = `${p.name} · 十二宫实盘`;
+      document.getElementById('boardMeta').textContent = `${p.lunar} · ${p.bureau} · 身宫${p.shenGong}`;
+
+      const s = state.selectedIdx;
+      const opp = (s + 6) % 12;
+      const t1 = (s + 4) % 12;
+      const t2 = (s + 8) % 12;
+      const sfSet = new Set([s, opp, t1, t2]);
+
+      const grid = document.getElementById('palaceGrid');
+      const cellsHtml = p.palaces.map(pal => {
+        const [r, c] = POS[pal.idx];
+        const isActive = pal.idx === s;
+        const isSf = !isActive && sfSet.has(pal.idx);
+
+        const starsHtml = pal.major.map(st => {
+          const ov = layer.overlays[st.n];
+          return `
+            <div class="star-line">
+              <span class="star-major">${st.n}</span>
+              <span class="star-bright">${st.b}</span>
+              ${st.h ? `<span class="sh-chip ${siHuaClass(st.h)}">${st.h}</span>` : ''}
+              ${ov ? `<span class="sh-chip sh-overlay ${siHuaClass(ov)}">${layer.tag}${ov}</span>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        const auxParts = [];
+        pal.lucky.forEach(lk => {
+          const ov = layer.overlays[lk];
+          auxParts.push(`<span class="aux-lucky">${lk}${ov ? `<span class="sh-chip sh-overlay ${siHuaClass(ov)}" style="margin-left:3px;padding:0 4px;font-size:9.5px;">${layer.tag}${ov}</span>` : ''}</span>`);
+        });
+        pal.sha.forEach(sh => auxParts.push(`<span class="aux-sha">${sh}</span>`));
+
+        return `
+          <div class="pal spotlight ${isActive ? 'active' : ''} ${isSf ? 'sanfang' : ''} ${pal.isCurrentDx ? 'current-dx' : ''}"
+               style="grid-row:${r};grid-column:${c};"
+               onclick="selectPalace(${pal.idx})">
+            <div class="pal-top">
+              <span class="pal-name-grp">
+                <span class="pal-gz">${pal.stem}${pal.branch}</span>
+                <span class="pal-title">${pal.name}</span>
+                ${pal.isMing ? '<span class="pal-pin">命</span>' : ''}
+                ${pal.isShen ? '<span class="pal-pin shen">身</span>' : ''}
+              </span>
+              <span class="pal-age">${pal.age}</span>
+            </div>
+            <div class="pal-stars">${starsHtml}</div>
+            <div class="pal-foot">
+              <div class="aux-stars">${auxParts.length ? auxParts.join('') : '<span class="aux-clean">吉煞清纯</span>'}</div>
+              ${pal.isCurrentDx ? '<span style="font-family:var(--mono);font-size:10px;color:var(--brass);">当限</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const activePal = p.palaces[s];
+      const oppPal = p.palaces[opp];
+      const t1Pal = p.palaces[t1];
+      const t2Pal = p.palaces[t2];
+      const leadStar = activePal.major[0]?.n || '紫微';
+
+      const [ax, ay] = HUB_ANCHOR[s];
+      const [ox, oy] = HUB_ANCHOR[opp];
+      const [x1, y1] = HUB_ANCHOR[t1];
+      const [x2, y2] = HUB_ANCHOR[t2];
+
+      const hubHtml = `
+        <div class="center-hub">
+          <svg class="sanfang-svg" viewBox="0 0 210 100" preserveAspectRatio="none">
+            <polygon class="sf-path" points="${ax},${ay} ${x1},${y1} ${x2},${y2}" fill="none" stroke="var(--brass)" stroke-width="1.15" vector-effect="non-scaling-stroke" opacity="0.82" />
+            <line class="sf-path-dash" x1="${ax}" y1="${ay}" x2="${ox}" y2="${oy}" stroke="var(--vermilion-hi)" stroke-width="1.25" vector-effect="non-scaling-stroke" />
+            <circle cx="${ax}" cy="${ay}" r="2.6" fill="var(--vermilion-hi)" />
+            <circle cx="${ox}" cy="${oy}" r="2.1" fill="var(--vermilion-hi)" opacity="0.88" />
+            <circle cx="${x1}" cy="${y1}" r="2.1" fill="var(--brass)" />
+            <circle cx="${x2}" cy="${y2}" r="2.1" fill="var(--brass)" />
+          </svg>
+
+          <div class="hub-card">
+            <div class="hub-head">
+              <div>
+                <div class="hub-cat">${p.domain} · ${p.cat}</div>
+                <div class="hub-name">${p.name}</div>
+                <div class="hub-meta">${p.date} · ${p.city} · 命主 ${p.mingZhu}</div>
+              </div>
+              <span class="hub-bureau">${p.bureau}</span>
+            </div>
+            <div class="sf-pills">
+              <button class="sf-pill main" onclick="selectPalace(${activePal.idx})">本宫 · ${activePal.branch}${activePal.name.replace('宫','')}</button>
+              <button class="sf-pill" onclick="selectPalace(${oppPal.idx})">对宫 · ${oppPal.branch}${oppPal.name.replace('宫','')}</button>
+              <button class="sf-pill" onclick="selectPalace(${t1Pal.idx})">三合 · ${t1Pal.branch}${t1Pal.name.replace('宫','')}</button>
+              <button class="sf-pill" onclick="selectPalace(${t2Pal.idx})">三合 · ${t2Pal.branch}${t2Pal.name.replace('宫','')}</button>
+            </div>
+          </div>
+
+          <div class="hub-card hub-insight">
+            <p><strong>[${activePal.branch} · ${activePal.name}]</strong> ${activePal.desc}</p>
+            <button class="inline-cta" onclick="openStarDrawer('${leadStar}')">${leadStar}原典 ↗</button>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML = cellsHtml + hubHtml;
+      updateHeroDial();
+    }
+
+    function selectPalace(idx) {
+      state.selectedIdx = idx;
+      renderBoard();
+    }
+
+    /* ── Editorial Verdict + Inline Clickable Star Chips ────────────────── */
+    function setAspect(a) {
+      state.aspect = a;
+      document.querySelectorAll('#aspectTrack .aspect-btn').forEach(b => b.classList.toggle('active', b.dataset.aspect === a));
+      moveSlider('aspectTrack', 'aspectSlider', '.aspect-btn.active');
+      renderVerdict();
+    }
+
+    function renderVerdict() {
+      const p = D.celebrities[state.personIdx];
+      const raw = p.aspects[state.aspect] || p.aspects.overview;
+      // Convert 【星名】 into interactive inline chips
+      const rich = raw.replace(/【([^】]+)】/g, (_, name) =>
+        `<button type="button" class="star-token" onclick="focusStarAndOpen('${name}')">${name}</button>`
+      );
+      document.getElementById('verdictCopy').innerHTML = rich;
+
+      document.getElementById('yearsStrip').innerHTML = D.threeYears.map(y => `
+        <div class="yr-card">
+          <div class="yr-top">
+            <strong>${y.year} · ${y.ganzhi}</strong>
+            <span style="color:var(--lu);">禄 ${y.lu}</span>
+          </div>
+          <p class="yr-note">${y.note}</p>
+        </div>
+      `).join('');
+    }
+
+    function focusStarAndOpen(starName) {
+      const p = D.celebrities[state.personIdx];
+      const pal = p.palaces.find(x => x.major.some(m => m.n === starName));
+      if (pal) {
+        state.selectedIdx = pal.idx;
+        renderBoard();
+      }
+      openStarDrawer(starName);
+    }
+
+    /* ── Streaming AI Follow-Up Console ─────────────────────────────────── */
+    function renderQA() {
+      const p = D.celebrities[state.personIdx];
+      document.getElementById('qaTarget').textContent = `当前：${p.name}`;
+      document.getElementById('qaPills').innerHTML = D.quickQuestions.map(q => `
+        <button class="qa-chip" type="button" onclick="runQA('${q.replace(/'/g, "\\'")}')">
+          <span>${q}</span>
+          <span style="color:var(--brass);font-family:var(--mono);">→</span>
+        </button>
+      `).join('');
+      document.getElementById('qaStream').textContent = `【实时起手注记 · ${p.name}（${p.bureau}）】\n命主 ${p.mingZhu}，身宫落${p.shenGong}。2026 丙午流年天同化禄、文昌化科，点选上方任一问题或直接提问即可紧贴星盘流式推演。`;
+    }
+
+    function runQA(preset) {
+      const inp = document.getElementById('qaInput');
+      const q = (preset || inp.value).trim();
+      if (!q) return;
+      if (!preset) inp.value = '';
+      const p = D.celebrities[state.personIdx];
+      const full = D.buildReply(p, q);
+      const out = document.getElementById('qaStream');
+      if (state.streamTimer) clearInterval(state.streamTimer);
+      let i = 0;
+      out.innerHTML = '<span class="qa-cursor"></span>';
+      state.streamTimer = setInterval(() => {
+        i += 4;
+        if (i >= full.length) {
+          out.textContent = full;
+          clearInterval(state.streamTimer);
+          state.streamTimer = null;
+        } else {
+          out.innerHTML = full.slice(0, i).replace(/</g, '&lt;') + '<span class="qa-cursor"></span>';
+          out.scrollTop = out.scrollHeight;
+        }
+      }, 22);
+    }
+
+    /* ── Interactive 1990 Chengdu Solar-Time Calibration Dial ───────────── */
+    function buildSolarRing() {
+      const svg = document.getElementById('solarRingSvg');
+      const labels = BRANCHES.map((b, i) => {
+        const rad = (-120 + i * 30) * Math.PI / 180;
+        const x = (90 + 68 * Math.cos(rad)).toFixed(1);
+        const y = (90 + 68 * Math.sin(rad)).toFixed(1);
+        return `<text id="solLbl-${i}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Noto Serif SC,serif" font-size="11" fill="var(--muted)">${b}</text>`;
+      }).join('');
+
+      svg.innerHTML = `
+        <circle cx="90" cy="90" r="82" fill="none" stroke="var(--line-hi)" stroke-width="1"/>
+        <circle cx="90" cy="90" r="54" fill="none" stroke="var(--line)" stroke-width="0.9" stroke-dasharray="3 3"/>
+        ${labels}
+        <g class="solar-needle" id="solarNeedle">
+          <line x1="90" y1="90" x2="90" y2="34" stroke="var(--vermilion)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="90" cy="34" r="4.5" fill="var(--vermilion)"/>
+        </g>
+        <circle cx="90" cy="90" r="22" fill="var(--panel)" stroke="var(--brass-bdr)" stroke-width="1.2"/>
+        <text x="90" y="88" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="var(--brass)" id="solDialTime">09:13</text>
+        <text x="90" y="101" text-anchor="middle" dominant-baseline="central" font-size="9" fill="var(--muted)" id="solDialBranch">巳时</text>
+      `;
+    }
+
+    function setSolarProof(mode) {
+      state.solarMode = mode;
+      const isReal = mode === 'real';
+      document.getElementById('solOptWrong').className = `solar-opt ${!isReal ? 'active' : ''}`;
+      document.getElementById('solOptReal').className = `solar-opt ${isReal ? 'active real' : ''}`;
+
+      const status = document.getElementById('solStatus');
+      const big = document.getElementById('solBig');
+      const note = document.getElementById('solNote');
+      const needle = document.getElementById('solarNeedle');
+
+      // 午 = index 1 (0 deg top), 巳 = index 0 (-30 deg)
+      if (needle) needle.style.transform = `rotate(${isReal ? -30 : 0}deg)`;
+      document.getElementById('solDialTime').textContent = isReal ? '09:13' : '11:15';
+      document.getElementById('solDialBranch').textContent = isReal ? '巳时' : '午时';
+
+      for (let i = 0; i < 12; i++) {
+        const el = document.getElementById(`solLbl-${i}`);
+        if (!el) continue;
+        const hit = isReal ? i === 0 : i === 1;
+        el.setAttribute('fill', hit ? (isReal ? 'var(--vermilion-hi)' : 'var(--ji)') : 'var(--muted)');
+        el.setAttribute('font-weight', hit ? '700' : '400');
+      }
+
+      if (isReal) {
+        status.className = 'solar-status real';
+        status.textContent = '● 真太阳时归正 · 实盘';
+        big.className = 'solar-big real';
+        big.textContent = '巳时（09:13）';
+        note.textContent = '累计回拨 122 分钟准确归入巳时，命宫由错落的戌宫归正，十二宫庙旺与四化随之校准。';
+      } else {
+        status.className = 'solar-status wrong';
+        status.textContent = '● 钟表直排 · 错盘偏移';
+        big.className = 'solar-big';
+        big.textContent = '午时（11:15）';
+        note.textContent = '未扣减夏令时（-60m）及成都东经 104.07° 经度差（-64m），按午时起盘导致全盘错移一宫。';
+      }
+    }
+
+    /* ── Secondary Views: Heming / Library / Stars / Archives ───────────── */
+    function renderHeming() {
+      const a = D.celebrities[state.hemA];
+      const b = D.celebrities[state.hemB];
+      document.getElementById('hemA').innerHTML = D.celebrities.map((c, i) => `
+        <button class="persona-pill ${i === state.hemA ? 'active' : ''}" onclick="state.hemA=${i};renderHeming()">${c.name}</button>
+      `).join('');
+      document.getElementById('hemB').innerHTML = D.celebrities.map((c, i) => `
+        <button class="persona-pill ${i === state.hemB ? 'active' : ''}" onclick="state.hemB=${i};renderHeming()">${c.name}</button>
+      `).join('');
+      document.getElementById('hemAInfo').textContent = `${a.bureau} · ${a.mingZhu} · ${a.summary}`;
+      document.getElementById('hemBInfo').textContent = `${b.bureau} · ${b.mingZhu} · ${b.summary}`;
+
+      const res = D.buildHeming(a, b);
+      document.getElementById('hemScoreText').textContent = `${res.score}%`;
+      const circ = 402.12;
+      document.getElementById('hemGaugeArc').style.strokeDashoffset = (circ * (1 - res.score / 100)).toFixed(1);
+      document.getElementById('hemBars').innerHTML = res.metrics.map(([k, v]) => `
+        <div class="bar-row">
+          <div class="bar-row-top"><span>${k}</span><span>${v}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${v}%;"></div></div>
+        </div>
+      `).join('');
+      document.getElementById('hemReply').textContent = res.text;
+    }
+
+    function renderBooks() {
+      const kw = (document.getElementById('libSearch')?.value || '').trim();
+      const rows = D.books.filter(b => !kw || b.title.includes(kw) || b.intro.includes(kw) || b.excerpt.includes(kw));
+      document.getElementById('bookList').innerHTML = rows.map(b => `
+        <div class="book-row spotlight" onclick="openBookDrawer('${b.slug}')">
+          <div>
+            <div class="eyebrow">${b.dynasty}</div>
+            <div style="font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink);margin-top:4px;">《${b.title}》</div>
+            <div style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px;">${b.volumes}</div>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.8;">${b.intro}</p>
+          <span class="inline-cta">精读卷首 →</span>
+        </div>
+      `).join('') || '<div class="bezel-inner-sm" style="padding:28px;text-align:center;color:var(--muted);">未检索到匹配古籍段落</div>';
+    }
+
+    function renderStars() {
+      document.getElementById('starGrid').innerHTML = D.stars14.map(s => `
+        <div class="star-card spotlight" onclick="openStarDrawer('${s.name}')">
+          <div class="star-card-top">
+            <h3>${s.name}</h3>
+            <span class="grp">${s.group}</span>
+          </div>
+          <div style="font-family:var(--mono);font-size:11px;color:var(--vermilion-hi);margin-bottom:8px;">${s.elem} · ${s.trait}</div>
+          <p>${s.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderReports() {
+      document.getElementById('reportList').innerHTML = D.savedReports.map(r => `
+        <div class="book-row spotlight" onclick="loadReport('${r.personId}')">
+          <div>
+            <div class="eyebrow">${r.id} · ${r.status}</div>
+            <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);margin-top:4px;">${r.title}</div>
+          </div>
+          <div style="font-size:13px;color:var(--ink-2);">${r.meta}</div>
+          <span class="inline-cta">载入星盘 →</span>
+        </div>
+      `).join('');
+    }
+
+    function loadReport(personId) {
+      const idx = D.celebrities.findIndex(c => c.id === personId);
+      if (idx >= 0) selectPerson(idx);
+      switchView('paipan');
+    }
+
+    /* ── Slide-over Drawer ──────────────────────────────────────────────── */
+    function openDrawer(tag, html) {
+      document.getElementById('drawerTag').textContent = tag;
+      document.getElementById('drawerBody').innerHTML = html;
+      document.getElementById('drawerMask').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('drawerMask').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+    }
+    function openStarDrawer(name) {
+      const s = D.stars14.find(x => x.name === name) || D.stars14[0];
+      openDrawer(`${s.group} · ${s.elem}`, `
+        <h2 style="font-family:var(--serif);font-size:32px;font-weight:700;color:var(--ink);margin-bottom:8px;">${s.name}星</h2>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--brass);margin-bottom:18px;">${s.trait}</div>
+        <p style="font-size:15px;line-height:1.95;color:var(--ink-2);margin-bottom:22px;">${s.detail}</p>
+        <div style="padding:16px 18px;border-radius:14px;background:var(--panel-soft);border:1px solid var(--line);border-left:3px solid var(--vermilion);">
+          <div class="eyebrow" style="margin-bottom:8px;">明刊古籍互参</div>
+          <p style="font-family:var(--serif);font-size:14.5px;line-height:1.95;color:var(--ink);">「观${s.name}之吉凶，必先辨庙旺利陷，再查三方四正会照与四化飞星引动，切忌执一宫而断全局。」</p>
+        </div>
+      `);
+    }
+    function openBookDrawer(slug) {
+      const b = D.books.find(x => x.slug === slug) || D.books[0];
+      openDrawer(`${b.dynasty} · ${b.volumes}`, `
+        <h2 style="font-family:var(--serif);font-size:28px;font-weight:700;color:var(--ink);margin-bottom:14px;">《${b.title}》</h2>
+        <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px;">${b.intro}</p>
+        <div style="padding:18px 20px;border-radius:14px;background:var(--panel-soft);border:1px solid var(--line);border-left:3px solid var(--brass);margin-bottom:18px;">
+          <p style="font-family:var(--serif);font-size:15.5px;line-height:2;color:var(--ink);">${b.excerpt}</p>
+        </div>
+        <p style="font-size:14px;line-height:1.85;color:var(--ink-2);">${b.modern}</p>
+      `);
+    }
+    function openSyncDrawer() {
+      openDrawer('CLOUD SYNC · 免密云端同步', `
+        <h2 style="font-family:var(--serif);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:10px;">邮箱免密同步档案</h2>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.8;margin-bottom:18px;">输入邮箱接收一次性校验码，即可跨设备同步全部排盘记录与全书章节。</p>
+        <div class="form-field" style="margin-bottom:14px;">
+          <label>常用邮箱 / EMAIL</label>
+          <input type="email" placeholder="name@example.com" />
+        </div>
+        <button class="cta-pill" type="button" onclick="closeDrawer()">
+          <span>发送校验码</span>
+          <span class="cta-disc">→</span>
+        </button>
+      `);
+    }
+
+    function renderAllWorkbench() {
+      renderPersonas();
+      renderBoard();
+      renderVerdict();
+      renderQA();
+    }
+
+    /* ── Boot ───────────────────────────────────────────────────────────── */
+    initCities();
+    buildHeroDial();
+    buildSolarRing();
+    renderAllWorkbench();
+    setSolarProof('real');
+    renderHeming();
+    renderBooks();
+    renderStars();
+    renderReports();
+
+    window.addEventListener('resize', syncAllSliders);
+    document.fonts?.ready.then(() => requestAnimationFrame(syncAllSliders));
+    requestAnimationFrame(() => setTimeout(syncAllSliders, 60));
+  </script>
+</body>
+</html>

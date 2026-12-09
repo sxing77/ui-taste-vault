@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-08",
+  "styles": [
+    {
+      "id": "01-swiss-industrial",
+      "file": "01-swiss-industrial.json",
+      "name": "瑞士精密工业仪器",
+      "category": "工具站",
+      "accent": "#FF4D00",
+      "canvas": "#E6E4DD",
+      "mode": "light"
+    },
+    {
+      "id": "02-neo-arcade",
+      "file": "02-neo-arcade.json",
+      "name": "赛博战术机能粗野",
+      "category": "游戏站",
+      "accent": "#D9FF00",
+      "canvas": "#08080A",
+      "mode": "dark"
+    },
+    {
+      "id": "03-archival-index",
+      "file": "03-archival-index.json",
+      "name": "新包豪斯档案索引",
+      "category": "导航站",
+      "accent": "#D9381E",
+      "canvas": "#F4F1EA",
+      "mode": "light"
+    },
+    {
+      "id": "04-velour-sculpture",
+      "file": "04-velour-sculpture.json",
+      "name": "雕塑光影与胶片暗曜",
+      "category": "先锋产品站",
+      "accent": "#E6C79C",
+      "canvas": "#0A0B0E",
+      "mode": "dark"
+    },
+    {
+      "id": "05-crt-terminal",
+      "file": "05-crt-terminal.json",
+      "name": "复古磷光 CRT 终端",
+      "category": "极客工具站",
+      "accent": "#FFB000",
+      "canvas": "#0B0D0B",
+      "mode": "dark"
+    },
+    {
+      "id": "06-cad-blueprint",
+      "file": "06-cad-blueprint.json",
+      "name": "建筑蓝图 CAD 工程图纸",
+      "category": "工程与文档站",
+      "accent": "#FFE066",
+      "canvas": "#0E3473",
+      "mode": "dark"
+    },
+    {
+      "id": "07-tokyo-zine",
+      "file": "07-tokyo-zine.json",
+      "name": "东京粗野独立杂志 Zine",
+      "category": "潮流与内容站",
+      "accent": "#FF2E93",
+      "canvas": "#FFFDF7",
+      "mode": "light"
+    },
+    {
+      "id": "08-kyoto-editorial",
+      "file": "08-kyoto-editorial.json",
+      "name": "京都暖石与草木纸感",
+      "category": "桌面软件与阅读",
+      "accent": "#2E6F56",
+      "canvas": "#F6F3EC",
+      "mode": "light"
+    },
+    {
+      "id": "09-tesla-wrap",
+      "file": "09-tesla-wrap.json",
+      "name": "暗曜展台工业极简（Tesla Wrap）",
+      "category": "3D交互工具站",
+      "accent": "#FAFAFA",
+      "canvas": "#0A0A0A",
+      "mode": "dark",
+      "capture": "captures/09-tesla-wrap.png",
+      "foldCapture": "captures/09-tesla-wrap-fold.png"
+    },
+    {
+      "id": "10-jdesign-portfolio",
+      "file": "10-jdesign-portfolio.json",
+      "name": "暗墨衬线叠卡展陈（JDesign）",
+      "category": "先锋作品集",
+      "accent": "#BFEE16",
+      "canvas": "#000000",
+      "mode": "dark",
+      "capture": "captures/10-jdesign-portfolio-fold.png",
+      "foldCapture": "captures/10-jdesign-portfolio.png"
+    }
+  ]
+}

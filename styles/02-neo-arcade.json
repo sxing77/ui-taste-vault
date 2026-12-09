@@ -1,0 +1,63 @@
+{
+  "id": "02-neo-arcade",
+  "name": "赛博战术机能粗野",
+  "enName": "Neo-Arcade Tactical Brutalism",
+  "bestFor": ["游戏站", "独立游戏官网", "潮玩/电竞活动站", "互动体验站"],
+  "inspiration": ["Arknights Concept Web", "Kojima Productions", "Tokyo Techwear Zine"],
+  "summary": "深炭黑墨底、45° 机能斜切倒角、高电压酸柠黄与警示猩红、巨幅跨屏展示字与战术 HUD 信息图层。",
+  "tokens": {
+    "--ut-bg-canvas": "#08080A",
+    "--ut-bg-surface": "#111116",
+    "--ut-bg-elevated": "#181820",
+    "--ut-bg-inverted": "#D9FF00",
+    "--ut-ink-primary": "#F4F4EE",
+    "--ut-ink-secondary": "#B4B4C2",
+    "--ut-ink-muted": "#747484",
+    "--ut-ink-on-inverted": "#08080A",
+    "--ut-border-subtle": "rgba(244, 244, 238, 0.14)",
+    "--ut-border-strong": "#D9FF00",
+    "--ut-accent": "#D9FF00",
+    "--ut-accent-hover": "#FFFFFF",
+    "--ut-accent-soft": "rgba(217, 255, 0, 0.14)",
+    "--ut-accent-ink": "#08080A",
+    "--ut-danger": "#FF2E42",
+    "--ut-success": "#22C55E",
+    "--ut-radius-card": "0px",
+    "--ut-radius-control": "0px",
+    "--ut-radius-pill": "0px",
+    "--ut-border-width": "1px",
+    "--ut-clip-card": "polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))",
+    "--ut-clip-control": "polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)",
+    "--ut-shadow-card": "none",
+    "--ut-shadow-control": "none",
+    "--ut-shadow-control-active": "none",
+    "--ut-press-y": "1px",
+    "--ut-grain-opacity": "0.025",
+    "--ut-grid-pattern": "linear-gradient(rgba(217,255,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(217,255,0,0.04) 1px, transparent 1px)",
+    "--ut-grid-size": "44px 44px",
+    "--ut-backdrop-blur": "8px",
+    "--ut-font-display": "\"Arial Black\", \"Impact\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-body": "\"PingFang SC\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "900",
+    "--ut-display-tracking": "-0.03em",
+    "--ut-ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "--ut-duration": "140ms"
+  },
+  "layoutGrammar": [
+    "全宽巨幅展示字 + 描边镂空字叠层，配合酸柠黄跑马灯信息带分割上下叙事",
+    "主区域采用左档案矩阵 + 右侧固定战术 HUD 详情面板（多维数值条/状态码）",
+    "所有卡片与主按钮使用 45° 斜切 clip-path，彻底消灭圆角柔和感",
+    "背景铺设 44px 极淡战术坐标网格，强调机能空间感"
+  ],
+  "signatureMoves": [
+    "选中态直接高亮 2px 酸柠黄外轮廓或高反差反色",
+    "状态指示器用步进闪烁小红点（steps(2)）",
+    "编码角标 FILE // 01 与双斜杠分隔符贯穿全站"
+  ],
+  "forbidden": [
+    "禁止使用紫蓝渐变（AI 廉价赛博朋克重灾区）",
+    "禁止使用 rounded-xl / rounded-2xl 圆角",
+    "禁止过多发光模糊盒阴影导致画面发脏"
+  ]
+}

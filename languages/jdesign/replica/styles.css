@@ -1,0 +1,805 @@
+/* ==========================================================================
+   J'DESIGN — 1:1 Full-Site High-Fidelity Design Language Replica
+   7-Section Cinematic Scroll Architecture · Noto Serif SC · #0D0B14 · #BFEE16
+   ========================================================================== */
+
+:root {
+  --bg: #000000;
+  --deck: #0e0d14;
+  --deck-deep: #09080f;
+  --glass-dark: rgba(24, 27, 32, 0.76);
+  --glass-mid: rgba(34, 38, 44, 0.74);
+  --ink: #ffffff;
+  --ink-soft: #b6b4c0;
+  --ink-muted: #767482;
+  --volt: #bfee16;
+  --volt-hi: #d6ff3d;
+  --volt-ink: #0d0b14;
+  --line: rgba(255, 255, 255, 0.13);
+  --line-hi: rgba(255, 255, 255, 0.24);
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --mono: "JetBrains Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: #000; }
+body {
+  background: #000;
+  color: var(--ink);
+  font-family: var(--serif);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   FIXED MINIMAL TOP-LEFT BRAND HEADER ONLY (Zero SaaS nav clutter!)
+   ========================================================================== */
+.jd-fixed-logo {
+  position: fixed;
+  top: 28px;
+  left: 38px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.jd-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 9px;
+  background: #0b0a10;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.jd-wordmark {
+  font-family: "Space Grotesk", "Arial Black", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* Signature Acid-Volt Wide Rectangular CTA (Exact 171x56 ratio) */
+.volt-btn {
+  appearance: none;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 168px;
+  height: 56px;
+  padding: 8px 13px 9px;
+  border: none;
+  border-radius: 4px;
+  background: var(--volt);
+  color: var(--volt-ink);
+  font-family: var(--serif);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.volt-btn:hover { background: var(--volt-hi); }
+.volt-btn .arr {
+  align-self: flex-end;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  transition: transform 0.2s var(--ease);
+}
+.volt-btn:hover .arr { transform: translate(3px, -3px); }
+.volt-btn.wide { width: 100%; max-width: 474px; }
+
+/* ==========================================================================
+   SECTION 1: FULL-BLEED CINEMATIC HALFTONE HUD OPENING (hero-top.png)
+   ========================================================================== */
+.hero-sec {
+  position: relative;
+  height: 100vh;
+  min-height: 760px;
+  background: #04060a;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 48px 54px;
+}
+
+#heroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(6, 14, 30, 0.15) 0%, rgba(2, 4, 8, 0.78) 85%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 25%, transparent 65%, #000000 100%);
+  pointer-events: none;
+}
+
+.hero-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-image: radial-gradient(rgba(120, 185, 255, 0.18) 1px, transparent 0);
+  background-size: 6px 6px;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.hero-caption h1 {
+  font-size: clamp(44px, 5.8vw, 82px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+.hero-caption p {
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.74);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   SECTION 2: 5 FULL-WIDTH STICKY STACKED DECKS + FLOATING 5-THUMBNAIL DOCK
+   ========================================================================== */
+.decks-stage {
+  position: relative;
+  background: #050812;
+  padding: 54px 28px 140px;
+}
+
+/* Subtle angled blue/dark halftone visual gallery behind the stacked cards */
+.decks-backdrop {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(18, 72, 220, 0.36), transparent 52%),
+    radial-gradient(circle at 80% 72%, rgba(28, 96, 255, 0.28), transparent 55%),
+    #060a14;
+}
+
+.decks-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 0),
+    repeating-linear-gradient(-24deg, rgba(16, 62, 180, 0.16) 0 120px, rgba(6, 12, 28, 0.32) 120px 240px);
+  background-size: 5px 5px, 100% 100%;
+  opacity: 0.75;
+}
+
+/* Floating 5-Thumbnail Mini Switcher Dock (Exact scroll-2/scroll-3 placement!) */
+.thumb-dock {
+  position: fixed;
+  top: 32px;
+  right: 26%;
+  z-index: 55;
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  background: rgba(14, 14, 20, 0.84);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+
+.thumb-dock.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.thumb-btn {
+  appearance: none;
+  width: 52px;
+  height: 44px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  background: #141420;
+  transition: transform 0.18s var(--ease), border-color 0.18s;
+}
+.thumb-btn:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.55); }
+.thumb-btn.active { border-color: var(--volt); box-shadow: 0 0 0 1px var(--volt); }
+.thumb-btn img, .thumb-btn canvas, .thumb-btn .mini-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Stacked Cards Track */
+.deck-list {
+  position: relative;
+  z-index: 2;
+  max-width: 1384px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.case-card {
+  position: sticky;
+  top: calc(28px + var(--ci, 0) * 18px);
+  background: var(--deck);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 22px 24px;
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 24% 48% 28%;
+  gap: 0;
+  box-shadow:
+    0 12px 0 -5px rgba(34, 34, 42, 0.9),
+    0 24px 0 -10px rgba(52, 52, 62, 0.72),
+    0 34px 72px rgba(0, 0, 0, 0.85);
+  transform-origin: center top;
+  will-change: transform, filter;
+  transition: transform 0.12s linear, filter 0.12s linear;
+}
+
+.cc-left {
+  padding: 58px 24px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cc-h2 {
+  font-size: clamp(34px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.cc-sub {
+  margin-top: 12px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.cc-discipline {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+/* Center Bleed High-Tension Artwork Stage (Exact 48% wide centerpiece!) */
+.cc-visual {
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  height: 576px;
+  background: #0a0a12;
+  cursor: pointer;
+}
+
+.cc-visual > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+
+.cc-visual:hover > img,
+.cc-visual:hover .art-stage {
+  transform: scale(1.025);
+}
+
+.art-stage {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s var(--ease);
+  position: relative;
+}
+
+/* Right Museum Plaque Column */
+.cc-right {
+  padding: 0 8px 12px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.cc-right-inner {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.cc-h3 {
+  font-size: clamp(28px, 2.5vw, 36px);
+  font-weight: 500;
+  line-height: 1.24;
+  margin-bottom: 12px;
+}
+
+.cc-desc {
+  font-size: 13.5px;
+  line-height: 1.82;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+
+.cc-tags {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: #e4e2ec;
+}
+
+/* ==========================================================================
+   SECTION 3: 70PX GIANT SERIF MANIFESTO WITH INLINE VISUAL BADGES (scroll-4)
+   ========================================================================== */
+.manifesto-stage {
+  position: relative;
+  min-height: 82vh;
+  padding: 120px 32px 140px;
+  background: #060608;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.manifesto-mosaic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  opacity: 0.22;
+  filter: saturate(1.1) contrast(1.1);
+  pointer-events: none;
+}
+
+.manifesto-mosaic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.72) 1.5px, transparent 0);
+  background-size: 6px 6px;
+}
+
+.manifesto-wrap {
+  position: relative;
+  z-index: 3;
+  max-width: 780px;
+  margin-left: 10%;
+}
+
+.manifesto-h {
+  font-size: clamp(40px, 4.9vw, 70px);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.015em;
+}
+
+.inline-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(54px, 5.2vw, 78px);
+  height: clamp(38px, 3.6vw, 54px);
+  border-radius: 5px;
+  vertical-align: middle;
+  margin: 0 10px;
+  transform: translateY(-5px);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-align: center;
+  overflow: hidden;
+}
+
+.inline-tile.blue {
+  background: linear-gradient(135deg, #1b4bff 0%, #0a24b8 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(27, 75, 255, 0.45);
+}
+
+.inline-tile.dark {
+  background: linear-gradient(135deg, #1f222a 0%, #0b0c10 100%);
+  color: #e4e4ec;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.manifesto-volt { color: var(--volt); }
+
+/* ==========================================================================
+   SECTIONS 4 & 5: LUMINOUS CYAN-BLUE HALFTONE BACKDROP (process.png + scroll-5)
+   ========================================================================== */
+.luminous-zone {
+  position: relative;
+  background-image: url("./assets/bg-contact-halftone.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 110px 24px 150px;
+}
+
+/* Vibrant prism tint layer + fine halftone dot overlay matching JDesign */
+.luminous-zone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(640px circle at 84% 26%, rgba(44, 96, 255, 0.32), transparent 56%),
+    radial-gradient(540px circle at 12% 38%, rgba(132, 108, 255, 0.24), transparent 52%),
+    radial-gradient(rgba(20, 40, 80, 0.12) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 6px 6px;
+  pointer-events: none;
+}
+
+.glass-column {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.glass-panel {
+  background: var(--glass-dark);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 24px 32px 32px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+}
+
+.glass-brow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.62);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.glass-brow .volt { color: var(--volt); }
+
+.proc-h2 {
+  font-size: clamp(40px, 4.8vw, 68px);
+  font-weight: 700;
+  line-height: 1.18;
+  margin: 44px 0 42px;
+  letter-spacing: -0.02em;
+}
+
+.proc-intro-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  padding-left: 112px;
+}
+
+.proc-intro-foot p {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 22px;
+  max-width: 480px;
+}
+
+/* 4 Process Step Frosted Cards (Exact process.png geometry!) */
+.step-card {
+  background: var(--glass-dark);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  padding: 34px 36px;
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 24px;
+  align-items: start;
+  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease), background 0.22s;
+}
+
+.step-card:hover {
+  border-color: rgba(191, 238, 22, 0.45);
+  background: rgba(20, 23, 28, 0.86);
+  transform: translateY(-2px);
+}
+
+.step-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  color: var(--volt);
+  margin-top: 8px;
+}
+
+.step-body h3 {
+  font-size: clamp(28px, 2.5vw, 36px);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.step-body p {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.step-body a {
+  color: var(--volt);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(191, 238, 22, 0.45);
+}
+
+/* Section 5: Centered Contact Cinema Card (scroll-5.png) */
+.contact-spacer {
+  height: 130px;
+}
+
+.contact-card {
+  background: rgba(42, 48, 52, 0.78);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 20px 30px 28px;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.32);
+}
+
+.contact-mid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 64px 0 34px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: nowrap;
+}
+
+.contact-mid h2 {
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.contact-foot {
+  padding-top: 22px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--volt);
+  max-width: 520px;
+}
+
+/* ==========================================================================
+   SECTION 6: MONUMENTAL STICKY REVEAL FOOTER (footer.png)
+   ========================================================================== */
+.jd-footer {
+  position: relative;
+  background: #0c0b12;
+  overflow: hidden;
+  padding: 44px 48px 32px;
+}
+
+.footer-watermark {
+  position: absolute;
+  top: -10px;
+  left: 44%;
+  transform: translateX(-50%);
+  width: 680px;
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.footer-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.back-top {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 12.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.back-top span { color: var(--volt); font-family: var(--mono); }
+.back-top:hover { color: #fff; }
+
+.footer-top-rule { flex: 1; height: 1px; background: var(--line); }
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1.6fr 0.75fr 0.75fr 0.75fr 0.75fr;
+  gap: 28px;
+  padding-bottom: 72px;
+}
+
+.footer-bio h3 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.footer-bio p {
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--ink-muted);
+  max-width: 280px;
+}
+
+.f-col h4 {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+.f-col a {
+  display: block;
+  color: #e4e2ec;
+  text-decoration: none;
+  font-size: 13.5px;
+  margin-bottom: 12px;
+  transition: color 0.16s;
+}
+.f-col a:hover { color: var(--volt); }
+
+.footer-copy {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 26px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.08em;
+}
+
+.monument-wordmark {
+  width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   CASE STUDY DRAWER & CONTACT MODAL
+   ========================================================================== */
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease);
+}
+.mask.open { opacity: 1; pointer-events: auto; }
+
+.case-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(720px, 95vw);
+  background: #0d0b14;
+  border-left: 1px solid var(--line-hi);
+  z-index: 85;
+  transform: translateX(100%);
+  transition: transform 0.36s var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+.case-drawer.open { transform: translateX(0); }
+
+.cd-head {
+  padding: 24px 30px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cd-close {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--line-hi);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.cd-close:hover { border-color: var(--volt); color: var(--volt); }
+.cd-body {
+  padding: 30px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+@media (max-width: 1080px) {
+  .case-card { grid-template-columns: 1fr; position: static; min-height: auto; gap: 20px; }
+  .cc-visual { height: 340px; }
+  .cc-right { padding: 0; }
+  .thumb-dock { display: none; }
+  .manifesto-wrap { margin-left: 0; }
+  .proc-intro-foot { padding-left: 0; }
+  .footer-cols { grid-template-columns: 1fr 1fr; }
+}

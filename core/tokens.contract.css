@@ -1,0 +1,55 @@
+/* ==========================================================================
+   UI TASTE KERNEL — UNIVERSAL SEMANTIC TOKEN CONTRACT (v1.0)
+   所有风格基因包必须实现这 6 组语义变量；所有组件禁止硬编码色值/圆角/阴影。
+   ========================================================================== */
+
+:root {
+  /* 1. Surface Hierarchy (4-tier elevation without flat notepad look) */
+  --ut-bg-canvas: #f4f1ea;
+  --ut-bg-surface: #ece7dc;
+  --ut-bg-elevated: #ffffff;
+  --ut-bg-inverted: #161513;
+
+  /* 2. Ink & Structural Lines */
+  --ut-ink-primary: #161513;
+  --ut-ink-secondary: #5c5952;
+  --ut-ink-muted: #8a867e;
+  --ut-ink-on-inverted: #f4f1ea;
+  --ut-border-subtle: rgba(22, 21, 19, 0.14);
+  --ut-border-strong: #161513;
+
+  /* 3. Signal Accent (Restrained: max 1 primary + 1 alert) */
+  --ut-accent: #ff4d00;
+  --ut-accent-hover: #d94000;
+  --ut-accent-soft: rgba(255, 77, 0, 0.12);
+  --ut-accent-ink: #ffffff;
+  --ut-danger: #dc2626;
+  --ut-success: #16a34a;
+
+  /* 4. Geometry & Structural Grammar (The soul of each style) */
+  --ut-radius-card: 0px;
+  --ut-radius-control: 0px;
+  --ut-radius-pill: 999px;
+  --ut-border-width: 1.5px;
+  --ut-clip-card: none;
+  --ut-clip-control: none;
+
+  /* 5. Material, Depth & Surface Texture */
+  --ut-shadow-card: 6px 6px 0 rgba(22, 21, 19, 0.12);
+  --ut-shadow-control: 0 3px 0 #161513;
+  --ut-shadow-control-active: 0 1px 0 #161513;
+  --ut-press-y: 2px;
+  --ut-grain-opacity: 0;
+  --ut-grid-pattern: none;
+  --ut-grid-size: 24px 24px;
+  --ut-backdrop-blur: 0px;
+
+  /* 6. Typography & Motion */
+  --ut-font-display: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --ut-font-body: "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+  --ut-font-mono: "JetBrains Mono", Consolas, "Liberation Mono", monospace;
+  --ut-display-weight: 800;
+  --ut-display-tracking: -0.025em;
+  --ut-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ut-duration: 160ms;
+}

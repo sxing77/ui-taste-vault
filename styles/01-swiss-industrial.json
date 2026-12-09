@@ -1,0 +1,63 @@
+{
+  "id": "01-swiss-industrial",
+  "name": "瑞士精密工业仪器",
+  "enName": "Swiss Industrial Instrument",
+  "bestFor": ["工具站", "在线实验室", "参数工作台", "硬件/效率产品"],
+  "inspiration": ["Teenage Engineering", "Braun / Dieter Rams", "Swiss International Grid"],
+  "summary": "哑光阳极铝灰机身、1.5px 精密黑框网格、物理按压硬阴影与唯一信号橙强调色，彻底告别白底蓝按钮表单。",
+  "tokens": {
+    "--ut-bg-canvas": "#E6E4DD",
+    "--ut-bg-surface": "#DAD7CE",
+    "--ut-bg-elevated": "#F3F2ED",
+    "--ut-bg-inverted": "#141413",
+    "--ut-ink-primary": "#141413",
+    "--ut-ink-secondary": "#55534C",
+    "--ut-ink-muted": "#7C7970",
+    "--ut-ink-on-inverted": "#F3F2ED",
+    "--ut-border-subtle": "#C2BFB6",
+    "--ut-border-strong": "#141413",
+    "--ut-accent": "#FF4D00",
+    "--ut-accent-hover": "#D43D00",
+    "--ut-accent-soft": "rgba(255, 77, 0, 0.12)",
+    "--ut-accent-ink": "#FFFFFF",
+    "--ut-danger": "#DC2626",
+    "--ut-success": "#16A34A",
+    "--ut-radius-card": "0px",
+    "--ut-radius-control": "0px",
+    "--ut-radius-pill": "2px",
+    "--ut-border-width": "1.5px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "6px 6px 0 rgba(20, 20, 19, 0.14)",
+    "--ut-shadow-control": "0 3px 0 #141413",
+    "--ut-shadow-control-active": "0 1px 0 #141413",
+    "--ut-press-y": "2px",
+    "--ut-grain-opacity": "0",
+    "--ut-grid-pattern": "radial-gradient(circle at 1px 1px, rgba(20,20,19,0.10) 1px, transparent 0)",
+    "--ut-grid-size": "20px 20px",
+    "--ut-backdrop-blur": "0px",
+    "--ut-font-display": "\"Space Grotesk\", \"PingFang SC\", \"Helvetica Neue\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-body": "\"PingFang SC\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "800",
+    "--ut-display-tracking": "-0.02em",
+    "--ut-ease": "cubic-bezier(0.2, 0, 0, 1)",
+    "--ut-duration": "100ms"
+  },
+  "layoutGrammar": [
+    "采用精密外框 + 1.5px 内部边框分割成多舱室仪器面板，绝不用悬浮大圆角卡片",
+    "顶部用仪器状态条（型号铭牌 + 等宽实时遥测读数 + 发光绿点 LED），取代笨重导航栏",
+    "每个区块左上角标配等宽编号刻度（01 // MODULE）与右上角状态码",
+    "核心画布/输出区采用高反差黑底示波窗，与暖灰操作区形成硬核工具对比"
+  ],
+  "signatureMoves": [
+    "按键使用实体硬阴影 + 点击物理下沉 translateY(2px)",
+    "所有数值强制 font-variant-numeric: tabular-nums",
+    "关键快捷键角标 [⌘K] / [SPACE] 露出"
+  ],
+  "forbidden": [
+    "禁止使用大于 4px 的圆角",
+    "禁止使用弥散柔和阴影或彩色渐变背景",
+    "禁止出现超过 1 个高饱和信号色"
+  ]
+}

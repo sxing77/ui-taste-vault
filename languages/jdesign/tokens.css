@@ -1,0 +1,49 @@
+/* ==========================================================================
+   JDesign Design Language Kit — Semantic & Motion Tokens (v1.0)
+   Deep-replicated from https://jdesign-portfolio-deploy.vercel.app/
+   ========================================================================== */
+
+:root {
+  /* Theater Surfaces */
+  --jd-bg-theater: #000000;
+  --jd-bg-deck: #0d0b14;
+  --jd-bg-deck-elev: #151220;
+  --jd-bg-glass: rgba(38, 42, 46, 0.72);
+
+  /* Editorial Ink */
+  --jd-ink-primary: #f7f6fa;
+  --jd-ink-secondary: #a8a6b3;
+  --jd-ink-muted: #72707e;
+  --jd-ink-dark: #0d0b14;
+
+  /* Acid-Volt Signal (Only color accent!) */
+  --jd-volt: #bfee16;
+  --jd-volt-hover: #d4ff38;
+  --jd-volt-soft: rgba(191, 238, 22, 0.14);
+
+  /* Precision Hairlines */
+  --jd-line: rgba(255, 255, 255, 0.12);
+  --jd-line-strong: rgba(255, 255, 255, 0.24);
+
+  /* Physical Stacked Deck Depth */
+  --jd-deck-shadow:
+    0 11px 0 -4px #1e1d26,
+    0 22px 0 -9px #2f2e39,
+    0 34px 70px rgba(0, 0, 0, 0.82);
+
+  /* Geometry */
+  --jd-radius-deck: 12px;
+  --jd-radius-cta: 4px;
+  --jd-radius-dock: 10px;
+  --jd-radius-frame: 8px;
+
+  /* Editorial Chinese Serif Typography */
+  --jd-font-serif: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --jd-font-mono: "JetBrains Mono", Consolas, monospace;
+
+  /* Scale & Motion */
+  --jd-header-h: 68px;
+  --jd-ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --jd-dur-fast: 180ms;
+  --jd-dur-stage: 420ms;
+}

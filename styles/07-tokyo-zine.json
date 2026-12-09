@@ -1,0 +1,60 @@
+{
+  "id": "07-tokyo-zine",
+  "name": "东京粗野独立杂志 Zine",
+  "enName": "Tokyo Pop Brutalist Zine",
+  "bestFor": ["独立游戏/潮玩站", "创意导航站", "音乐/文化/社区站", "活动落地页"],
+  "inspiration": ["Japanese Indie Zines", "Gumroad Neo-Brutalism", "Shibuya Street Posters"],
+  "summary": "纯白画纸与粗黑实线边框（2.5px）、高饱和撞色标签（荧光粉/电光黄）、夸张实体硬投影与不规则拼贴版式，活力与记忆点极强。",
+  "tokens": {
+    "--ut-bg-canvas": "#FFFDF7",
+    "--ut-bg-surface": "#F7F3E6",
+    "--ut-bg-elevated": "#FFFFFF",
+    "--ut-bg-inverted": "#111111",
+    "--ut-ink-primary": "#111111",
+    "--ut-ink-secondary": "#383633",
+    "--ut-ink-muted": "#6D6A64",
+    "--ut-ink-on-inverted": "#FFFDF7",
+    "--ut-border-subtle": "#111111",
+    "--ut-border-strong": "#111111",
+    "--ut-accent": "#FF2E93",
+    "--ut-accent-hover": "#FFE500",
+    "--ut-accent-soft": "#FFE500",
+    "--ut-accent-ink": "#FFFFFF",
+    "--ut-danger": "#EF4444",
+    "--ut-success": "#00C853",
+    "--ut-radius-card": "6px",
+    "--ut-radius-control": "6px",
+    "--ut-radius-pill": "999px",
+    "--ut-border-width": "2.5px",
+    "--ut-clip-card": "none",
+    "--ut-clip-control": "none",
+    "--ut-shadow-card": "6px 6px 0 #111111",
+    "--ut-shadow-control": "4px 4px 0 #111111",
+    "--ut-shadow-control-active": "1px 1px 0 #111111",
+    "--ut-press-y": "3px",
+    "--ut-grain-opacity": "0.02",
+    "--ut-grid-pattern": "radial-gradient(circle at 2px 2px, rgba(17,17,17,0.12) 1.2px, transparent 0)",
+    "--ut-grid-size": "18px 18px",
+    "--ut-backdrop-blur": "0px",
+    "--ut-font-display": "\"Arial Black\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-body": "\"PingFang SC\", \"Helvetica Neue\", \"Microsoft YaHei\", sans-serif",
+    "--ut-font-mono": "\"JetBrains Mono\", Consolas, monospace",
+    "--ut-display-weight": "900",
+    "--ut-display-tracking": "-0.03em",
+    "--ut-ease": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "--ut-duration": "150ms"
+  },
+  "layoutGrammar": [
+    "全站所有容器统一 2.5px 纯黑描边 + 6px 纯黑实体硬投影，形成强漫画/独立出版物轮廓",
+    "故意打破整齐对称：引入轻微倾斜贴纸标签（rotate(-2deg)）、高反差电光黄高亮底块",
+    "信息卡片大小错落有致（主推大卡 + 紧凑小卡混排），杜绝乏味等宽矩阵"
+  ],
+  "signatureMoves": [
+    "按钮悬停位移 -2px 且硬阴影放大，点击瞬间压平到 1px",
+    "关键数字/价格采用贴纸徽章形式溢出卡片边角"
+  ],
+  "forbidden": [
+    "禁止出现模糊柔和阴影（box-shadow blur 必须为 0）",
+    "禁止细灰模糊边框，边框必须是果断纯黑"
+  ]
+}

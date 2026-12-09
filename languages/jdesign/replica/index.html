@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J'DESIGN | 视觉即语言 — 1:1 高保真设计语言复刻母板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Serif+SC:wght@500;700;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    /* Card 01 Handcrafted Ultra-Crisp 3-Phone Fintech Showcase */
+    .mob-stage {
+      width: 100%; height: 100%;
+      background: linear-gradient(180deg, #F6F9FF 0%, #EEF4FF 62%, #1B63FF 62%, #0E4BE8 100%);
+      padding: 22px 18px 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      font-family: "Space Grotesk", "PingFang SC", sans-serif; color: #0B1222;
+      overflow: hidden;
+    }
+    .mob-top-tag { font-weight: 900; font-size: 16px; letter-spacing: 0.04em; color: #161C2C; }
+    .phones-row {
+      display: grid; grid-template-columns: 0.78fr 1.08fr 1.05fr; gap: 14px; align-items: end;
+      height: 88%; transform: translateY(12px);
+    }
+    .phone {
+      background: #FFF; border-radius: 24px 24px 0 0; padding: 14px 12px 18px;
+      box-shadow: 0 22px 48px rgba(10, 38, 120, 0.22); height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .phone.blue { background: linear-gradient(180deg, #0D5BFF 0%, #0A46D6 56%, #F6F8FC 56%, #FFF 100%); color: #FFF; }
+    .radar-rings {
+      width: 120px; height: 120px; margin: 18px auto 6px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.42) 0 18%, rgba(255,255,255,0.22) 19% 46%, rgba(255,255,255,0.10) 47% 78%, transparent 79%);
+      display: grid; place-items: center; position: relative;
+    }
+    .radar-core { width: 22px; height: 22px; border-radius: 50%; background: #FFF; box-shadow: 0 0 20px rgba(255,255,255,0.85); }
+    .mini-card-w { background: #FFF; color: #0E172A; border-radius: 14px; padding: 10px 12px; box-shadow: 0 6px 18px rgba(15,35,90,0.08); margin-top: 8px; }
+
+    /* Card 04 Electric Royal Blue Character Triptych Stage */
+    .char-stage {
+      width: 100%; height: 100%; background: #182CFF; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .char-bg-type {
+      position: absolute; top: -14px; left: 0; right: 0; text-align: center;
+      font-family: "Space Grotesk", "Arial Black", sans-serif; font-size: 112px; font-weight: 900;
+      letter-spacing: -0.04em; color: #BFEE16; line-height: 0.85; opacity: 0.94; pointer-events: none;
+    }
+
+    /* Card 05 Vivid Cobalt AIGC Triptych Gallery */
+    .aigc-stage {
+      width: 100%; height: 100%; background: #193BFF; padding: 20px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; position: relative;
+    }
+    .aigc-panel {
+      border-radius: 6px; overflow: hidden; position: relative;
+      border: 1px solid rgba(255,255,255,0.24);
+      display: flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- FIXED TOP-LEFT BRAND SEAL ONLY (Zero SaaS nav tabs!) -->
+  <a class="jd-fixed-logo" href="#top" aria-label="J'Design 回到顶部">
+    <span class="jd-mark">
+      <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+        <path d="M16 5V17.5C16 20.5 13.8 22.5 10.4 22.5H6.5V19.2H9.9C11.5 19.2 12.3 18.4 12.3 16.8V5H16Z" fill="#FFFFFF"/>
+        <path d="M19.5 5H22.8L20.8 10.2H18.2L19.5 5Z" fill="#BFEE16"/>
+      </svg>
+    </span>
+    <span class="jd-wordmark">J'DESIGN</span>
+  </a>
+
+  <!-- FLOATING TOP-RIGHT 5-THUMBNAIL SWITCHER DOCK (Visible ONLY inside Stacked Deck!) -->
+  <nav class="thumb-dock" id="thumbDock" aria-label="作品叠卡快速切换">
+    <button class="thumb-btn active" data-target="0" title="01 移动端UX设计">
+      <div class="mini-art" style="background:linear-gradient(135deg,#F6F9FF 45%,#0D5BFF 45%);"></div>
+    </button>
+    <button class="thumb-btn" data-target="1" title="02 桌面端UX设计">
+      <img src="./assets/work-02-desktop.jpg" alt="桌面端" />
+    </button>
+    <button class="thumb-btn" data-target="2" title="03 高端三维芯片视觉">
+      <div class="mini-art" style="background:radial-gradient(circle,#00F0FF 0%,#0848FF 48%,#03102E 100%);"></div>
+    </button>
+    <button class="thumb-btn" data-target="3" title="04 游戏角色设计">
+      <div class="mini-art" style="background:linear-gradient(180deg,#182CFF 60%,#BFEE16 60%,#111 76%);"></div>
+    </button>
+    <button class="thumb-btn" data-target="4" title="05 AIGC设计一站式">
+      <div class="mini-art" style="background:linear-gradient(135deg,#193BFF 25%,#E8C168 55%,#142654 100%);"></div>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       SECTION 1: FULL-BLEED CINEMATIC HALFTONE HUD OPENING (hero-top.png)
+       ====================================================================== -->
+  <section class="hero-sec" id="top">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="hero-halftone"></div>
+
+    <div class="hero-overlay">
+      <div class="hero-caption">
+        <h1>视觉即语言。</h1>
+        <p>独立视觉设计工作室 · 品牌识别 / 数字体验 / 三维视觉 / AIGC 创意引擎</p>
+      </div>
+      <a class="volt-btn" href="#works">
+        <span class="arr">↗</span>
+        <span>探索<br/>我的设计</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 2: 5 FULL-WIDTH STICKY STACKED CASE CARDS (scroll-1..3)
+       ====================================================================== -->
+  <section class="decks-stage" id="works">
+    <div class="decks-backdrop" aria-hidden="true"></div>
+
+    <div class="deck-list" id="deckList">
+      <!-- CARD 01: Mobile UX -->
+      <article class="case-card" style="--ci:0" data-case="0">
+        <div class="cc-left">
+          <div>
+            <h2 class="cc-h2">移动端UX<br/>设计</h2>
+            <div class="cc-sub">金融APP设计</div>
+          </div>
+          <div class="cc-discipline"><span>◺</span><span>HERO APP PAGE</span></div>
+        </div>
+
+        <div class="cc-visual" onclick="openCase(0)">
+          <div class="art-stage mob-stage">
+            <div class="mob-top-tag">HERO PAGE</div>
+            <div class="phones-row">
+              <!-- Left Phone: Card & Toggles -->
+              <div class="phone">
+                <div>
+                  <div style="background:linear-gradient(135deg,#1765FF,#0A44D9);border-radius:14px;padding:14px 12px;color:#FFF;margin-bottom:14px;">
+                    <div style="font-size:10px;opacity:0.75;">VAULT CARD</div>
+                    <div style="font-family:var(--mono);font-size:13px;font-weight:700;margin-top:16px;">5454 · 1721</div>
+                  </div>
+                  <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:8px;">交易控制</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #EEF2F7;font-size:11px;">
+                    <span>即时结算</span><span style="width:28px;height:15px;border-radius:99px;background:#0D5BFF;display:inline-block;"></span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:11px;">
+                    <span>生物验签</span><span style="width:28px;height:15px;border-radius:99px;background:#0D5BFF;display:inline-block;"></span>
+                  </div>
+                </div>
+                <div style="height:28px;border-radius:10px;background:#F1F5F9;"></div>
+              </div>
+
+              <!-- Center Phone: Nearby Pay Radar -->
+              <div class="phone blue">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;opacity:0.9;"><span>‹</span><strong>附近支付</strong><span>···</span></div>
+                  <div class="radar-rings"><div class="radar-core"></div></div>
+                </div>
+                <div>
+                  <div class="mini-card-w">
+                    <div style="font-size:12px;font-weight:700;">请求付款</div>
+                    <div style="font-size:10px;color:#64748B;">向周围联系人快速发起收款 ›</div>
+                  </div>
+                  <div class="mini-card-w">
+                    <div style="font-size:12px;font-weight:700;">发送付款</div>
+                    <div style="font-size:10px;color:#64748B;">零延迟点对点安全划转 ›</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Phone: Live Candlestick Chart -->
+              <div class="phone">
+                <div>
+                  <div style="font-size:10.5px;color:#64748B;margin-bottom:6px;">实时行情数据</div>
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+                    <strong style="font-size:14px;">ETH / USDT</strong>
+                    <span style="font-family:var(--mono);font-size:13px;font-weight:800;color:#0D5BFF;">$7,583.88</span>
+                  </div>
+                  <svg viewBox="0 0 180 120" width="100%" height="128">
+                    <defs>
+                      <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0D5BFF" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#0D5BFF" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 95 L22 82 L44 88 L68 58 L92 66 L118 32 L144 42 L176 14 L176 120 L0 120 Z" fill="url(#cg)"/>
+                    <path d="M0 95 L22 82 L44 88 L68 58 L92 66 L118 32 L144 42 L176 14" fill="none" stroke="#0D5BFF" stroke-width="2.5"/>
+                    <rect x="38" y="68" width="6" height="22" rx="2" fill="#EF4444"/>
+                    <rect x="64" y="46" width="6" height="26" rx="2" fill="#0D5BFF"/>
+                    <rect x="114" y="24" width="6" height="28" rx="2" fill="#0D5BFF"/>
+                    <rect x="140" y="34" width="6" height="20" rx="2" fill="#EF4444"/>
+                    <circle cx="176" cy="14" r="4" fill="#0D5BFF"/>
+                  </svg>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div style="padding:9px;text-align:center;border-radius:10px;background:#EEF2FF;color:#0D5BFF;font-size:12px;font-weight:800;">卖</div>
+                  <div style="padding:9px;text-align:center;border-radius:10px;background:#0D5BFF;color:#FFF;font-size:12px;font-weight:800;">买</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cc-right">
+          <div class="cc-right-inner">
+            <h3 class="cc-h3">鲸融数字交易所</h3>
+            <p class="cc-desc">抵御市场风暴的铠甲。三层加密而敏捷的智能架构，从容应对剧烈波动与突发黑天鹅。透明、安全且高效的旗舰移动端数字资产平台。</p>
+            <div class="cc-tags"><span>UI/UX/Motion</span><span>视觉&amp;动效</span></div>
+            <button class="volt-btn" onclick="openCase(0)"><span class="arr">↗</span><span>了解更多</span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 02: Desktop UX (Our Generated Studio Render!) -->
+      <article class="case-card" style="--ci:1" data-case="1">
+        <div class="cc-left">
+          <div>
+            <h2 class="cc-h2">桌面端UX<br/>设计</h2>
+            <div class="cc-sub">桌面端交易所设计</div>
+          </div>
+          <div class="cc-discipline"><span>◺</span><span>DESKTOP DESIGN</span></div>
+        </div>
+
+        <div class="cc-visual" onclick="openCase(1)">
+          <img src="./assets/work-02-desktop.jpg" alt="鲸控桌面端交易所" />
+        </div>
+
+        <div class="cc-right">
+          <div class="cc-right-inner">
+            <h3 class="cc-h3">鲸控桌面端交易所</h3>
+            <p class="cc-desc">专为高频波动市打造的完美轻量极速智能交易终端。我们最核心的产品，以极端行情中的稳定与效率著称。全链路自研。</p>
+            <div class="cc-tags"><span>UI/UX/MOTION</span><span>视觉&amp;动效</span></div>
+            <button class="volt-btn" onclick="openCase(1)"><span class="arr">↗</span><span>了解更多</span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 03: 3D High-Level Chip (Interactive 60fps Isometric Silicon Canvas!) -->
+      <article class="case-card" style="--ci:2" data-case="2">
+        <div class="cc-left">
+          <div>
+            <h2 class="cc-h2">高端芯片<br/>设计</h2>
+            <div class="cc-sub">高精尖芯片，万款设计供选择</div>
+          </div>
+          <div class="cc-discipline"><span>◺</span><span>HIGH LEVEL CHIP DESIGN</span></div>
+        </div>
+
+        <div class="cc-visual" onclick="openCase(2)">
+          <canvas id="chipCanvas" class="art-stage" style="display:block;"></canvas>
+        </div>
+
+        <div class="cc-right">
+          <div class="cc-right-inner">
+            <h3 class="cc-h3">高端三维芯片视觉</h3>
+            <p class="cc-desc">原创高频交易芯片视觉架构，采用全自研几何光学表达，零纳秒延迟感与卓越吞吐张力，诠释国产封装金融算力核心。</p>
+            <div class="cc-tags"><span>Model/Rendering</span><span>视觉&amp;动效</span></div>
+            <button class="volt-btn" onclick="openCase(2)"><span class="arr">↗</span><span>了解更多</span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 04: Game Character Design on Electric Royal Blue Stage -->
+      <article class="case-card" style="--ci:3" data-case="3">
+        <div class="cc-left">
+          <div>
+            <h2 class="cc-h2">游戏角色<br/>设计</h2>
+            <div class="cc-sub">灵动的游戏角色</div>
+          </div>
+          <div class="cc-discipline"><span>◺</span><span>IP DESIGN</span></div>
+        </div>
+
+        <div class="cc-visual" onclick="openCase(3)">
+          <div class="art-stage char-stage">
+            <div class="char-bg-type">APEX//09</div>
+            <svg viewBox="0 0 680 576" width="100%" height="100%" style="position:relative;z-index:2;">
+              <defs>
+                <linearGradient id="floorB" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#182CFF" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#08127A" stop-opacity="0.85"/>
+                </linearGradient>
+              </defs>
+              <rect y="410" width="680" height="166" fill="url(#floorB)"/>
+              <!-- Left Operative Silhouette (Matte Black + Acid Volt Accents) -->
+              <g transform="translate(80, 96)">
+                <ellipse cx="75" cy="430" rx="58" ry="12" fill="rgba(0,0,0,0.45)"/>
+                <circle cx="75" cy="52" r="24" fill="#101218" stroke="#BFEE16" stroke-width="2.5"/>
+                <rect x="57" y="46" width="36" height="8" rx="3" fill="#BFEE16"/>
+                <polygon points="35,92 115,92 128,230 22,230" fill="#0D0E14" stroke="rgba(255,255,255,0.22)"/>
+                <polygon points="34,230 70,230 62,422 28,422" fill="#0A0B10"/>
+                <polygon points="80,230 116,230 124,422 88,422" fill="#0A0B10"/>
+                <line x1="36" y1="138" x2="114" y2="178" stroke="#BFEE16" stroke-width="6"/>
+                <rect x="46" y="196" width="58" height="12" fill="#BFEE16"/>
+              </g>
+              <!-- Center Hero Operative (Acid Volt Techwear Jacket) -->
+              <g transform="translate(262, 68)">
+                <ellipse cx="78" cy="460" rx="68" ry="14" fill="rgba(0,0,0,0.52)"/>
+                <circle cx="78" cy="52" r="26" fill="#0D0E14"/>
+                <path d="M54 44 L102 44 L96 58 L60 58 Z" fill="#BFEE16"/>
+                <polygon points="24,96 132,96 148,255 8,255" fill="#BFEE16"/>
+                <polygon points="50,96 106,96 98,255 58,255" fill="#0D0E14"/>
+                <polygon points="32,255 72,255 62,452 24,452" fill="#0A0B10"/>
+                <polygon points="84,255 124,255 134,452 94,452" fill="#0A0B10"/>
+                <rect x="20" y="346" width="44" height="10" fill="#FFFFFF"/>
+                <rect x="92" y="346" width="44" height="10" fill="#FFFFFF"/>
+              </g>
+              <!-- Right Operative (Porcelain White Coat) -->
+              <g transform="translate(454, 96)">
+                <ellipse cx="75" cy="430" rx="58" ry="12" fill="rgba(0,0,0,0.45)"/>
+                <circle cx="75" cy="52" r="24" fill="#F4F4F8"/>
+                <rect x="59" y="48" width="32" height="7" rx="2" fill="#0D0E14"/>
+                <polygon points="26,92 124,92 142,310 8,310" fill="#F4F5FA"/>
+                <polygon points="58,92 92,92 86,250 64,250" fill="#0D0E14"/>
+                <polygon points="38,310 70,310 64,422 32,422" fill="#101218"/>
+                <polygon points="80,310 112,310 118,422 86,422" fill="#101218"/>
+                <line x1="22" y1="210" x2="128" y2="210" stroke="#BFEE16" stroke-width="5"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="cc-right">
+          <div class="cc-right-inner">
+            <h3 class="cc-h3">APEX角色设计</h3>
+            <p class="cc-desc">高性能战术角色视觉体系，融合加密强化纳米护甲与未来机能剪裁，以极高饱和皇家蓝与荧光酸绿建立过目不忘的剪影识别度。</p>
+            <div class="cc-tags"><span>SKETCH/MODEL/RENDER</span><span>素描/渲染</span></div>
+            <button class="volt-btn" onclick="openCase(3)"><span class="arr">↗</span><span>了解更多</span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 05: AIGC Design Triptych -->
+      <article class="case-card" style="--ci:4" data-case="4">
+        <div class="cc-left">
+          <div>
+            <h2 class="cc-h2">AIGC<br/>DESIGN</h2>
+            <div class="cc-sub">最先进的设计趋势</div>
+          </div>
+          <div class="cc-discipline"><span>◺</span><span>AIGC DESIGN</span></div>
+        </div>
+
+        <div class="cc-visual" onclick="openCase(4)">
+          <div class="art-stage aigc-stage">
+            <div class="aigc-panel" style="background:radial-gradient(circle at 50% 25%, #F2D68A 0%, #8E6A2E 42%, #1C2644 100%);">
+              <svg viewBox="0 0 180 420" width="100%" height="100%">
+                <ellipse cx="90" cy="110" rx="52" ry="68" fill="none" stroke="#FFE7A3" stroke-width="2"/>
+                <path d="M24 260 Q90 150 156 260 L144 400 L36 400 Z" fill="rgba(248,214,126,0.34)" stroke="#FFE7A3" stroke-width="1.5"/>
+                <circle cx="90" cy="180" r="24" fill="#FFF7DF" opacity="0.8"/>
+              </svg>
+            </div>
+            <div class="aigc-panel" style="background:radial-gradient(circle at 50% 35%, #6FE3F2 0%, #1C4B66 48%, #0E1322 100%);">
+              <svg viewBox="0 0 180 420" width="100%" height="100%">
+                <polygon points="90,48 152,190 90,368 28,190" fill="rgba(160,245,255,0.22)" stroke="#B8F7FF" stroke-width="2"/>
+                <circle cx="90" cy="190" r="46" fill="none" stroke="#F4D37E" stroke-width="3"/>
+                <circle cx="90" cy="190" r="18" fill="#BFEE16"/>
+              </svg>
+            </div>
+            <div class="aigc-panel" style="background:radial-gradient(circle at 50% 30%, #D9E8FF 0%, #4875D9 46%, #132158 100%);">
+              <svg viewBox="0 0 180 420" width="100%" height="100%">
+                <path d="M35 380 C45 220, 135 220, 145 380" fill="rgba(255,255,255,0.24)" stroke="#FFF" stroke-width="2"/>
+                <ellipse cx="90" cy="160" rx="44" ry="86" fill="none" stroke="#BFEE16" stroke-width="2" transform="rotate(-18 90 160)"/>
+                <ellipse cx="90" cy="160" rx="44" ry="86" fill="none" stroke="#FFF" stroke-width="1.5" transform="rotate(18 90 160)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="cc-right">
+          <div class="cc-right-inner">
+            <h3 class="cc-h3">AIGC设计一站式</h3>
+            <p class="cc-desc">优质多模态生成引擎，为创意工作流提供可靠的智能层。全栈自研，注重材质光线、风格一致性与商业落地细节。</p>
+            <div class="cc-tags"><span>PROMPT/Retouch</span><span>提示词&amp;后期</span></div>
+            <button class="volt-btn" onclick="openCase(4)"><span class="arr">↗</span><span>了解更多</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 3: 70PX GIANT SERIF MANIFESTO w/ INLINE BADGES (scroll-4.png)
+       ====================================================================== -->
+  <section class="manifesto-stage" id="philosophy">
+    <div class="manifesto-mosaic" aria-hidden="true">
+      <div style="background:#0B2668;"></div><div style="background:#171A26;"></div><div style="background:#1F3A93;"></div>
+      <div style="background:#132A24;"></div><div style="background:#261C38;"></div><div style="background:#0E1E44;"></div>
+      <div style="background:#1B1422;"></div><div style="background:#0A3D62;"></div><div style="background:#11141B;"></div>
+      <div style="background:#213A16;"></div><div style="background:#0F285C;"></div><div style="background:#1E1E24;"></div>
+      <div style="background:#0B1E38;"></div><div style="background:#2A2218;"></div><div style="background:#102A44;"></div>
+      <div style="background:#1A1F2B;"></div><div style="background:#0D3354;"></div><div style="background:#121318;"></div>
+    </div>
+
+    <div class="manifesto-wrap">
+      <h2 class="manifesto-h">
+        我认为设计是<span class="inline-tile blue">J'LAB<br/>REEL</span>一种思维方式，通过有限的视觉语言传递<span class="inline-tile dark">STUDIO<br/>CRAFT</span>无限的意义。我相信好的设计应当 <span class="manifesto-volt">既解决问题，又触动人心。</span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTIONS 4 & 5: BRIGHT LUMINOUS HALFTONE BACKDROP — 4-STEP PROCESS + CONTACT CARD
+       ====================================================================== -->
+  <section class="luminous-zone" id="process">
+    <div class="glass-column">
+      <!-- Process Intro Frosted Card (process.png) -->
+      <article class="glass-panel">
+        <div class="glass-brow">
+          <span>J'S DESIGN</span>
+          <span>✦ 我的设计工作</span>
+          <span>中国 设计 ⊕</span>
+        </div>
+        <h2 class="proc-h2">每一个项目，都是<br/>一次深度对话。</h2>
+        <div class="proc-intro-foot">
+          <p>我的设计流程建立在倾听与迭代之上。从理解品牌内核到视觉落地，每一步都追求精准与诚实的表达。</p>
+          <a class="volt-btn wide" href="#contact">
+            <span class="arr">↗</span>
+            <span>了解更多</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 4 Process Step Frosted Cards -->
+      <article class="step-card">
+        <div class="step-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>
+        </div>
+        <div class="step-body">
+          <h3>倾听与发现</h3>
+          <p>深入理解品牌愿景、目标受众与市场定位，挖掘真正需要被讲述的故事。请 <a href="#contact" onclick="openContact(event)">联系我们</a> 安排。</p>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+        </div>
+        <div class="step-body">
+          <h3>概念与策略</h3>
+          <p>基于研究发现，构建设计概念框架，确立视觉语言、排版秩序与核心表达，确保每个创意决定都有据可依。</p>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <div class="step-body">
+          <h3>设计与迭代</h3>
+          <p>通过高保真交互原型、动效曲线预演与像素级打磨，反复校核信息层级与视觉爆发力，绝不向平庸模板妥协。</p>
+        </div>
+      </article>
+
+      <article class="step-card">
+        <div class="step-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="step-body">
+          <h3>落地与交付</h3>
+          <p>交付完整可执行的前端代码与设计系统资产，全链路真机截屏验收，确保线上呈现与设计意图分毫不差。</p>
+        </div>
+      </article>
+
+      <div class="contact-spacer" id="contact"></div>
+
+      <!-- SECTION 5: Frosted Contact Cinema Card (scroll-5.png) -->
+      <article class="contact-card">
+        <div class="glass-brow">
+          <span class="volt">联系</span>
+          <span>✦ 开启合作</span>
+          <span>中国 设计 ⊕</span>
+        </div>
+        <div class="contact-mid">
+          <h2>好的设计<br/>从一次对话开始。</h2>
+          <button class="volt-btn" onclick="openContact(event)">
+            <span class="arr">↗</span>
+            <span>发送<br/>邮件</span>
+          </button>
+        </div>
+        <div class="contact-foot">
+          无论是用户体验、品牌升级、CG、网站设计还是创意项目，我都期待与你一起探索视觉的边界。
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 6: MONUMENTAL STICKY REVEAL FOOTER (footer.png)
+       ====================================================================== -->
+  <footer class="jd-footer">
+    <!-- Subtle Giant J' Background Watermark -->
+    <svg class="footer-watermark" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+      <path d="M210 0V295C210 356 164 402 98 402H18V336H90C122 336 140 318 140 286V0H210Z" fill="#FFFFFF"/>
+      <path d="M276 0H342L302 118H248L276 0Z" fill="#FFFFFF"/>
+    </svg>
+
+    <div class="footer-inner">
+      <div class="footer-top-bar">
+        <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <span>⤒</span> 回到顶部
+        </button>
+        <div class="footer-top-rule"></div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-bio">
+          <h3>视觉即语言 。</h3>
+          <p>J'Design 是独立视觉设计工作室。专注于品牌识别、数字体验与创意视觉设计，为具有前瞻思维的品牌创造有意义的视觉表达。</p>
+        </div>
+        <div class="f-col">
+          <h4>作品领域</h4>
+          <a href="#works">品牌识别</a>
+          <a href="#works">网页设计</a>
+          <a href="#works">包装设计</a>
+          <a href="#works">编辑设计</a>
+        </div>
+        <div class="f-col">
+          <h4>&nbsp;</h4>
+          <a href="#works">动效设计</a>
+          <a href="#works">艺术指导</a>
+          <a href="#works">全部作品</a>
+        </div>
+        <div class="f-col">
+          <h4>了解更多</h4>
+          <a href="#process">工作方法</a>
+          <a href="#philosophy">设计理念</a>
+          <a href="#contact">联系</a>
+        </div>
+        <div class="f-col">
+          <h4>社交媒体</h4>
+          <a href="#contact" onclick="openContact(event)">Behance</a>
+          <a href="#contact" onclick="openContact(event)">Dribbble</a>
+          <a href="#contact" onclick="openContact(event)">Instagram</a>
+          <a href="#contact" onclick="openContact(event)">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="footer-copy">© J'DESIGN 2026 | ALL RIGHTS RESERVED.</div>
+
+      <!-- Full-Width Monumental Geometric J'DESIGN Wordmark -->
+      <svg class="monument-wordmark" viewBox="0 0 1360 185" fill="none" aria-label="J'DESIGN">
+        <text x="0" y="162" fill="#FFFFFF" font-family="'Space Grotesk', 'Arial Black', sans-serif" font-size="206" font-weight="800" letter-spacing="18" textLength="1360" lengthAdjust="spacingAndGlyphs">J’DESIGN</text>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- Interactive Case Study & Contact Slide-Over Drawer -->
+  <div class="mask" id="mask" onclick="closeDrawer()"></div>
+  <aside class="case-drawer" id="drawer">
+    <div class="cd-head">
+      <div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--volt);" id="cdTag">CASE STUDY</div>
+        <h3 style="font-size:26px;margin-top:4px;" id="cdTitle">案例详情</h3>
+      </div>
+      <button class="cd-close" onclick="closeDrawer()">关闭 [ESC]</button>
+    </div>
+    <div class="cd-body" id="cdBody"></div>
+  </aside>
+
+  <script src="./artworks.js"></script>
+  <script>
+    // Init live procedural canvases
+    window.JDESIGN_ART.initHeroCanvas(document.getElementById('heroCanvas'));
+    window.JDESIGN_ART.initChipCanvas(document.getElementById('chipCanvas'));
+
+    // Scroll-driven Sticky Stacked Deck Physics + Floating 5-Thumbnail Dock Visibility
+    const worksSec = document.getElementById('works');
+    const cards = [...document.querySelectorAll('.case-card')];
+    const dock = document.getElementById('thumbDock');
+    const thumbBtns = [...document.querySelectorAll('.thumb-btn')];
+
+    function onScroll() {
+      const wr = worksSec.getBoundingClientRect();
+      const inWorks = wr.top < 220 && wr.bottom > 520;
+      dock.classList.toggle('visible', inWorks);
+
+      let activeIdx = 0;
+      cards.forEach((card, i) => {
+        const r = card.getBoundingClientRect();
+        if (r.top <= 240) activeIdx = i;
+
+        const next = cards[i + 1];
+        if (!next) {
+          card.style.transform = '';
+          card.style.filter = '';
+          return;
+        }
+        const nr = next.getBoundingClientRect();
+        const overlap = Math.max(0, Math.min(1, (r.bottom - nr.top) / 480));
+        const scale = 1 - overlap * 0.045;
+        const bright = 1 - overlap * 0.24;
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+        card.style.filter = `brightness(${bright.toFixed(3)})`;
+      });
+
+      thumbBtns.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    thumbBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.target);
+        const card = cards[idx];
+        if (!card) return;
+        const y = card.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+
+    // Interactive Case Drawer Content
+    const CASES = [
+      { tag: 'HERO APP PAGE · 01', title: '鲸融数字交易所（移动端 UX）', role: 'UI / UX / Motion · 视觉&动效', summary: '以纯冰白与高饱和皇家蓝建立金融级信赖感，通过极简双键交易与雷达式点对点收付把复杂金融流程压进 2 秒内完成。', highlights: ['三层安全验签可视化状态反馈', '实时 K 线微动效与单手高频买/卖热区', '零冗余信息层级与跨端 Token 统一'] },
+      { tag: 'DESKTOP DESIGN · 02', title: '鲸控桌面端交易所（桌面工作台）', role: 'UI / UX / MOTION · 视觉&动效', summary: '面向高频专业交易员的暗黑极速终端，通过极低噪声的深灰层级、精准等宽数字与电光蓝环境反射塑造精密仪器体验。', highlights: ['多面板自由分屏与毫秒级订单簿刷新', '深色模式 4 级表面亮度递进，长盯盘零疲劳', '全键盘快捷键指令闭环'] },
+      { tag: 'HIGH LEVEL CHIP · 03', title: '高端三维芯片视觉（硬件品牌大片）', role: 'Model / Rendering · 视觉&动效', summary: '把抽象的底层算力与纳秒级低延迟转化为可触摸的等轴三维晶圆光路，用高反差激光青蓝打破硬件官网的冰冷枯燥。', highlights: ['多层等轴晶圆堆叠结构与脉冲光路表达', '品牌主视觉与官网滚动视差无缝联动', '适配深色展陈与大屏发布会全分辨率输出'] },
+      { tag: 'IP DESIGN · 04', title: 'APEX 角色设计（未来机能角色线）', role: 'SKETCH / MODEL / RENDER · 素描/渲染', summary: '采用纯皇家蓝背景棚与黑白机能装束叠加唯一荧光酸绿视觉锚点，强化角色在远景与高速运动中的轮廓识别度。', highlights: ['高对比色彩编码：黑 / 白 / #BFEE16 酸绿', '纳米战术装备模块化资产库', '3D 实时引擎 PBR 材质校准'] },
+      { tag: 'AIGC DESIGN · 05', title: 'AIGC 设计一站式（多模态创意管线）', role: 'PROMPT / Retouch · 提示词&后期', summary: '将可控多模态生成模型与艺术指导后期精修结合，输出高定雕塑级商业视觉大片，在效率提升 10 倍的同时守住品牌审美上限。', highlights: ['风格基因锁死与可控光影重打光工作流', '高频商业视觉一致性批量生产', '无缝衔接 Web 交互体验与品牌系统'] }
+    ];
+
+    function openCase(idx) {
+      const c = CASES[idx] || CASES[0];
+      document.getElementById('cdTag').textContent = c.tag;
+      document.getElementById('cdTitle').textContent = c.title;
+      document.getElementById('cdBody').innerHTML = `
+        <div style="font-family:var(--mono);font-size:12px;color:var(--volt);margin-bottom:18px;">${c.role}</div>
+        <p style="font-size:16px;line-height:2;color:#E6E4EE;margin-bottom:28px;">${c.summary}</p>
+        <div style="border-top:1px solid var(--line);padding-top:20px;margin-bottom:28px;">
+          <div style="font-family:var(--mono);font-size:11px;color:var(--ink-muted);margin-bottom:14px;">KEY DESIGN DECISIONS</div>
+          ${c.highlights.map((h, i) => `<div style="padding:14px 16px;border:1px solid var(--line);background:#14121d;border-radius:6px;margin-bottom:10px;font-size:14px;"><span style="color:var(--volt);font-family:var(--mono);margin-right:10px;">0${i+1}</span>${h}</div>`).join('')}
+        </div>
+        <button class="volt-btn wide" onclick="openCase(${(idx + 1) % CASES.length})">
+          <span class="arr">↗</span>
+          <span>下一个案例：${CASES[(idx + 1) % CASES.length].title.split('（')[0]}</span>
+        </button>
+      `;
+      document.getElementById('mask').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+    }
+
+    function openContact(e) {
+      if (e) e.preventDefault();
+      document.getElementById('cdTag').textContent = 'START A CONVERSATION // 联系合作';
+      document.getElementById('cdTitle').textContent = '好的设计，从一次对话开始。';
+      document.getElementById('cdBody').innerHTML = `
+        <p style="font-size:14.5px;line-height:1.85;color:var(--ink-soft);margin-bottom:24px;">留下你的项目方向与联系方式，我们将在 24 小时内与你开启第一次深度沟通。</p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <input placeholder="你的称呼 / 品牌名" style="background:#14121d;border:1px solid var(--line-hi);border-radius:4px;padding:13px 14px;color:#fff;font-family:var(--serif);font-size:14px;" />
+          <input placeholder="联系邮箱 (name@company.com)" style="background:#14121d;border:1px solid var(--line-hi);border-radius:4px;padding:13px 14px;color:#fff;font-family:var(--mono);font-size:13px;" />
+          <textarea rows="4" placeholder="简述你想打造的产品、网站或视觉升级目标..." style="background:#14121d;border:1px solid var(--line-hi);border-radius:4px;padding:13px 14px;color:#fff;font-family:var(--serif);font-size:14px;"></textarea>
+          <button class="volt-btn wide" onclick="document.getElementById('cdBody').innerHTML='<div style=\\'padding:36px 0;font-size:20px;color:var(--volt);\\'>✓ 已收到你的合作意向，期待我们的深度对话。</div>'">
+            <span class="arr">↗</span>
+            <span>发送合作邮件</span>
+          </button>
+        </div>
+      `;
+      document.getElementById('mask').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('mask').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+    }
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  </script>
+</body>
+</html>
