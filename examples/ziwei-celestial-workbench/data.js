@@ -1,5 +1,4 @@
-// Read-only rich dataset for Ziwei Celestial Instrument Workbench v3
-// Strictly does NOT modify d:\github\ziwei-doushu
+// Standalone mock dataset for Ziwei Celestial Instrument Workbench v3 showcase
 window.ZW_V3 = {
   cities: [
     { name: '台北 · 121.56°E', lon: 121.56, offsetMin: +6, dstNote: '无夏令时' },

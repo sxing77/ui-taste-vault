@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { launchHeadless, waitForPageWs, createCdpClient, scheduleProfileCleanup } from './browser.mjs';
@@ -96,15 +97,16 @@ const AUDIT_EXPR = `(() => {
 
 export async function runVisualQa(target, outDir, waitMs = 1400, viewportSpec = DEFAULT_VIEWPORTS) {
   const targetUrl = fs.existsSync(target) ? pathToFileURL(path.resolve(target)).href : target;
-  const saveDir = path.resolve(outDir || path.join(process.env.TEMP || 'C:\\Windows\\Temp', 'utv-qa-out'));
+  const saveDir = path.resolve(outDir || path.join(os.tmpdir(), 'utv-qa-out'));
   fs.mkdirSync(saveDir, { recursive: true });
 
   const viewports = parseViewports(viewportSpec);
   const port = 19740 + Math.floor(Math.random() * 200);
-  const userDir = path.join(process.env.TEMP || 'C:\\Windows\\Temp', `utv-qa-prof-${Date.now()}`);
+  const userDir = path.join(os.tmpdir(), `utv-qa-prof-${Date.now()}`);
   const child = launchHeadless({ port, userDataDir: userDir });
 
   const consoleErrors = [];
+  const consoleWarnings = [];
   const exceptions = [];
   const logEntries = [];
   let cdp;
@@ -115,7 +117,8 @@ export async function runVisualQa(target, outDir, waitMs = 1400, viewportSpec = 
     cdp.on('Runtime.consoleAPICalled', p => {
       if (p.type !== 'error' && p.type !== 'warning') return;
       const text = (p.args || []).map(a => a.value ?? a.description ?? '').join(' ').trim();
-      consoleErrors.push({ type: p.type, text: text.slice(0, 300) });
+      if (p.type === 'error') consoleErrors.push({ type: p.type, text: text.slice(0, 300) });
+      else consoleWarnings.push({ type: p.type, text: text.slice(0, 300) });
     });
     cdp.on('Runtime.exceptionThrown', p => {
       const d = p.exceptionDetails || {};
@@ -186,7 +189,7 @@ export async function runVisualQa(target, outDir, waitMs = 1400, viewportSpec = 
       results.push({ ...vp, top, mid, bottom });
     }
 
-    const report = { url: targetUrl, viewports: results, consoleErrors, exceptions, logEntries, shots };
+    const report = { url: targetUrl, viewports: results, consoleErrors, consoleWarnings, exceptions, logEntries, shots };
     const reportPath = path.join(saveDir, 'qa-report.json');
     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2), 'utf8');
     return { report, reportPath };

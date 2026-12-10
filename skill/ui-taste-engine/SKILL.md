@@ -64,7 +64,7 @@ description: >-
    - `overlaps.length > 0`（固定顶栏/悬浮 Dock 遮挡标题或按钮）→ 必修！
    - `brokenImages.length > 0`（裂图）→ 必修！（`pendingImages` 只是尚未加载完的图，属提示项）
    - `content.blank === true`（页面几乎无可见文字与媒体，常见于透明窗口 / 依赖原生 IPC 未就绪）→ 必修！
-   - `consoleErrors` / `exceptions` / `logEntries` 非空（控制台报错、未捕获异常、资源加载失败）→ 必修！
+   - `consoleErrors` / `exceptions` / `logEntries` 非空（控制台 error、未捕获异常、资源加载失败）→ 必修！（`consoleWarnings` 仅作 `[INFO]` 提示，不阻断）
    - `loadedFonts` 未包含预期 WebFont（字体降级）→ 必修！
 3. **强制反放水盲审（破除自己审自己护短）**：
    - 普通页面：用 `read_file` 亲自肉眼审视全部真机截图，对照 `<VAULT_ROOT>\core\anti-slop.md` 与 `craft-heuristics.md`（含 21–23 条反隐性 AI 味死线），**强制至少挑出 3 处“最像 AI 或最显廉价”的细节**（拙劣代码装饰图、AI 八股文案、孤字断行、左矮右长死白、过度工整对称、对比度发灰）；

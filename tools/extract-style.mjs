@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { STYLES_DIR, CATALOG_PATH, readCatalog, syncStudioBundle } from './build-tokens.mjs';
@@ -268,7 +269,7 @@ const DOM_AUDIT_EXPR = `(() => {
 
 async function extractViaBrowser(targetUrl, heroShotPath, foldShotPath, waitMs = 2600) {
   const port = 19222 + Math.floor(Math.random() * 1000);
-  const userDataDir = path.join(process.env.TEMP || 'C:\\Windows\\Temp', `utv-cdp-${Date.now()}-${Math.floor(Math.random() * 999)}`);
+  const userDataDir = path.join(os.tmpdir(), `utv-cdp-${Date.now()}-${Math.floor(Math.random() * 999)}`);
   const child = launchHeadless({ port, userDataDir });
 
   let cdp = null;

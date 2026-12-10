@@ -1,6 +1,7 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { STYLES_DIR } from './build-tokens.mjs';
+import { VAULT_ROOT, STYLES_DIR } from './build-tokens.mjs';
 import { launchHeadless, waitForPageWs, createCdpClient, scheduleProfileCleanup } from './browser.mjs';
 
 const INSPECT_EXPR = `(() => {
@@ -42,7 +43,7 @@ const INSPECT_EXPR = `(() => {
 
 export async function deepInspectSite(url, slug = 'deep-site', waitMs = 4200) {
   const port = 19500 + Math.floor(Math.random() * 400);
-  const userDir = path.join(process.env.TEMP || 'C:\\Windows\\Temp', `utv-deep-${Date.now()}`);
+  const userDir = path.join(os.tmpdir(), `utv-deep-${Date.now()}`);
   const child = launchHeadless({ port, userDataDir: userDir });
 
   const outDir = path.join(STYLES_DIR, 'captures', `${slug}-deep`);
@@ -74,7 +75,8 @@ export async function deepInspectSite(url, slug = 'deep-site', waitMs = 4200) {
     }
 
     const reportPath = path.join(outDir, 'structure.json');
-    fs.writeFileSync(reportPath, JSON.stringify({ url, capturedAt: new Date().toISOString(), structure, shots }, null, 2), 'utf8');
+    const relShots = shots.map(f => path.relative(VAULT_ROOT, f).replace(/\\/g, '/'));
+    fs.writeFileSync(reportPath, JSON.stringify({ url, capturedAt: new Date().toISOString(), structure, shots: relShots }, null, 2), 'utf8');
     return { reportPath, structure, shots };
   } finally {
     if (cdp) cdp.close();

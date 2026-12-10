@@ -137,15 +137,28 @@ node tools/vault-cli.mjs sync-preview
 
 仓库内置了配套的全局 Skill 定义：[skill/ui-taste-engine/SKILL.md](skill/ui-taste-engine/SKILL.md)。
 
-### 安装到全局 Skill 目录（Windows 示例）
+### 安装到全局 Skill 目录
+
+**Windows PowerShell：**
 
 ```powershell
-# 1. 将本仓库克隆至本地（SKILL.md 内的 <VAULT_ROOT> 需替换为实际克隆路径）
-git clone https://github.com/sxing77/ui-taste-vault.git D:\ui-taste-vault
+# 1. 克隆仓库至本地任意目录（如 ./ui-taste-vault）
+git clone https://github.com/sxing77/ui-taste-vault.git
+Set-Location ./ui-taste-vault
 
-# 2. 复制 Skill 至 Antigravity 全局 skills 目录
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\config\skills\ui-taste-engine" | Out-Null
-Copy-Item "D:\ui-taste-vault\skill\ui-taste-engine\SKILL.md" "$env:USERPROFILE\.gemini\config\skills\ui-taste-engine\SKILL.md" -Force
+# 2. 复制 Skill 至全局 skills 目录，并将 <VAULT_ROOT> 替换为当前克隆目录绝对路径
+$dest = "$env:USERPROFILE\.gemini\config\skills\ui-taste-engine"
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+(Get-Content .\skill\ui-taste-engine\SKILL.md -Raw) -replace '<VAULT_ROOT>', (Get-Location).Path | Set-Content "$dest\SKILL.md" -Encoding UTF8
+```
+
+**macOS / Linux：**
+
+```bash
+git clone https://github.com/sxing77/ui-taste-vault.git
+cd ui-taste-vault
+mkdir -p "$HOME/.gemini/config/skills/ui-taste-engine"
+sed "s|<VAULT_ROOT>|$(pwd)|g" ./skill/ui-taste-engine/SKILL.md > "$HOME/.gemini/config/skills/ui-taste-engine/SKILL.md"
 ```
 
 ### Skill v3.0 的五道强制自主交付闸门

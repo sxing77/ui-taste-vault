@@ -3,11 +3,11 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 
 const FIXED_CANDIDATES = [
-  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  '%PROGRAMFILES%\\Google\\Chrome\\Application\\chrome.exe',
+  '%PROGRAMFILES(X86)%\\Google\\Chrome\\Application\\chrome.exe',
   '%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe',
-  'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
-  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  '%PROGRAMFILES%\\Microsoft\\Edge\\Application\\msedge.exe',
+  '%PROGRAMFILES(X86)%\\Microsoft\\Edge\\Application\\msedge.exe',
   '%LOCALAPPDATA%\\Microsoft\\Edge\\Application\\msedge.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
@@ -31,7 +31,13 @@ const PATH_BINARIES = [
 ];
 
 function expandEnv(p) {
-  return p.replace(/%([^%]+)%/g, (_, name) => process.env[name] || '');
+  let missing = false;
+  const out = p.replace(/%([^%]+)%/g, (_, name) => {
+    const val = process.env[name];
+    if (!val) missing = true;
+    return val || '';
+  });
+  return missing ? '' : out;
 }
 
 export function findBrowser() {

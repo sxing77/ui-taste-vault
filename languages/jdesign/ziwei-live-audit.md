@@ -1,6 +1,6 @@
-# 现场网站诊断与重构蓝图：`d:\github\ziwei-doushu` × JDesign 设计语言
+# 现场网站诊断与重构蓝图：`ziwei-doushu` × JDesign 设计语言
 
-> 严格只读调研自 `d:\github\ziwei-doushu`（`app/page.tsx`、`ZiweiSiteChrome.tsx`、`ZiweiWorkspace.tsx`、`HemingWorkspace.tsx`、`app/library/page.tsx`、`app/knowledge/page.tsx`）。
+> 严格只读调研自 `ziwei-doushu` 项目核心页面（`app/page.tsx`、`ZiweiSiteChrome.tsx`、`ZiweiWorkspace.tsx`、`HemingWorkspace.tsx`、`app/library/page.tsx`、`app/knowledge/page.tsx`）。
 
 ## 一、现场网站当前为什么显得「死板 / AI 味」？
 

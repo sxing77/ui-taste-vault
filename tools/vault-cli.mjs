@@ -135,7 +135,8 @@ async function main() {
       console.log(`  [${vp.label}] WebFonts: ${(vp.top?.loadedFonts || []).join(', ') || '(NONE — system fonts or fallback)'}`);
       if (vp.top?.failedFonts?.length) console.log(`    [WARN] failed fonts:`, JSON.stringify(vp.top.failedFonts));
     }
-    if (report.consoleErrors.length) console.log(`  [WARN] console errors/warnings (${report.consoleErrors.length}):`, JSON.stringify(report.consoleErrors.slice(0, 5)));
+    if (report.consoleErrors.length) console.log(`  [WARN] console errors (${report.consoleErrors.length}):`, JSON.stringify(report.consoleErrors.slice(0, 5)));
+    if (report.consoleWarnings?.length) console.log(`  [INFO] console warnings (${report.consoleWarnings.length}):`, JSON.stringify(report.consoleWarnings.slice(0, 5)));
     if (report.exceptions.length) console.log(`  [WARN] uncaught exceptions (${report.exceptions.length}):`, JSON.stringify(report.exceptions.slice(0, 5)));
     if (report.logEntries.length) console.log(`  [WARN] browser log errors (${report.logEntries.length}):`, JSON.stringify(report.logEntries.slice(0, 5)));
     console.log(`  Report             : ${reportPath}`);
