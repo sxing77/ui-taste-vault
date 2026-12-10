@@ -667,7 +667,7 @@
 
     document.getElementById('copyCmdBtn').addEventListener('click', () => {
       const s = styles[currentIndex];
-      const cmd = `node D:\\ui-taste-vault\\tools\\vault-cli.mjs export ${s.id} --out ./src/styles`;
+      const cmd = `node <VAULT_ROOT>\\tools\\vault-cli.mjs export ${s.id} --out ./src/styles`;
       navigator.clipboard?.writeText(cmd);
       showToast('已复制 CLI 导出命令');
     });

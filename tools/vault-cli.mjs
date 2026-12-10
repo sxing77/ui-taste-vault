@@ -2,7 +2,7 @@
 import { readCatalog, loadStyle, exportStyle, syncStudioBundle } from './build-tokens.mjs';
 import { extractStyleFromTarget } from './extract-style.mjs';
 import { deepInspectSite } from './deep-inspect.mjs';
-import { runVisualQa } from './qa-render.mjs';
+import { runVisualQa, DEFAULT_VIEWPORTS } from './qa-render.mjs';
 
 function parseFlags(argv) {
   const pos = [];
@@ -33,7 +33,7 @@ Usage:
   vault-cli.mjs export <style-id> --out <dir>
   vault-cli.mjs extract <url-or-html-path> [--slug <id>] [--name <title>] [--category <cat>] [--register]
   vault-cli.mjs inspect <url> [--slug <id>] [--wait <ms>]
-  vault-cli.mjs qa <url-or-html-path> [--out <dir>] [--wait <ms>]
+  vault-cli.mjs qa <url-or-html-path> [--out <dir>] [--wait <ms>] [--viewport "[label:]WxH,..."]
   vault-cli.mjs sync-preview`);
 }
 
@@ -110,15 +110,34 @@ async function main() {
   if (cmd === 'qa') {
     const target = pos[1];
     if (!target) throw new Error('Missing <url-or-html-path>');
-    const { report, reportPath } = await runVisualQa(target, flags.out, flags.wait ? Number(flags.wait) : 1400);
-    const dt = report.desktopTop || {};
-    const mt = report.mobileTop || {};
+    const { report, reportPath } = await runVisualQa(
+      target,
+      flags.out,
+      flags.wait ? Number(flags.wait) : 1400,
+      flags.viewport || DEFAULT_VIEWPORTS
+    );
+
     console.log(`\nVisual QA Completed: ${target}`);
-    console.log(`  Desktop (1440x900) : overflowX=${dt.overflowX}px | overlaps=${dt.overlaps?.length || 0} | brokenImgs=${dt.brokenImages?.length || 0}`);
-    console.log(`  Mobile  (390x844)  : overflowX=${mt.overflowX}px | overlaps=${mt.overlaps?.length || 0}`);
-    console.log(`  Loaded WebFonts    : ${(dt.loadedFonts || []).join(', ') || '(NONE — check fallback!)'}`);
-    if (dt.overlaps?.length) console.log(`  [WARN] Desktop Overlaps:`, JSON.stringify(dt.overlaps));
-    if (report.desktopMid?.overlaps?.length) console.log(`  [WARN] Mid-Scroll Overlaps:`, JSON.stringify(report.desktopMid.overlaps));
+    for (const vp of report.viewports) {
+      const stops = [['top', vp.top], ['mid', vp.mid], ['bottom', vp.bottom]].filter(([, a]) => a);
+      for (const [stop, a] of stops) {
+        const parts = [
+          `overflowX=${a.overflowX}px`,
+          `overlaps=${a.overlaps?.length || 0}`,
+          `brokenImgs=${a.brokenImages?.length || 0}`,
+          a.content?.blank ? 'BLANK-RENDER' : null
+        ].filter(Boolean);
+        console.log(`  [${vp.label} ${vp.width}x${vp.height} ${stop}] ${parts.join(' | ')}`);
+        if (a.overlaps?.length) console.log(`    [WARN] overlaps:`, JSON.stringify(a.overlaps));
+        if (a.brokenImages?.length) console.log(`    [WARN] broken images:`, JSON.stringify(a.brokenImages));
+        if (a.pendingImages?.length) console.log(`    [INFO] pending images:`, JSON.stringify(a.pendingImages));
+      }
+      console.log(`  [${vp.label}] WebFonts: ${(vp.top?.loadedFonts || []).join(', ') || '(NONE — system fonts or fallback)'}`);
+      if (vp.top?.failedFonts?.length) console.log(`    [WARN] failed fonts:`, JSON.stringify(vp.top.failedFonts));
+    }
+    if (report.consoleErrors.length) console.log(`  [WARN] console errors/warnings (${report.consoleErrors.length}):`, JSON.stringify(report.consoleErrors.slice(0, 5)));
+    if (report.exceptions.length) console.log(`  [WARN] uncaught exceptions (${report.exceptions.length}):`, JSON.stringify(report.exceptions.slice(0, 5)));
+    if (report.logEntries.length) console.log(`  [WARN] browser log errors (${report.logEntries.length}):`, JSON.stringify(report.logEntries.slice(0, 5)));
     console.log(`  Report             : ${reportPath}`);
     for (const s of report.shots) console.log(`  Shot               : ${s}`);
     console.log('');

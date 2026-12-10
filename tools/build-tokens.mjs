@@ -85,8 +85,8 @@ ${list(style.forbidden)}
 
 ## 6. 落地验收要求
 - 全页面组件必须读取 \`theme.tokens.css\` 中的 \`--ut-*\` 语义变量，严禁硬编码 Tailwind 默认紫蓝渐变与杂乱色值。
-- 改造存量项目时，必须遵守 \`D:\\ui-taste-vault\\core\\layout-surgery-protocol.md\`，严禁破坏原有业务事件、状态与路由。
-- 完成后必须进行真实浏览器截图并按 \`D:\\ui-taste-vault\\core\\anti-slop.md\` 独立打分，**≥ 88 分**方可交付。
+- 改造存量项目时，必须遵守 UI Taste Vault 的 \`core/layout-surgery-protocol.md\`，严禁破坏原有业务事件、状态与路由。
+- 完成后必须进行真实浏览器截图并按 UI Taste Vault 的 \`core/anti-slop.md\` 独立打分，**≥ 88 分**方可交付。
 `;
 }
 

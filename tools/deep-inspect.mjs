@@ -1,57 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { STYLES_DIR } from './build-tokens.mjs';
-
-const BROWSER_CANDIDATES = [
-  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-];
-
-function findBrowser() {
-  for (const p of BROWSER_CANDIDATES) if (fs.existsSync(p)) return p;
-  throw new Error('Chrome/Edge not found');
-}
-
-async function waitWs(port) {
-  for (let i = 0; i < 50; i++) {
-    try {
-      const r = await fetch(`http://127.0.0.1:${port}/json/list`);
-      const list = await r.json();
-      const page = list.find(t => t.type === 'page' && t.webSocketDebuggerUrl);
-      if (page) return page.webSocketDebuggerUrl;
-    } catch {}
-    await new Promise(r => setTimeout(r, 200));
-  }
-  throw new Error('CDP timeout');
-}
-
-function connectCdp(wsUrl) {
-  return new Promise((resolve, reject) => {
-    const ws = new WebSocket(wsUrl);
-    let seq = 0;
-    const pending = new Map();
-    ws.addEventListener('open', () => resolve({
-      send(method, params = {}) {
-        const id = ++seq;
-        return new Promise((res, rej) => {
-          pending.set(id, { res, rej });
-          ws.send(JSON.stringify({ id, method, params }));
-        });
-      },
-      close() { try { ws.close(); } catch {} }
-    }));
-    ws.addEventListener('message', ev => {
-      const m = JSON.parse(String(ev.data));
-      if (m.id && pending.has(m.id)) {
-        const { res, rej } = pending.get(m.id);
-        pending.delete(m.id);
-        if (m.error) rej(new Error(m.error.message)); else res(m.result);
-      }
-    });
-    ws.addEventListener('error', reject);
-  });
-}
+import { launchHeadless, waitForPageWs, createCdpClient, scheduleProfileCleanup } from './browser.mjs';
 
 const INSPECT_EXPR = `(() => {
   const scrollHeight = document.documentElement.scrollHeight;
@@ -93,17 +43,14 @@ const INSPECT_EXPR = `(() => {
 export async function deepInspectSite(url, slug = 'deep-site', waitMs = 4200) {
   const port = 19500 + Math.floor(Math.random() * 400);
   const userDir = path.join(process.env.TEMP || 'C:\\Windows\\Temp', `utv-deep-${Date.now()}`);
-  const child = spawn(findBrowser(), [
-    '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
-    '--window-size=1440,900', `--remote-debugging-port=${port}`, `--user-data-dir=${userDir}`, 'about:blank'
-  ], { stdio: 'ignore' });
+  const child = launchHeadless({ port, userDataDir: userDir });
 
   const outDir = path.join(STYLES_DIR, 'captures', `${slug}-deep`);
   fs.mkdirSync(outDir, { recursive: true });
 
   let cdp;
   try {
-    cdp = await connectCdp(await waitWs(port));
+    cdp = await createCdpClient(await waitForPageWs(port));
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -132,7 +79,7 @@ export async function deepInspectSite(url, slug = 'deep-site', waitMs = 4200) {
   } finally {
     if (cdp) cdp.close();
     try { child.kill(); } catch {}
-    setTimeout(() => { try { fs.rmSync(userDir, { recursive: true, force: true }); } catch {} }, 400);
+    scheduleProfileCleanup(userDir);
   }
 }
 

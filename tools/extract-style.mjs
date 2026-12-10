@@ -1,22 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { STYLES_DIR, CATALOG_PATH, readCatalog, syncStudioBundle } from './build-tokens.mjs';
-
-const BROWSER_CANDIDATES = [
-  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-  'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'
-];
-
-function findLocalBrowser() {
-  for (const p of BROWSER_CANDIDATES) {
-    if (fs.existsSync(p)) return p;
-  }
-  return null;
-}
+import { launchHeadless, waitForPageWs, createCdpClient, scheduleProfileCleanup } from './browser.mjs';
 
 function parseRgb(str) {
   if (!str) return null;
@@ -132,64 +118,6 @@ function cleanShadow(raw) {
     return true;
   });
   return valid.length ? valid.join(', ') : 'none';
-}
-
-async function waitForDevToolsWs(port, timeoutMs = 12000) {
-  const start = Date.now();
-  while (Date.now() - start < timeoutMs) {
-    try {
-      const res = await fetch(`http://127.0.0.1:${port}/json/list`);
-      if (res.ok) {
-        const targets = await res.json();
-        const page = targets.find(t => t.type === 'page' && t.webSocketDebuggerUrl);
-        if (page) return page.webSocketDebuggerUrl;
-      }
-    } catch {}
-    await new Promise(r => setTimeout(r, 200));
-  }
-  throw new Error('Timeout waiting for headless browser DevTools endpoint');
-}
-
-function createCdpClient(wsUrl) {
-  return new Promise((resolve, reject) => {
-    const ws = new WebSocket(wsUrl);
-    let seq = 0;
-    const pending = new Map();
-    const listeners = new Map();
-
-    ws.addEventListener('open', () => {
-      resolve({
-        send(method, params = {}) {
-          const id = ++seq;
-          return new Promise((res, rej) => {
-            pending.set(id, { res, rej });
-            ws.send(JSON.stringify({ id, method, params }));
-          });
-        },
-        on(event, fn) {
-          if (!listeners.has(event)) listeners.set(event, []);
-          listeners.get(event).push(fn);
-        },
-        close() {
-          try { ws.close(); } catch {}
-        }
-      });
-    });
-
-    ws.addEventListener('message', ev => {
-      const msg = JSON.parse(String(ev.data));
-      if (msg.id && pending.has(msg.id)) {
-        const { res, rej } = pending.get(msg.id);
-        pending.delete(msg.id);
-        if (msg.error) rej(new Error(msg.error.message));
-        else res(msg.result);
-      } else if (msg.method && listeners.has(msg.method)) {
-        for (const fn of listeners.get(msg.method)) fn(msg.params);
-      }
-    });
-
-    ws.addEventListener('error', err => reject(err));
-  });
 }
 
 // Universal browser-side normalizer: resolves oklch(), oklab(), color(display-p3), CSS vars into exact RGBA!
@@ -339,26 +267,13 @@ const DOM_AUDIT_EXPR = `(() => {
 })()`;
 
 async function extractViaBrowser(targetUrl, heroShotPath, foldShotPath, waitMs = 2600) {
-  const browserBin = findLocalBrowser();
-  if (!browserBin) throw new Error('No local Chrome/Edge found');
-
   const port = 19222 + Math.floor(Math.random() * 1000);
   const userDataDir = path.join(process.env.TEMP || 'C:\\Windows\\Temp', `utv-cdp-${Date.now()}-${Math.floor(Math.random() * 999)}`);
-  const child = spawn(browserBin, [
-    '--headless=new',
-    '--disable-gpu',
-    '--no-sandbox',
-    '--hide-scrollbars',
-    '--window-size=1440,900',
-    `--remote-debugging-port=${port}`,
-    `--user-data-dir=${userDataDir}`,
-    'about:blank'
-  ], { stdio: 'ignore' });
+  const child = launchHeadless({ port, userDataDir });
 
   let cdp = null;
   try {
-    const wsUrl = await waitForDevToolsWs(port, 12000);
-    cdp = await createCdpClient(wsUrl);
+    cdp = await createCdpClient(await waitForPageWs(port, 12000));
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
     await cdp.send('Emulation.setDeviceMetricsOverride', {
@@ -439,7 +354,7 @@ async function extractViaBrowser(targetUrl, heroShotPath, foldShotPath, waitMs =
   } finally {
     if (cdp) cdp.close();
     try { child.kill(); } catch {}
-    setTimeout(() => { try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {} }, 400);
+    scheduleProfileCleanup(userDataDir);
   }
 }
 

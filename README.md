@@ -66,7 +66,7 @@ ui-taste-vault/
 ## 环境要求
 
 - **Node.js `>= 24`**（使用内置 `fetch` 与全局 `WebSocket`，无需 `npm install`）
-- **本地 Chrome 或 Edge 浏览器**（`extract` / `inspect` / `qa` 命令通过本地 CDP 无头拉起；当前脚本默认探测 Windows 常见安装路径 `C:\Program Files\Google\Chrome\Application\chrome.exe` 与 `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`）
+- **本地 Chrome 或 Edge 浏览器**（`extract` / `inspect` / `qa` 命令通过本地 CDP 无头拉起；脚本会依次探测 `CHROME_PATH` 环境变量、Windows / macOS / Linux 常见安装路径与 `PATH`，都找不到时用 `CHROME_PATH` 显式指定 Chromium 内核浏览器可执行文件）
 
 ---
 
@@ -100,14 +100,19 @@ node tools/vault-cli.mjs extract "https://example.com" --slug my-ref --name "参
 # 对标杆网站做全页 5 停靠点深度滚动扫描（提取 sticky/fixed/交互结构）
 node tools/vault-cli.mjs inspect "https://example.com" --slug my-ref
 
-# 真机 4 视口视觉 QA 审计（桌面 1440×900 顶/中/底 + 手机 390×844）
+# 真机多视口视觉 QA 审计（默认桌面 1440×900 顶/中/底 + 手机 390×844）
 node tools/vault-cli.mjs qa "./examples/ziwei-celestial-workbench/index.html" --out ./_qa
+
+# 自定义视口（桌面应用 / 浮窗按真实窗口尺寸审计）
+node tools/vault-cli.mjs qa "http://127.0.0.1:1420/#island" --out ./_qa --viewport "island:264x42,workbench:1060x700"
 
 # 修改 styles/catalog.json 后重新同步离线预览台数据包
 node tools/vault-cli.mjs sync-preview
 ```
 
-> `qa` 命令会在 `--out` 目录输出 `qa-desktop-top.png`、`qa-desktop-mid.png`、`qa-desktop-bottom.png`、`qa-mobile-top.png` 与 `qa-report.json`，终端直接打印桌面/移动端横向溢出像素、遮挡数、裂图数与已加载 WebFont 列表。
+> `qa` 命令会在 `--out` 目录输出每个视口的 `qa-<label>-top.png`（可滚动页面另有 `-mid.png` / `-bottom.png`）与 `qa-report.json`，终端直接打印各视口的横向溢出像素、遮挡数、裂图数、空白渲染标记、控制台报错/未捕获异常与已加载 WebFont 列表。
+>
+> 浏览器不在默认探测路径时，用环境变量 `CHROME_PATH` 指向 Chromium 内核浏览器可执行文件。
 
 ---
 
@@ -135,7 +140,7 @@ node tools/vault-cli.mjs sync-preview
 ### 安装到全局 Skill 目录（Windows 示例）
 
 ```powershell
-# 1. 将本仓库克隆至本地（若路径非 D:\ui-taste-vault，请同步调整 SKILL.md 中的路径引用）
+# 1. 将本仓库克隆至本地（SKILL.md 内的 <VAULT_ROOT> 需替换为实际克隆路径）
 git clone https://github.com/sxing77/ui-taste-vault.git D:\ui-taste-vault
 
 # 2. 复制 Skill 至 Antigravity 全局 skills 目录
@@ -148,7 +153,7 @@ Copy-Item "D:\ui-taste-vault\skill\ui-taste-engine\SKILL.md" "$env:USERPROFILE\.
 1. **Gate 1 · 产品基因分诊**：区分展示型（Showcase）、工具工作台（Utility）与检索目录（Directory），严禁把密集表单塞进艺术展卡或把品牌首页画成后台。
 2. **Gate 2 · 风格锚定与活站解构**：有参考 URL 时自动执行 `inspect` + `extract` 解构构图比例、明暗情绪与交互原语；严守版权边界，不照搬源站商业原图与品牌文案。
 3. **Gate 3 · 26 条工艺底线与保功能手术协议**：强制真 WebFont 加载、Double-Bezel / 镜面高光等微物理材质、非对称空间编排，以及至少 3 项弹簧物理动态交互（`cubic-bezier(0.32, 0.72, 0, 1)`）；存量项目改造必签功能冻结清单。
-4. **Gate 4 · 真机四屏 QA 与独立盲审闭环**：交付前强制跑 `vault-cli.mjs qa`，并由未参与写代码的独立裁判对照 4 张真机截图打分；**< 90 分或存在硬告警时静默返工**。
+4. **Gate 4 · 真机多视口 QA 与独立盲审闭环**：交付前强制跑 `vault-cli.mjs qa`（视口可按真实窗口尺寸自定义），并由未参与写代码的独立裁判对照全部真机截图打分；**< 90 分或存在硬告警时静默返工**。
 5. **Gate 5 · 专业克制交付**：清理临时 QA 目录，直接交付可交互成品与关键设计判断。
 
 ---

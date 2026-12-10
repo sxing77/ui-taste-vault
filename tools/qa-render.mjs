@@ -1,70 +1,51 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { launchHeadless, waitForPageWs, createCdpClient, scheduleProfileCleanup } from './browser.mjs';
 
-const BROWSER_CANDIDATES = [
-  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
-];
+export const DEFAULT_VIEWPORTS = 'desktop:1440x900,mobile:390x844';
 
-function findBrowser() {
-  for (const p of BROWSER_CANDIDATES) if (fs.existsSync(p)) return p;
-  throw new Error('Local Chrome/Edge not found');
-}
+export function parseViewports(spec) {
+  const entries = String(spec || DEFAULT_VIEWPORTS).split(',').map(s => s.trim()).filter(Boolean);
+  if (!entries.length) throw new Error('No viewports parsed from --viewport');
 
-async function waitWs(port) {
-  for (let i = 0; i < 50; i++) {
-    try {
-      const r = await fetch(`http://127.0.0.1:${port}/json/list`);
-      const list = await r.json();
-      const page = list.find(t => t.type === 'page' && t.webSocketDebuggerUrl);
-      if (page) return page.webSocketDebuggerUrl;
-    } catch {}
-    await new Promise(r => setTimeout(r, 200));
-  }
-  throw new Error('CDP timeout');
-}
+  const seen = new Set();
+  return entries.map(entry => {
+    const sep = entry.indexOf(':');
+    const label = sep === -1 ? null : entry.slice(0, sep).trim();
+    const size = sep === -1 ? entry : entry.slice(sep + 1).trim();
+    const m = /^(\d+)x(\d+)$/i.exec(size);
+    if (!m) throw new Error(`Invalid viewport "${entry}" (expected [label:]WxH)`);
 
-function connectCdp(wsUrl) {
-  return new Promise((resolve, reject) => {
-    const ws = new WebSocket(wsUrl);
-    let seq = 0;
-    const pending = new Map();
-    ws.addEventListener('open', () => resolve({
-      send(method, params = {}) {
-        const id = ++seq;
-        return new Promise((res, rej) => {
-          pending.set(id, { res, rej });
-          ws.send(JSON.stringify({ id, method, params }));
-        });
-      },
-      close() { try { ws.close(); } catch {} }
-    }));
-    ws.addEventListener('message', ev => {
-      const m = JSON.parse(String(ev.data));
-      if (m.id && pending.has(m.id)) {
-        const { res, rej } = pending.get(m.id);
-        pending.delete(m.id);
-        if (m.error) rej(new Error(m.error.message)); else res(m.result);
-      }
-    });
-    ws.addEventListener('error', reject);
+    const width = Number(m[1]);
+    const height = Number(m[2]);
+    const mobile = width <= 480;
+    const finalLabel = label || `${width}x${height}`;
+    if (seen.has(finalLabel)) throw new Error(`Duplicate viewport label "${finalLabel}"`);
+    seen.add(finalLabel);
+
+    return { label: finalLabel, width, height, deviceScaleFactor: mobile ? 2 : 1, mobile };
   });
 }
 
 const AUDIT_EXPR = `(() => {
-  const overflowX = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+  const de = document.documentElement;
+  const overflowX = Math.max(0, de.scrollWidth - window.innerWidth);
   const loadedFonts = [...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/^["']|["']$/g, '') + ':' + f.weight))];
   const failedFonts = [...new Set([...document.fonts].filter(f => f.status === 'error').map(f => f.family))];
 
-  // Check fixed element overlap against visible headings and buttons
-  const fixedEls = Array.from(document.querySelectorAll('*')).filter(el => {
+  const fixedEls = [];
+  let visibleElements = 0;
+  for (const el of document.querySelectorAll('*')) {
     const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.2) continue;
     const r = el.getBoundingClientRect();
-    return cs.position === 'fixed' && parseFloat(cs.opacity) > 0.2 && cs.visibility !== 'hidden' && r.width > 16 && r.height > 16 && r.width < window.innerWidth * 0.9;
-  });
-  const targets = Array.from(document.querySelectorAll('h1, h2, h3, button, a.volt-btn')).filter(el => {
+    if (r.width < 4 || r.height < 4) continue;
+    visibleElements++;
+    if (cs.position === 'fixed' && r.width > 16 && r.height > 16 && r.width < window.innerWidth * 0.9) fixedEls.push(el);
+  }
+
+  const targets = Array.from(document.querySelectorAll('h1, h2, h3, button, a[href], [role=button]')).filter(el => {
     const cs = getComputedStyle(el);
     const r = el.getBoundingClientRect();
     return cs.position !== 'fixed' && !el.closest('[style*="position: fixed"]') && parseFloat(cs.opacity) > 0.2 && r.width > 16 && r.height > 14 && r.top >= 0 && r.bottom <= window.innerHeight;
@@ -88,47 +69,68 @@ const AUDIT_EXPR = `(() => {
     }
   }
 
-  // Check broken images
-  const brokenImages = Array.from(document.querySelectorAll('img')).filter(img => !img.complete || img.naturalWidth === 0).map(img => img.getAttribute('src'));
+  const imgs = Array.from(document.querySelectorAll('img'));
+  const srcOf = img => img.currentSrc || img.getAttribute('src') || '';
+  const brokenImages = imgs.filter(img => img.complete && img.naturalWidth === 0 && srcOf(img)).map(srcOf);
+  const pendingImages = imgs.filter(img => !img.complete).map(img => srcOf(img) || '(no src)').slice(0, 8);
+
+  const textChars = (document.body ? document.body.innerText : '').replace(/\\s+/g, '').length;
+  const media = Array.from(document.querySelectorAll('img, svg, canvas, video')).filter(el => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return r.width > 4 && r.height > 4 && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.2;
+  }).length;
 
   return {
     viewport: window.innerWidth + 'x' + window.innerHeight,
-    scrollHeight: document.documentElement.scrollHeight,
+    scrollHeight: de.scrollHeight,
     overflowX,
     loadedFonts,
     failedFonts,
     brokenImages,
-    overlaps: overlaps.slice(0, 8)
+    pendingImages,
+    overlaps: overlaps.slice(0, 8),
+    content: { textChars, media, visibleElements, blank: textChars < 12 && media === 0 }
   };
 })()`;
 
-export async function runVisualQa(target, outDir, waitMs = 1400) {
+export async function runVisualQa(target, outDir, waitMs = 1400, viewportSpec = DEFAULT_VIEWPORTS) {
   const targetUrl = fs.existsSync(target) ? pathToFileURL(path.resolve(target)).href : target;
   const saveDir = path.resolve(outDir || path.join(process.env.TEMP || 'C:\\Windows\\Temp', 'utv-qa-out'));
   fs.mkdirSync(saveDir, { recursive: true });
 
+  const viewports = parseViewports(viewportSpec);
   const port = 19740 + Math.floor(Math.random() * 200);
   const userDir = path.join(process.env.TEMP || 'C:\\Windows\\Temp', `utv-qa-prof-${Date.now()}`);
-  const child = spawn(findBrowser(), [
-    '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars', '--window-size=1440,900',
-    `--remote-debugging-port=${port}`, `--user-data-dir=${userDir}`, 'about:blank'
-  ], { stdio: 'ignore' });
+  const child = launchHeadless({ port, userDataDir: userDir });
 
   const consoleErrors = [];
+  const exceptions = [];
+  const logEntries = [];
   let cdp;
-  try {
-    cdp = await connectCdp(await waitWs(port));
-    await cdp.send('Page.enable');
-    await cdp.send('Runtime.enable');
-    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
 
-    await cdp.send('Page.navigate', { url: targetUrl });
-    await cdp.send('Runtime.evaluate', {
-      awaitPromise: true,
-      expression: `document.fonts.ready.then(() => new Promise(r => setTimeout(r, ${waitMs})))`
+  try {
+    cdp = await createCdpClient(await waitForPageWs(port));
+
+    cdp.on('Runtime.consoleAPICalled', p => {
+      if (p.type !== 'error' && p.type !== 'warning') return;
+      const text = (p.args || []).map(a => a.value ?? a.description ?? '').join(' ').trim();
+      consoleErrors.push({ type: p.type, text: text.slice(0, 300) });
+    });
+    cdp.on('Runtime.exceptionThrown', p => {
+      const d = p.exceptionDetails || {};
+      exceptions.push((d.exception?.description || d.text || 'Unknown exception').slice(0, 300));
+    });
+    cdp.on('Log.entryAdded', p => {
+      if (p.entry?.level !== 'error') return;
+      const url = p.entry.url ? ` (${p.entry.url})` : '';
+      logEntries.push(`${p.entry.source || 'log'}: ${p.entry.text || ''}${url}`.slice(0, 300));
     });
 
-    const desktopTop = (await cdp.send('Runtime.evaluate', { expression: AUDIT_EXPR, returnByValue: true }))?.result?.value;
+    await cdp.send('Page.enable');
+    await cdp.send('Runtime.enable');
+    await cdp.send('Log.enable');
+
     const shots = [];
     const cap = async name => {
       const s = await cdp.send('Page.captureScreenshot', { format: 'png' });
@@ -136,37 +138,61 @@ export async function runVisualQa(target, outDir, waitMs = 1400) {
       fs.writeFileSync(fp, Buffer.from(s.data, 'base64'));
       shots.push(fp);
     };
-
-    await cap('qa-desktop-top.png');
-
-    const totalH = desktopTop?.scrollHeight || 900;
-    let desktopMid = null;
-    if (totalH > 1300) {
-      const midY = Math.round((totalH - 900) * 0.42);
-      await cdp.send('Runtime.evaluate', { expression: `window.scrollTo({top:${midY},behavior:'instant'}); true;` });
+    const audit = async () => (await cdp.send('Runtime.evaluate', { expression: AUDIT_EXPR, returnByValue: true }))?.result?.value;
+    const scrollTo = async y => {
+      await cdp.send('Runtime.evaluate', { expression: `window.scrollTo({top:${y},behavior:'instant'}); true;` });
       await new Promise(r => setTimeout(r, 600));
-      desktopMid = (await cdp.send('Runtime.evaluate', { expression: AUDIT_EXPR, returnByValue: true }))?.result?.value;
-      await cap('qa-desktop-mid.png');
+    };
+    const waitLoaded = (timeoutMs = 15000) => new Promise(res => {
+      const off = cdp.on('Page.loadEventFired', () => { off(); res(); });
+      setTimeout(() => { off(); res(); }, timeoutMs);
+    });
 
-      await cdp.send('Runtime.evaluate', { expression: `window.scrollTo({top:${Math.max(0, totalH - 900)},behavior:'instant'}); true;` });
-      await new Promise(r => setTimeout(r, 600));
-      await cap('qa-desktop-bottom.png');
+    const results = [];
+    for (const vp of viewports) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width: vp.width,
+        height: vp.height,
+        deviceScaleFactor: vp.deviceScaleFactor,
+        mobile: vp.mobile
+      });
+      const blankLoaded = waitLoaded(2000);
+      await cdp.send('Page.navigate', { url: 'about:blank' });
+      await blankLoaded;
+      const loaded = waitLoaded();
+      await cdp.send('Page.navigate', { url: targetUrl });
+      await loaded;
+      await cdp.send('Runtime.evaluate', {
+        awaitPromise: true,
+        expression: `document.fonts.ready.then(() => new Promise(r => setTimeout(r, ${waitMs})))`
+      });
+
+      const top = await audit();
+      await cap(`qa-${vp.label}-top.png`);
+
+      const totalH = top?.scrollHeight || vp.height;
+      let mid = null;
+      let bottom = null;
+      if (totalH > vp.height * 1.45) {
+        await scrollTo(Math.round((totalH - vp.height) * 0.42));
+        mid = await audit();
+        await cap(`qa-${vp.label}-mid.png`);
+
+        await scrollTo(Math.max(0, totalH - vp.height));
+        bottom = await audit();
+        await cap(`qa-${vp.label}-bottom.png`);
+      }
+
+      results.push({ ...vp, top, mid, bottom });
     }
 
-    // Mobile 390x844 check
-    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-    await cdp.send('Runtime.evaluate', { expression: `window.scrollTo({top:0,behavior:'instant'}); true;` });
-    await new Promise(r => setTimeout(r, 600));
-    const mobileTop = (await cdp.send('Runtime.evaluate', { expression: AUDIT_EXPR, returnByValue: true }))?.result?.value;
-    await cap('qa-mobile-top.png');
-
-    const report = { url: targetUrl, desktopTop, desktopMid, mobileTop, consoleErrors, shots };
+    const report = { url: targetUrl, viewports: results, consoleErrors, exceptions, logEntries, shots };
     const reportPath = path.join(saveDir, 'qa-report.json');
     fs.writeFileSync(reportPath, JSON.stringify(report, null, 2), 'utf8');
     return { report, reportPath };
   } finally {
     if (cdp) cdp.close();
     try { child.kill(); } catch {}
-    setTimeout(() => { try { fs.rmSync(userDir, { recursive: true, force: true }); } catch {} }, 400);
+    scheduleProfileCleanup(userDir);
   }
 }
