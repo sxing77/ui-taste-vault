@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小葫芦 · 桌面工作台盲选</title>
+<style>*{box-sizing:border-box}body{margin:auto;background:#f5f5f3;color:#272d2c;font:14px/1.55 'Microsoft YaHei UI',sans-serif;padding:14px 3vw}header,div,nav,footer,section{display:flex;align-items:center;gap:8px}header,footer,section{max-width:1160px;margin:auto;flex-wrap:wrap;justify-content:space-between}nav{background:#eaece9;border-radius:10px;padding:4px}button,a{background:transparent;color:inherit;font:inherit;border:0;text-decoration:none;padding:7px 12px;cursor:pointer;border-radius:7px}button:hover,a:hover{background:#dfe6e0}b{font-size:18px}button.on{background:white;box-shadow:0 2px 5px #183d3120;color:#174d40;font-weight:bold}nav:first-of-type button.on,#pin.on{background:#164c3c;color:white}main{display:flex;gap:12px;width:100%;justify-content:center;margin:12px auto}figure{margin:0;min-width:0;flex:1;max-width:min(1160px,calc((100vh - 175px)*1.472))}img{width:100%;display:block;border-radius:13px}figcaption{padding:5px;text-align:center}figure a{display:block;padding:0}small{color:#626b68;font-size:13px}section{border-top:1px solid #ddd;margin-top:10px;padding:12px 0}#star{background:white;padding:3px;border-radius:9px}#star button{padding:4px 9px}#star .on{background:#e6efe7}details{max-width:1160px;margin:auto}summary{cursor:pointer}#reveal{display:block;line-height:2}#reveal a{text-decoration:underline;padding:2px 4px}@media(max-width:820px){body{padding:10px}header{justify-content:center}button,a{padding:7px 8px}main{flex-direction:column}figure{max-width:100%}footer,section{justify-content:center}nav{gap:2px}small{text-align:center}}</style>
+<header><b>小葫芦 · 桌面工作台</b><nav id="versions"></nav><nav id="scenes"></nav></header>
+<main id="stage"></main><footer><small>← → 切方案　↑ ↓ 切页面　点击图片查看原图</small><div><button id="pin">固定当前稿对比</button><div id="star"></div></div></footer>
+<section><span id="count"></span><small>1060 × 700 桌面窗口 · 模拟内容 · 每页可单独打分，仅本次打开有效</small></section>
+<details><summary>揭晓方法与评分</summary><div id="reveal"></div><p>五套使用同一批示例数据和图标库。按上一轮编号延续五种方向，A 自主构图，B 沿用晨光设计，C 延展上轮深色启动器，D 使用 Fluent UI 标签，E 由同一模型复查改稿。此处检验整套界面的个人偏好，不能单独证明哪种方法一定更好。</p></details>
+<script>
+let v=0,p=0,base=-1,labels=['自由问','微信日报','便签与记忆','旅行地图'],order='DEBCA',nums=[1,2,3,4,5],votes=nums.map(()=>[0,0,0,0])
+const path=(n,k)=>'0'+(n+1)+'-'+(k+1)+'.png'
+function btn(txt,func,on){return '<button class="'+(on?'on':'')+'" onclick="'+func+'">'+txt+'</button>'}
+function pane(n){let src=path(n,p);return '<figure><a target="_blank" href="'+src+'"><img alt="方案 0'+(n+1)+' '+labels[p]+'" src="'+src+'"></a>'+(base<0?'':'<figcaption>方案 0'+(n+1)+' · '+labels[p]+'</figcaption>')+'</figure>'}
+function sel(n,k){v=(n+5)%5;p=(k+4)%4;if(v===base)v=(v+(n<0||n<v?-1:1)+5)%5;draw()}
+function draw(){
+versions.innerHTML=nums.map(n=>btn('0'+n,'sel('+(n-1)+',p)',n===v+1)).join('')
+scenes.innerHTML=labels.map((l,j)=>btn(l,'sel(v,'+j+')',j===p)).join('')
+stage.innerHTML=(base<0?'':pane(base))+pane(v);pin.textContent=base<0?'固定当前稿对比':'取消固定 0'+(base+1);pin.className=base<0?'':'on'
+star.innerHTML='　0'+(v+1)+' 评分 '+nums.map(n=>btn(n,'votes[v][p]='+n+';draw()',votes[v][p]===n)).join('')
+count.textContent='已评 '+votes.flat().filter(Boolean).length+' / 20'
+reveal.innerHTML=nums.map((n,j)=>'0'+n+' · '+order[j]+'　'+labels.map((l,k)=>'<a target="_blank" href="'+path(j,k)+'">'+l+'</a> '+(votes[j][k]||'—')).join('　')).join('<br>')
+}
+pin.onclick=()=>{if(base<0){base=v;v=(v+1)%5}else base=-1;draw()}
+onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();let dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;let step=(v+dir+5)%5;sel(step===base?step+dir:step,p+(e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0))}
+draw()
+</script></html>

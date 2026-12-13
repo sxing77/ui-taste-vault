@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>取件交接 · 三稿盲选</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #1a2c29;
+      --accent: #af3b1c;
+      --line: #d0d5cd;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f4f4ef;
+      font:
+        15px/1.65 "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 1820px;
+      margin: auto;
+      padding: 0 3.4vw 44px;
+    }
+    header,
+    .row,
+    nav,
+    .options,
+    .seg {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header {
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: #51625d;
+    }
+    header strong {
+      letter-spacing: 2px;
+      font: 700 15px Georgia;
+    }
+    header strong:before {
+      content: "";
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      background: var(--accent);
+      margin-right: 9px;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+    h1 {
+      font-size: clamp(26px, 3vw, 42px);
+      line-height: 1.25;
+      margin: 24px 0 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 6px 0;
+      color: #465d55;
+    }
+    nav {
+      padding: 22px 0 8px;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .seg {
+      gap: 0;
+      background: #e5e9df;
+      padding: 4px;
+      border-radius: 8px;
+    }
+    button,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    .open {
+      background: none;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button:hover,
+    .open:hover {
+      background: #d9e1da;
+    }
+    button[aria-pressed="true"],
+    .open {
+      background: #1d3d34;
+      color: white;
+    }
+    .open:hover {
+      background: #34574c;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.7vw;
+      margin: 12px 0 26px;
+    }
+    #board.single {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 1440px;
+      margin: auto;
+    }
+    #board.phone {
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #board.phone.single {
+      max-width: 390px;
+    }
+    article .row {
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 14px;
+    }
+    .row b {
+      font: 600 22px Georgia;
+      color: var(--accent);
+    }
+    img {
+      display: block;
+      width: 100%;
+      border: 1px solid #ccd3cd;
+      background: white;
+      box-shadow: 0 4px 12px #122a2009;
+    }
+    .shot {
+      padding: 0;
+      display: block;
+      cursor: zoom-in;
+      width: 100%;
+      text-align: left;
+    }
+    .single .shot {
+      cursor: zoom-out;
+    }
+    #board:not(.single) .meta {
+      font-size: 13px;
+    }
+    small {
+      font-size: 13px;
+      color: #52665e;
+    }
+    section {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 40px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+    .options {
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .options button,
+    #copy,
+    #reveal {
+      border: 1px solid #afbbb1;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      resize: vertical;
+      border-radius: 5px;
+      border: 1px solid #afbbb1;
+      background: #fffefa;
+      margin: 10px 0;
+      min-height: 95px;
+    }
+    footer {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    dialog {
+      width: min(760px, 94vw);
+      padding: 22px;
+      border: 1px solid #abbab1;
+      border-radius: 10px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #1a302b77;
+    }
+    dialog .row {
+      justify-content: space-between;
+    }
+    dialog p {
+      white-space: pre-line;
+    }
+    :focus-visible {
+      outline: 3px solid #c47442;
+      outline-offset: 2px;
+    }
+    @media (max-width: 930px) {
+      #board {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      #board.phone {
+        max-width: 390px;
+      }
+      section {
+        grid-template-columns: 1fr;
+      }
+      header {
+        gap: 8px;
+      }
+      .seg button {
+        font-size: 14px;
+        padding: 6px 10px;
+      }
+      nav {
+        justify-content: flex-start;
+      }
+      #board.single {
+        margin: 12px auto;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong>UI TASTE VAULT</strong><span>设计盲选　/　01　　<a href="brief.md">任务原文 ↗</a></span>
+    </header>
+    <h1>取件交接，哪一稿更顺手？</h1>
+    <p>
+      三件设备的尾号都是
+      <b>0618</b>。陈女士只取银色咖啡机。请核对金额和附件，先取消一次，再确认线下已收款并交接。
+    </p>
+    <nav>
+      <div class="seg" id="mode" aria-label="显示方案"></div>
+      <div class="row">
+        <div class="seg" id="size" aria-label="设备"></div>
+        <div class="seg" id="step" aria-label="操作状态"></div>
+      </div>
+    </nav>
+    <div id="board"></div>
+    <section>
+      <div>
+        <h2>先记下直觉，再试实际操作</h2>
+        <p>点图放大，点「试用」进入独立原型。数据均为模拟，刷新即可重置。</p>
+        <div id="visual" class="options">第一眼喜欢　</div>
+        <div id="use" class="options">实际更顺手　</div>
+      </div>
+      <div>
+        <label for="note"><b>哪些细节想保留，哪里容易弄错？</b></label>
+        <textarea id="note" placeholder="选填。也可以组合不同方案的局部。"></textarea>
+        <div class="row">
+          <button id="copy">复制反馈</button
+          ><small id="saved" role="status">反馈只留在本机，不会发送。</small>
+        </div>
+      </div>
+    </section>
+    <footer class="row">
+      <button id="reveal">揭晓分组和评审意见</button
+      ><small>建议试过三稿再看。<a href="screens/checks.json" target="_blank">查看匿名操作检查</a></small>
+    </footer>
+  </main>
+  <dialog id="reasons">
+    <div class="row">
+      <h2>实验分组与评审</h2>
+      <button onclick="this.closest('dialog').close()">关闭 ×</button>
+    </div>
+    <p id="review"></p>
+    <a href="review.md" target="_blank">查看完整实验记录 ↗</a>
+  </dialog>
+  <script src="key.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const ids = ["01", "02", "03"];
+    const votes = ["01", "02", "03", "都不选", "难分"];
+    const key = "repair-study-v1-" + location.pathname;
+    const state = { mode: 0, size: 0, step: 0, visual: -1, use: -1 };
+    try {
+      const data = JSON.parse(localStorage.getItem(key) || "{}");
+      for (const k of ["visual", "use"]) if (Number.isInteger(data[k])) state[k] = data[k];
+      $("note").value = data.note || "";
+    } catch {}
+    function save() {
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify({ visual: state.visual, use: state.use, note: $("note").value }),
+        );
+        $("saved").textContent = "已保存在本机，未发送。";
+      } catch {
+        $("saved").textContent = "当前页面不能保存，请复制反馈。";
+      }
+    }
+    function buttons(group, labels) {
+      labels.forEach((label, k) => {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.onclick = () => {
+          state[group] = k;
+          if (group === "visual" || group === "use") save();
+          render();
+        };
+        $(group).append(b);
+      });
+    }
+    buttons("mode", ["三稿并排", ...ids]);
+    buttons("size", ["桌面", "手机"]);
+    buttons("step", ["查找结果", "交接确认"]);
+    buttons("visual", votes);
+    buttons("use", votes);
+    function render() {
+      for (const id in state)
+        Array.from($(id).children).forEach((b, k) => b.setAttribute("aria-pressed", String(k === state[id])));
+      const board = $("board");
+      board.className = (state.mode ? "single " : "") + (state.size ? "phone" : "");
+      board.replaceChildren();
+      for (const id of ids) {
+        if (state.mode && id !== ids[state.mode - 1]) continue;
+        const card = document.createElement("article");
+        const path =
+          "screens/" +
+          id +
+          "-" +
+          (state.size ? "phone" : "desktop") +
+          "-" +
+          (state.step ? "confirm" : "search") +
+          ".png";
+        const app = id + ".html" + (state.step ? "?state=confirm" : "");
+        card.innerHTML =
+          '<div class="row"><b>' +
+          id +
+          '</b><div class="row meta"><a href="' +
+          path +
+          '" target="_blank">原图 ↗</a><a class="open" href="' +
+          app +
+          '" target="_blank">试用 ↗</a></div></div><button class="shot" aria-label="切换方案 ' +
+          id +
+          ' 放大视图"><img src="' +
+          path +
+          '" alt="方案 ' +
+          id +
+          '"></button>';
+        card.querySelector("button").onclick = () => {
+          state.mode = state.mode ? 0 : Number(id);
+          render();
+          $("mode").scrollIntoView({ block: "nearest" });
+        };
+        board.append(card);
+      }
+    }
+    $("note").oninput = save;
+    $("copy").onclick = async () => {
+      const text =
+        "维修店盲选\n第一眼喜欢 " +
+        (votes[state.visual] || "未选") +
+        "\n实际更顺手 " +
+        (votes[state.use] || "未选") +
+        "\n" +
+        $("note").value;
+      try {
+        await navigator.clipboard.writeText(text);
+        $("saved").textContent = "已复制，可粘贴回对话。";
+      } catch {
+        window.prompt("复制这段反馈", text);
+      }
+    };
+    $("reveal").onclick = () => {
+      $("review").textContent = reviewText;
+      $("reasons").showModal();
+    };
+    render();
+  </script>
+</html>

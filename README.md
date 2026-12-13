@@ -1,5 +1,7 @@
 # UI Taste Vault
 
+试验版入口 · [设计参考库](skill/ui-taste-explore/library/index.html) · [维修店三稿盲选](examples/repair-study/index.html)（在本地浏览器打开） · [按需检索](skill/ui-taste-explore/references/design-sources.md) · [实施计划与对照实验](DESIGN-PLAN.md)
+
 一套 **零外部 API 付费、零 npm 依赖、自带真机多视口 QA 与独立盲审闭环** 的个人前端审美内核与 **设计总监作业协议（v3.0）**。
 
 它的目标不是「攒几百套换皮模板」，而是把 **10 年一线前端设计总监的判断力、工艺底线、扒站解构工具与真机验尸流程** 固化成可跨项目复用的工程资产，让 AI Agent 从「先交 55 分毛坯等用户手把手改」进化为「自主决策、静默返工、一次交付 ≥ 90 分活体高定成品」。

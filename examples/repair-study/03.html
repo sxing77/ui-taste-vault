@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>取件交接 · 小满维修</title>
+<style>
+:root{--ink:#1b312e;--muted:#617572;--line:#dce5e1;--jade:#007961;--tint:#e3f5ec}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7f5;font:16px/1.5 "Segoe UI","Microsoft Yahei",sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1120px,92%);margin:auto}
+.row,button,.badge,.person,.memo,label{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between}
+header .wrap{height:76px}
+.brand{font-weight:800;letter-spacing:1px;font-size:20px}
+.counts{font-size:14px;gap:24px}
+.counts span:before,.badge:before{content:"";width:7px;height:7px;display:inline-block;background:var(--mark,#04966f);border-radius:100%}
+.counts span:before{margin:0 8px 2px 0}
+.repair{--mark:#de9025}
+.done{--mark:#899694}
+button,input{color:inherit;font:inherit}
+button{cursor:pointer;background:white;justify-content:center;border:0;font-weight:600;border-radius:10px;padding:0 18px;min-height:44px;transition:.16s}
+button:hover{background:#edf3ef}
+button:focus-visible,label:focus-within{outline:3px solid #65c2ac;outline-offset:3px}
+button:disabled{cursor:not-allowed;background:#ebefed;color:#73817f}
+.icon{width:20px;height:20px;flex:none}
+h1,h2,h3,p{margin:0}
+h1{font-size:34px;letter-spacing:1px}
+.head{margin:46px 0 35px}
+.search{width:min(60%,540px);border:1px solid #cbd8d3;border-radius:13px;background:white;padding:4px 6px 4px 17px;gap:12px;box-shadow:0 2px 4px #153b2a06}
+.search:focus-within{border-color:var(--jade);box-shadow:0 0 0 3px #00846319}
+.search input{font:600 21px/1.3 "Segoe UI",sans-serif;letter-spacing:1px;flex:1;width:0;border:0;outline:none;background:none}
+.search input::placeholder{font:400 15px "Microsoft Yahei",sans-serif;letter-spacing:0}
+.plain{color:var(--muted);padding:0;width:42px;min-height:42px;border-radius:50%;background:none}
+.search .all{background:#edf4f0;font-size:14px;color:#28584c;padding:0 14px}
+.search .all:hover{background:#ddece4}
+[hidden]{display:none!important}
+#result{font-size:17px;font-weight:600}
+#result b{color:var(--jade)}
+#hint{font-size:14px;color:var(--muted);gap:6px}
+#hint .icon{width:17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:18px 0 42px}
+article,dialog{border:1px solid var(--line);border-radius:20px;background:white;box-shadow:0 5px 12px #22393306,0 1px 2px #22393304}
+article{overflow:hidden}
+.canvas{position:relative;height:244px;display:grid;place-items:center;background:radial-gradient(#dce4df .85px,transparent 1px) 0 0/14px 14px,linear-gradient(155deg,#f4f7f4,#e8edea)}
+.product{display:block;width:100%;height:100%;max-width:100%}
+.canvas .product{position:absolute;bottom:5px;height:84%;width:90%}
+.tag{position:absolute;top:17px;left:18px;right:18px}
+.badge{font-size:14px;background:#d6f3e4;color:#00674b;border-radius:7px;padding:4px 10px;gap:6px;font-weight:600}
+.badge.repair{color:#8a5205;background:#ffedcc}
+.badge.done{color:#546461;background:#e0e5e2}
+code{font:600 15px Consolas,monospace;color:#536661;letter-spacing:.5px}
+.info{padding:23px 24px 24px}
+h3{font-size:23px}
+.person{gap:13px;margin:6px 0 15px;font-size:16px}
+.phone{font-size:15px;letter-spacing:.5px;display:flex;align-items:center;gap:5px;color:var(--muted)}
+.person .icon,.memo .icon{width:17px;height:17px}
+.memo{font-size:14px;color:#566c67;gap:7px}
+.memo.extra{color:#995812}
+.action{border-top:1px solid #e7ebe8;margin-top:22px;padding-top:20px}
+.amount{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.amount strong{color:var(--ink);font:bold 26px "Segoe UI",sans-serif}
+.primary{background:var(--jade);color:white}
+.primary:hover:enabled{background:#005d49}
+.primary:disabled{color:#fff;background:#93aba4}
+.action button{font-size:15px;min-width:132px}
+.empty{text-align:center;grid-column:1/-1;padding:80px 0;color:var(--muted)}
+.empty button{margin:20px auto;color:var(--jade)}
+dialog{padding:28px 30px 30px;color:var(--ink);width:min(530px,94%);max-width:none;box-shadow:0 30px 90px #09261f32}
+dialog::backdrop{background:#10272380;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+dialog .plain{margin:-5px -9px -5px 0}
+.ticket{margin-top:21px;border-radius:14px;background:#f1f5f2;gap:14px;padding:10px 16px 10px 6px}
+.ticket .product{width:130px;height:120px}
+.ticket .person{margin:5px 0 0}
+.ticket h3{font-size:21px;margin-top:3px}
+.att{background:#fff5e3;color:#754203;border-radius:12px;padding:16px;margin-top:15px;display:flex;align-items:flex-start;gap:10px}
+.att .icon{margin-top:2px}
+.att p{font-size:14px;margin-top:4px}
+.total{margin:25px 0 18px;padding-top:20px;border-top:1px dashed #cbd6d2}
+.total strong{font:700 36px "Segoe UI",sans-serif}
+label{cursor:pointer;min-height:52px;background:#f4f7f5;border:1px solid var(--line);padding:12px;border-radius:10px;gap:11px}
+label:has(input:checked){background:var(--tint);border-color:var(--jade)}
+label input{margin:0;accent-color:var(--jade);width:21px;height:21px}
+footer{margin-top:28px;display:grid;grid-template-columns:1fr 2fr;gap:12px}
+footer button{min-height:50px}
+footer button:first-child{border:1px solid #ccd8d4}
+#toast{position:fixed;bottom:20px;color:white;background:#133a31;padding:14px 22px;border-radius:12px;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:15px;box-shadow:0 3px 15px #153a3124}
+@media(max-width:1030px){
+.grid{gap:12px}.info{padding:16px}.action button{min-width:0;padding:0 12px}.canvas{height:210px}.amount{gap:4px}.amount strong{font-size:23px}
+}
+@media(max-width:875px){
+.grid{grid-template-columns:repeat(2,1fr)}.search{width:67%}
+}
+@media(max-width:650px){
+.wrap{width:calc(100% - 32px)}
+header .wrap{height:58px}
+.brand{font-size:17px;gap:6px}.brand svg{width:31px}
+.counts{gap:11px;font-size:12px}.counts span:before{margin-right:4px;width:6px;height:6px}
+.head{display:block;margin:18px 0 20px}
+h1{font-size:26px;margin-bottom:12px}
+.search{width:100%;padding:4px 5px 4px 13px;gap:7px}
+.search .all{min-height:40px;padding:0 10px;font-size:13px}
+.search input::placeholder{font-size:13px}
+#result{font-size:15px}
+#hint{font-size:12px;gap:4px}
+#hint .icon{width:15px}
+.grid{grid-template-columns:1fr;margin-top:12px;gap:13px}
+article{display:grid;grid-template-columns:33% 1fr;border-radius:15px}
+.canvas{height:auto}
+.canvas .product{width:110%;height:106px;bottom:auto;top:52%;transform:translateY(-50%)}
+.tag{inset:11px 0;flex-direction:column}
+.badge{font-size:12px;padding:3px 8px}
+code{font-size:14px}
+.info{padding:14px 13px 13px}
+h3{font-size:19px}
+.person{font-size:14px;margin:3px 0 8px;gap:10px}
+.phone,.memo{font-size:13px}.memo .icon,.person .icon{width:15px;height:15px}
+.memo{gap:5px}
+.action{padding-top:10px;margin-top:12px}
+.amount{font-size:12px;gap:3px}
+.amount strong{font-size:20px}
+.action button{font-size:14px;padding:0 12px;gap:5px;min-height:42px;min-width:102px}
+.action .icon{width:16px}
+dialog{padding:22px 18px;width:calc(100% - 28px)}
+h2{font-size:21px}.ticket{gap:6px;padding:8px 6px}.ticket h3{font-size:19px}
+.ticket .product{width:34%;height:100px}.ticket .person{gap:8px}
+.att{padding:13px}
+.total{margin:20px 0 15px;padding-top:16px}
+footer{margin-top:21px}
+}
+@media(max-width:365px){
+.wrap{width:calc(100% - 20px)}.info{padding:12px 9px}.action button{min-width:90px;padding:0 8px}
+.counts{gap:5px}.amount{flex-direction:column;gap:0;align-items:flex-start}.memo{font-size:12px}
+#hint .icon{display:none}.ticket .product{width:29%}
+}
+</style>
+<header><div class="wrap row between">
+<div class="brand row"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#007961"/><path d="M8 20 20 9l12 11M11 18v11h18V18" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 18v4q0 3 3 3t3-3v-4M20 25v4" stroke="#ffdd87" stroke-linecap="round" stroke-width="2.5"/></svg>小满维修</div>
+<div class="counts row" id="counts"></div></div></header>
+<main class="wrap">
+<div class="head row between"><h1>取件交接</h1>
+<div class="search row"><span id="lens" class="row"></span><input data-qa="search" title="按手机尾号、工单号、姓名或设备查找" aria-label="手机尾号、工单号或姓名" placeholder="手机尾号、工单号或姓名" autocomplete="off" value="0618"><button id="clear" class="plain" aria-label="清空查询"></button><button class="all">全部工单</button></div></div>
+<div class="row between"><div id="result" role="status"></div><div id="hint" class="row"></div></div>
+<div class="grid"></div>
+</main>
+<dialog aria-labelledby="dialogTitle"></dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s)
+const icons={
+ lens:'M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0',
+ close:'M6 6l12 12M6 18 18 6',
+ clear:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9l6 6m0-6-6 6',
+ phone:'M6 2.5h3l1.8 5.7-3 2.5a18 18 0 0 0 5.5 5.5l2.5-3 5.7 1.8v3.5q-1 4-6.5 2a22 22 0 0 1-11.5-11.5Q1.4 3 6 2.5',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5',
+ arrow:'M3 12h17m-7-7 7 7-7 7',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+ paid:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+ note:'M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2'
+}
+function icon(id){return `<svg class="icon" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]}"/></svg>`}
+$('#lens').innerHTML=icon('lens')
+$('#clear').innerHTML=icon('clear')
+const orders=[
+ ['R101','陈女士','0618','白色手冲壶','待取',0,'已付款'],
+ ['R102','梁先生','1376','台灯','待取',35,'更换开关'],
+ ['R103','陈女士','0618','银色咖啡机','待取',86,'滤网、接水盘'],
+ ['R104','陈先生','0618','黑色咖啡机','维修中',0,'等配件'],
+ ['R105','林女士','7195','除湿机','已取',0,'昨日领取'],
+ ['R106','吴先生','2034','空气净化器','待取',0,'保修期内']
+].map(([id,name,tel,device,status,due,note])=>({id,name,tel,device,status,due,note}))
+Object.defineProperty(window,'getStatuses',{value:()=>Object.fromEntries(orders.map(o=>[o.id,o.status]))})
+</script>
+<script>
+function product(o,prefix=''){
+ const id=prefix+o.id,black=o.id==='R104'
+ const grad=(key,stops)=>`<linearGradient id="@${key}">${stops.split(' ').map((s,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="#${s}"/>`).join('')}</linearGradient>`
+ const metals=grad('body',black?'191f20 393e40 25282b 191c1e 303539 12171b':'858f94 e7edee c3cacc a5afb2 e6e9e8 8b9295')+
+ grad('edge','53595b f7f8f8 9ba2a6 ffffff 52585b')+grad('side',black?'131618 25292b 0c1114':'899297 70797e 535a5b')+
+ grad('black','101213 3c4144 202326 0a0d0f')+grad('white','c1c5c2 f2f2ed fdfdf9 e7e8e4 d2d3d0 a2aaa8')+grad('wood','916140 e5b679 b98758 855635')
+ const r=(x,y,w,h,rx,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#@${c})"/>`
+ let drawing
+ if(o.id==='R101'){
+ drawing=`<g transform="translate(0,8)">
+ <path d="M175 60c80-25 64 69 18 79" fill="none" stroke="#775135" stroke-width="16" stroke-linecap="round"/>
+ <path d="M175 59c78-25 64 68 18 78" fill="none" stroke="url(#@wood)" stroke-width="14" stroke-linecap="round"/>
+ <path d="M175 56c72-21 59 66 18 78" fill="none" stroke="#fff6d8" stroke-opacity=".42" stroke-width="2"/>
+ <path d="M92 125C39 131 72 54 17 53l-1 6C58 66 21 144 93 146Z" fill="#a8afad"/>
+ <path d="M92 124C39 131 72 54 17 53l-1 5C58 63 23 141 93 143Z" fill="url(#@white)"/>
+ <path d="M88 129C45 132 61 65 27 57" fill="none" stroke="white" stroke-width="2"/>
+ <ellipse cx="17" cy="55.5" rx="2.2" ry="4.2" fill="#545b5b" transform="rotate(13 17 55)"/>
+ ${r(80,148,117,16,7,'black')}
+ <ellipse cx="138" cy="160" rx="57" ry="9" fill="url(#@black)"/>
+ <path d="M100 49Q102 42 138 42T177 49L202 138Q207 160 138 160T75 138Z" fill="url(#@white)" stroke="#adb3b1"/>
+ <path d="M76 144Q116 162 201 144" stroke="#aab2b0" stroke-width="2" fill="none"/>
+ <ellipse cx="138.5" cy="50" rx="39" ry="8.5" fill="#737c79"/>
+ <ellipse cx="138.5" cy="48" rx="39" ry="8" fill="#fdfefb"/>
+ <ellipse cx="138.5" cy="46" rx="37" ry="7" fill="url(#@white)"/>
+ ${r(129,34,19,12,3,'wood')}${r(123,27,31,11,5,'wood')}
+ <ellipse cx="138.5" cy="28.5" rx="14.5" ry="3" fill="#ecc596"/>
+ <path d="M153 64l15 70" stroke="white" stroke-opacity=".4" stroke-width="4"/>
+ </g>`
+ }else if(['R103','R104'].includes(o.id)){
+ drawing=`<path d="M51 32 88 14h107q11 0 11 14v119q0 5-5 8l-33 18Z" fill="url(#@side)"/>
+ <path d="M51 33 87 14h108q7 0 9 6l-33 18Z" fill="${black?'#414747':'#bdc3c4'}"/>
+ <path d="M64 30 89 17h101l-25 13" fill="#343b3d"/>
+ ${Array.from({length:11},(_,i)=>`<path d="M${72+i*9} 29l20-10" stroke="#848d8e" stroke-width="1.6"/>`).join('')}
+ ${r(54,165,16,13,4,'black')}${r(145,165,18,13,4,'black')}
+ ${r(46,30,128,144,10,'body')}
+ <path d="M173 76l33-18v5l-33 18z" fill="#1e2426"/>
+ <path d="M48 77h125" stroke="#101415" stroke-width="3"/>
+ <path d="M56 80h108v80H56z" fill="#171b1c"/>
+ <path d="M76 95h83v49H76z" fill="url(#@side)"/>
+ <path d="M56 83l20 12v49l-20 13Z" fill="url(#@side)"/>
+ <path d="M43 157l31-16h87l-19 17Z" fill="#b9c0c2"/>
+ ${Array.from({length:11},(_,i)=>`<path d="M${52+i*8} 155l23-12" stroke="#303539" stroke-width="3"/>`).join('')}
+ ${r(31,156,127,18,5,'body')}
+ <path d="M32 160h125" stroke="#ffffff" opacity=".55"/>
+ <path d="M158 156l14-9v18l-14 7Z" fill="url(#@side)"/>
+ ${r(82,78,43,11,4,'edge')}${r(87,86,33,14,5,'black')}${r(88,97,31,8,2,'edge')}${r(95,103,5,8,2,'edge')}${r(108,103,5,8,2,'edge')}
+ <g transform="rotate(-12 97 96)">${r(53,90,46,10,4,'edge')}${r(9,87,61,16,7,black?'wood':'black')}<path d="M16 90h48" stroke="#fff" opacity=".35" stroke-width="2"/></g>
+ <path d="M151 83v17q0 5 5 7l27 11v21" stroke="#242a2b" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <path d="M151 83v17q0 5 5 7l27 11v21" stroke="#b8c0c0" stroke-width="4" fill="none" stroke-linecap="round"/>
+ ${r(146,86,10,15,3,'black')}${r(178,121,10,19,2,'black')}
+ <ellipse cx="189" cy="47" rx="9" ry="13" fill="#0a1011"/><ellipse cx="194" cy="46" rx="8" ry="12" fill="url(#@black)"/>
+ <circle cx="110" cy="54" r="18" fill="url(#@edge)" stroke="#4b5253"/><circle cx="110" cy="54" r="14" fill="#f6f3e9" stroke="#383e3f" stroke-width="2"/>
+ ${Array.from({length:11},(_,i)=>`<path d="M110 42v3" transform="rotate(${i*23-115} 110 54)" stroke="#555"/>`).join('')}
+ <path d="M110 54l6-6" stroke="#c04625" stroke-width="2"/><circle cx="110" cy="54" r="2" fill="#181d20"/>
+ ${[61,78,142,159].map(x=>`<circle cx="${x}" cy="54" r="6" fill="url(#@edge)" stroke="#353c3e"/><circle cx="${x}" cy="54" r="4" fill="#313637"/><path d="M${x-1.5} 54h3" stroke="#eee"/>`).join('')}
+ <path d="M58 32h104" stroke="white" opacity=".5"/>`
+ }else if(o.id==='R102'){
+ drawing=`${r(70,157,110,16,8,'black')}<path d="M136 161 78 87 133 37l25 19" stroke="#515957" fill="none" stroke-width="10"/><circle cx="78" cy="87" r="11" fill="url(#@edge)"/><g transform="rotate(-40 160 62)">${r(136,35,50,43,14,'wood')}<path d="M136 57h50l22 44h-94Z" fill="url(#@wood)"/></g>`
+ }else{
+ drawing=`${r(74,19,120,155,16,'side')}${r(57,19,119,155,16,'white')}${r(70,34,94,16,7,'black')}${r(101,68,32,32,16,'side')}${Array.from({length:o.id==='R105'?3:14},(_,i)=>`<path d="M77 ${116+i*3.4}h82" stroke="#93a09f"/>`).join('')}`
+ }
+ return `<svg aria-hidden="true" class="product" viewBox="0 0 250 200"><defs>${metals}<radialGradient id="@shadow"><stop stop-color="#172424" stop-opacity=".35"/><stop offset="1" stop-color="#192727" stop-opacity="0"/></radialGradient></defs><ellipse cx="125" cy="172" rx="115" ry="17" fill="url(#@shadow)"/>${drawing}</svg>`.replaceAll('@',id)
+}
+const search=$('[data-qa=search]'),dialog=$('dialog')
+const types={'待取':'ready','维修中':'repair','已取':'done'}
+const person=o=>`<div class="person">${o.name}<span class="phone">${icon('phone')}尾号 ${o.tel}</span></div>`
+function render(){
+ const query=search.value.trim().toLowerCase()
+ const matches=orders.filter(o=>[o.id,o.name,o.tel,o.device].some(s=>s.toLowerCase().includes(query)))
+ $('#counts').innerHTML=Object.keys(types).map(s=>`<span class="${types[s]}">${s} <b>${orders.filter(o=>o.status===s).length}</b></span>`).join('')
+ $('#clear').hidden=!search.value
+ $('#result').innerHTML=`${query?'查到':'全部'} <b>${matches.length}</b> 台设备`
+ $('#hint').innerHTML=matches.length>1&&matches.every(o=>o.tel===matches[0].tel)?icon('info')+'尾号相同，请核对姓名和设备':''
+ $('.grid').innerHTML=matches.map(o=>{
+ const ok=o.status==='待取',fixed=o.status==='已取',extras=o.id==='R103'
+ return `<article>
+ <div class="canvas">${product(o)}<div class="tag row between"><span class="badge ${types[o.status]}">${o.status}</span><code>${o.id}</code></div></div>
+ <div class="info"><h3>${o.device}</h3>${person(o)}
+ <div class="memo ${extras&&ok?'extra':''}">${icon(extras?'box':!o.due&&ok?'paid':'note')}${extras?'附件 · ':''}${o.note}</div>
+ <div class="row between action"><div class="amount">待收 <strong>¥${o.due}</strong></div>
+ ${ok?`<button data-open="${o.id}" class="primary" aria-label="核对交接 ${o.id} ${o.device}">核对交接${icon('arrow')}</button>`:`<button disabled>${icon(fixed?'paid':'lock')}${fixed?'已交接':'暂不可取'}</button>`}
+ </div></div></article>`
+ }).join('')||'<div class="empty">未查到设备，请核对尾号、工单号或姓名<button class="all">查看全部工单</button></div>'
+}
+let timer
+function openOrder(id){
+ const o=orders.find(o=>o.id===id)
+ if(!o||o.status!=='待取'||dialog.open)return
+ $('#toast').hidden=true
+ const extras=id==='R103'
+ dialog.innerHTML=`<div class="row between"><h2 id="dialogTitle">确认交接</h2><button class="plain" aria-label="关闭" id="close">${icon('close')}</button></div>
+ <div class="ticket row">${product(o,'confirm')}<div><code>工单 ${o.id}</code><h3>${o.device}</h3>${person(o)}</div></div>
+ ${extras?`<div class="att">${icon('box')}<div><b>随附物品 · 滤网、接水盘</b><p>请核对两件附件，并提醒顾客一并带走。</p></div></div>`:`<p style="margin-top:16px">工单备注　${o.note}</p>`}
+ <div class="total row between">本单待收<strong>¥${o.due}</strong></div>
+ ${o.due?`<label><input type="checkbox" data-qa="paid">我已线下收款 ¥${o.due}</label>`:'<div class="memo">'+icon('paid')+'无需收款，可直接交接</div>'}
+ <footer><button data-qa="cancel">取消</button><button class="primary" data-qa="submit" ${o.due?'disabled':''}>完成交接</button></footer>`
+ const paid=$('[data-qa=paid]'),submit=$('[data-qa=submit]')
+ if(paid)paid.onchange=()=>submit.disabled=!paid.checked
+ $('#close').onclick=$('[data-qa=cancel]').onclick=()=>dialog.close()
+ submit.onclick=()=>{
+  if(!dialog.open||o.status!=='待取'||o.due&&!paid?.checked)return
+  o.status='已取';o.due=0
+  dialog.close()
+  render()
+  const toast=$('#toast')
+  toast.textContent=`${o.id} · ${o.device} 已完成交接`
+  toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,3200)
+ }
+ dialog.showModal()
+}
+search.oninput=render
+search.onfocus=()=>search.select()
+search.onkeydown=e=>{if(e.key==='Enter')search.blur()}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button')
+ if(!btn)return
+ if(btn.id==='clear'||btn.matches('.all')){
+  search.value='';render()
+  if(btn.id==='clear')search.focus()
+ }
+ if(btn.dataset.open)openOrder(btn.dataset.open)
+})
+render()
+if(new URLSearchParams(location.search).get('state')==='confirm')openOrder('R103')
+</script>
+</html>

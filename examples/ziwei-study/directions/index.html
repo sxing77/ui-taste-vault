@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>紫微命盘 · 入口与跨页对照</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #ebeae7;
+      color: #292928;
+      font:
+        15px/1.6 "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      max-width: 1510px;
+      margin: auto;
+      padding: 18px 28px;
+    }
+    nav,
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      justify-content: space-between;
+    }
+    h1 {
+      font-size: 21px;
+      margin: 0;
+    }
+    a {
+      color: inherit;
+    }
+    nav {
+      margin: 16px 0;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid #cfccc4;
+      background: white;
+      padding: 7px 14px;
+      border-radius: 6px;
+    }
+    button[aria-pressed="true"] {
+      background: #292928;
+      color: white;
+    }
+    img {
+      width: 100%;
+      display: block;
+      box-shadow: 0 3px 12px #0001;
+    }
+    p {
+      margin: 10px 0;
+    }
+    small {
+      color: #615e57;
+    }
+    span {
+      color: #726f68;
+      font-size: 14px;
+    }
+    @media (max-width: 750px) {
+      main {
+        padding: 12px;
+      }
+      button {
+        padding: 5px 7px;
+        font-size: 14px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>紫微命盘 · 入口与跨页对照</h1>
+      <a href="../index.html">回看上轮五案</a>
+    </header>
+    <nav aria-label="切换设计稿"></nav>
+    <p aria-live="polite"></p>
+    <a id="zoom" href="screens/a.png"><img src="screens/a.png" alt="可编辑的生辰句子" /></a>
+    <small
+      >桌面静态稿 · 1440 ×
+      960　按左右方向键切换，点击画面查看原图。命盘使用同一组示例资料，批语及问答为演示文案。</small
+    >
+  </main>
+  <script>
+    const shots = [
+      ["a", "A　填一句话", "出生资料嵌在句子里，朱红色标出可改的字。窄屏和较长的字段需要重新断行。"],
+      ["b0", "B　命盘工作台", "左侧先放示例盘，右侧填写资料。要让用户看清何时才生成了自己的结果。"],
+      ["c", "C　选生辰历", "先核对日期，再选时辰。年份需要支持直接输入，逐月回翻会很费力。"],
+      ["b1", "B　看盘", "选中官禄宫，左侧浅蓝标出关联宫位，右侧列出对应的星曜。"],
+      ["b2", "B　读批语", "阅读时把盘面换成目录，保留官禄宫标签和返回十二宫的入口。"],
+      ["b3", "B　追问", "回到原盘，问题带着刚读过的章节和关联宫位。"],
+    ];
+    const nav = document.querySelector("nav");
+    let current = 0;
+    shots.forEach(([id, title], k) => {
+      if (k === 0 || k === 3) {
+        const label = document.createElement("span");
+        label.textContent = k ? "同一方案的后续页面" : "三种入口";
+        nav.append(label);
+      }
+      const button = document.createElement("button");
+      button.textContent = title;
+      button.onclick = () => select(k);
+      nav.append(button);
+    });
+    function select(k) {
+      current = k;
+      const [id, title, note] = shots[k];
+      document.getElementById("zoom").href = document.querySelector("img").src = "screens/" + id + ".png";
+      document.querySelector("img").alt = title;
+      document.querySelector("p").textContent = note;
+      nav
+        .querySelectorAll("button")
+        .forEach((button, index) => button.setAttribute("aria-pressed", String(index === k)));
+    }
+    select(0);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        select((current + (event.key === "ArrowRight" ? 1 : -1) + shots.length) % shots.length);
+        if (document.activeElement.tagName === "BUTTON") nav.querySelectorAll("button")[current].focus();
+      }
+    });
+  </script>
+</html>

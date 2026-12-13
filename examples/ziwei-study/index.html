@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紫微命盘 · 五套桌面设计</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee9;font:14px/1.5 "Microsoft YaHei UI",sans-serif;color:#2e342f}header,section,nav,footer,.group,.bar,figcaption{display:flex;gap:7px;align-items:center;flex-wrap:wrap}header,section,footer{justify-content:space-between;padding:10px 2.5%}header{background:#fffefa;border-bottom:1px solid #20292318}b{font-size:18px}button,select,a{font:inherit;color:inherit;border:none;cursor:pointer;background:transparent;padding:7px 12px;border-radius:7px;text-decoration:none}button:hover,a:hover{background:#232b2312}button.on{background:#2d443a;color:#fff}button:disabled{color:#999;cursor:default}select{border:1px solid #d4d6cf;background:white}nav,.bar{background:#e4e5de;border-radius:10px;padding:3px}.bar .on{color:#893c30;background:#fffefa;box-shadow:0 1px 3px #4442}main{display:flex;gap:14px;justify-content:center;margin:0 2%;align-items:start}figure{min-width:0;margin:0;flex:1;max-width:min(1440px,calc((100vh - 207px)*1.50))}figure>a{display:block;padding:0}img{display:block;width:100%;box-shadow:0 3px 14px #2221;border-radius:7px}small{color:#60685e;font-size:13px}figcaption{justify-content:center;margin:10px auto 0}figcaption button{padding:5px 10px;background:#ffffff9c}footer{border-top:1px solid #0001;margin-top:10px}#saved{text-align:center}aside{font-size:13px;padding:10px 3%;display:none}aside.show{display:block}#summary{display:flex;gap:8px;flex-wrap:wrap}#summary span{padding:6px 12px;background:#fff;border-radius:6px}#message{color:#814336} @media(max-width:980px),(max-height:620px){header,section,footer{justify-content:center}figure{max-width:100%}main{flex-direction:column}button,a,select{font-size:13px;padding:6px 8px}#cases{justify-content:center}}
+</style>
+<header><b>紫微命盘　/　设计选稿</b><nav id="cases"></nav><button id="saved">我的选择</button></header>
+<section><div class="bar" id="scenes"></div><div class="group"><button id="only" onclick="setMode(0)">单看</button><button id="orig" onclick="setMode(1)">对照现站</button><button id="pair" onclick="setMode(2)">两稿并排</button><select id="other" aria-label="第二套设计"></select></div></section>
+<main id="stage"></main><footer><small id="message"></small><small>← → 换方案　↑ ↓ 换页面　点击图片看原图</small></footer>
+<aside id="choices"><div id="summary"></div><p>每个页面可以单独挑选，选择仅保存在此浏览器中。效果图为静态稿，未连接真太阳时校正、账号或在线问答。</p><button onclick="resetAll()">清空选择</button></aside>
+<script>
+const $=id=>document.getElementById(id),labels=['一页通读','原典对读','盘文联动','三年对照','从问题入手'],pages=['生辰排盘','十二宫命盘','批语阅读','实盘追问'],reasons=['读长文时保留目录，追问时可以回看批语。','批语旁边保留星曜出处与原典摘读。','盘面始终在左侧，右侧切换解读和追问。','对照三年的流年四化，观察同一颗星在不同年份的标记。','先选感兴趣的话题，再从具体问题进入解读。']
+let v=2,p=0,m=0,o=0,votes={},storeKey='zw-pick-01'
+try{votes=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
+function keep(){try{localStorage.setItem(storeKey,JSON.stringify(votes))}catch{}draw()}
+function resetAll(){votes={};keep()}
+function pick(n){if(votes[p]===n)delete votes[p];else votes[p]=n;keep()}
+function setMode(x){m=x;draw()}
+function go(n,k){v=(n+5)%5;p=(k+4)%4;if(v===o)o=(v+1)%5;draw()}
+function tab(name,a,active){return '<button class="'+(active?'on':'')+'" onclick="'+a+'">'+name+'</button>'}
+function panel(n){let url=n<0?'original-'+[0,850,1680][p]+'.png':'screens/0'+(n+1)+'-'+(p+1)+'.png',name=n<0?'本机现站 · 公开示例':'0'+(n+1)+'　'+labels[n];return '<figure><a href="'+url+'" target="_blank"><img alt="'+name+' · '+pages[p]+'" src="'+url+'"></a><figcaption>'+name+'　/　'+pages[p]+'　'+tab(votes[p]===n?'已选 ✓':'选这页','pick('+n+')',votes[p]===n)+'</figcaption></figure>'}
+function draw(){
+$('cases').innerHTML=labels.map((l,j)=>tab('0'+(j+1)+' '+l,'go('+j+',p)',v===j)).join('')
+$('scenes').innerHTML=pages.map((l,j)=>tab(l,'go(v,'+j+')',p===j)).join('')
+const mode=(m===1&&p===3)?2:m
+$('orig').disabled=p===3
+;['only','orig','pair'].forEach((id,k)=>$(id).className=k===mode?'on':'')
+$('other').hidden=mode!==2
+$('other').innerHTML=labels.map((l,j)=>j===v?'':'<option value="'+j+'" '+(o===j?'selected':'')+'>0'+(j+1)+' '+l+'</option>').join('')
+$('stage').innerHTML=mode===0?panel(v):mode===1?panel(-1)+panel(v):panel(v)+panel(o)
+$('message').textContent=mode===1?'现站与新稿的示例人物不同，请比较布局。':p===3&&mode===2?'现站公开示例未展开追问，此处比较两套新稿。':reasons[v]
+$('saved').textContent='我的选择　'+Object.keys(votes).length+' / 4'
+$('summary').innerHTML=pages.map((l,k)=>'<span>'+l+'　'+(votes[k]===-1?'原版':labels[votes[k]]||'待选')+'</span>').join('')
+}
+$('saved').onclick=()=>{let el=$('choices');el.classList.toggle('show');if(el.classList.contains('show'))el.scrollIntoView()}
+$('other').onchange=e=>{o=+e.target.value;draw()}
+onkeydown=e=>{if(!e.key.startsWith('Arrow')||e.target.tagName==='SELECT')return;e.preventDefault();go(v+(e.key==='ArrowRight')-(e.key==='ArrowLeft'),p+(e.key==='ArrowDown')-(e.key==='ArrowUp'))}
+draw()
+</script></html>

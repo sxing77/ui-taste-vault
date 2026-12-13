@@ -1,0 +1,37 @@
+{
+  "width": 1440,
+  "height": 960,
+  "deviceScaleFactor": 1,
+  "rows": [
+    {
+      "file": "a.html",
+      "png": "a.png",
+      "problems": []
+    },
+    {
+      "file": "b0.html",
+      "png": "b0.png",
+      "problems": []
+    },
+    {
+      "file": "b1.html",
+      "png": "b1.png",
+      "problems": []
+    },
+    {
+      "file": "b2.html",
+      "png": "b2.png",
+      "problems": []
+    },
+    {
+      "file": "b3.html",
+      "png": "b3.png",
+      "problems": []
+    },
+    {
+      "file": "c.html",
+      "png": "c.png",
+      "problems": []
+    }
+  ]
+}

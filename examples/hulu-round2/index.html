@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小葫芦 · 两轮桌面设计对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f3;color:#242b29;font:14px/1.55 "Microsoft YaHei UI",sans-serif;--g:#195948}header,nav,.group,footer,.switch,.tools,figcaption,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,nav,footer,.tools,.row{justify-content:space-between}header{border-bottom:1px solid #e5e5df;padding:12px 3%;background:#fffffdf5}header strong{font-size:18px;letter-spacing:.4px}header strong:before{content:'◐';font-size:20px;margin-right:10px;color:var(--g)}.switch{gap:2px;background:#e9ece7;padding:3px;border-radius:11px}.switch button.active{background:white;color:#172e28;box-shadow:0 1px 4px #121c1e1c;font-weight:600}button,a,select{border:0;cursor:pointer;background:none;color:inherit;font:inherit;font-size:14px;padding:7px 13px;border-radius:8px;text-decoration:none}select{border:1px solid #d2d9d1;background:white}button:hover,a:hover{background:#19382d0d}button:focus-visible,a:focus-visible{outline:2px solid var(--g)}.solid,.switch .solid,.switch button.solid.active{background:var(--g);color:white}small{font-size:13px;color:#656e69}nav,footer,.tools{width:94%;margin:12px auto}#stage{width:96%;margin:auto;display:flex;justify-content:center;gap:14px}figure{margin:0;flex:1;min-width:0;max-width:min(1300px,calc((100dvh - 227px)*1.472));position:relative}figure a{display:block;padding:0}figure img{display:block;width:100%;border-radius:14px;box-shadow:0 3px 9px #1a2e1e09}figcaption{justify-content:center;margin-top:9px}figcaption b{font-size:14px}figcaption button,.row button{border:1px solid #d4dad2;background:#fff}figcaption button.solid{background:var(--g);border-color:var(--g)}.tools{justify-content:center;min-height:38px}.tools button{border:1px solid #d6dad4}footer{border-top:1px solid #dedfd9;padding:12px 0;margin-top:12px}.tools strong{font-size:15px}dialog{border:1px solid #e3e6df;border-radius:18px;width:min(700px,92%);padding:24px;box-shadow:0 18px 80px #0002;color:inherit}dialog::backdrop{background:#19262561}table{width:100%;border-collapse:collapse;margin:15px auto}td,th{text-align:left;border-bottom:1px solid #e4e5e0;padding:11px 8px}td button{padding:0}.new{color:#14634f;font-weight:bold}.old{color:#954b2a}#note{max-width:940px;text-align:center}#board{max-width:1800px;margin:auto}
+@media(max-width:930px),(max-height:620px){figure{max-width:100%}header,nav,footer{justify-content:center}#stage{flex-direction:column}button,a,select{padding:7px 9px;font-size:13px}.tools{gap:5px}#steps{justify-content:center}th,td{padding:7px 3px;font-size:12px}.switch{justify-content:center}}
+</style>
+<header><strong>小葫芦 · 桌面工作台</strong><div class="switch" id="modes"></div><button id="result">查看投票　0 / 20</button></header>
+<div id="board">
+<nav><div class="switch" id="steps"></div><div class="switch" id="scenes"></div></nav>
+<div id="stage"></div><div class="tools" id="tools"></div>
+<footer><small>← → 切方案　↑ ↓ 切功能　空格切换单图　点击图片打开高清图</small><small>1060 × 700　·　示意数据　·　界面为静态稿</small></footer></div>
+<dialog id="stats"><div class="row"><b>两轮对比结果</b><button onclick="stats.close()">关闭</button></div><div id="total"></div><small>每格记录你上一次选择。点击格子可返回对应场景。方案按编号配对，设计方向有变化，票数仅反映偏好，不能用于判定模型推理档位。</small><div class="row" style="margin-top:18px"><button onclick="saveVotes()">下载结果</button><button onclick="if(confirm('清空这次对比的选择？')){votes={};persist();report();draw()}">清空本页投票</button></div></dialog>
+<script>
+const id=s=>document.getElementById(s), names=['自由问','微信日报','便签与记忆','旅行地图'],m=['本轮','两轮并排','隐藏轮次','本轮互比'],versions=[1,2,3,4,5],title=['','专注问答','随行手账','对话与活卡片','原文对照','陪伴案头'],des=['','默认收起案头，把地图和时间表直接放在回复里。','用照片和插画区分三段行程，便签和旅行页延续手账的排版。','左边继续提问，右边固定一份能转存的结果。','把群聊原话放在答案旁边，方便逐条核对。','常用待办和提醒留在案头，按话题更换小葫芦插画。']
+let mode=0,v=1,p=0,other=3,single=-1,votes={},flip=Array.from({length:20},()=>Math.random()>.5)
+try{votes=JSON.parse(localStorage.getItem('hulu2-votes')||'{}')}catch{}
+function persist(){try{localStorage.setItem('hulu2-votes',JSON.stringify(votes))}catch{}}
+function tab(t,fn,on,cl=''){return '<button onclick="'+fn+'" class="'+(on?'active '+cl:'')+'">'+t+'</button>'}
+function setMode(n){mode=n;single=-1;draw()}
+function go(n,k){v=(n+4)%5+1;p=(k+4)%4;single=-1;if(v===other)other=v%5+1;draw()}
+function key(){return v+'-'+p}
+function path(n,k,old){return (old?'previous/':'')+'0'+n+'-'+(k+1)+'.png'}
+function vote(value){votes[key()]=value;persist();draw()}
+function draw(){
+id('modes').innerHTML=m.map((s,j)=>tab(s,'setMode('+j+')',mode===j)).join('')
+id('steps').innerHTML=versions.map(n=>tab('0'+n,'go('+n+',p)',v===n,'solid')).join('')
+id('scenes').innerHTML=names.map((s,k)=>tab(s,'go(v,'+k+')',p===k)).join('')
+let old=mode===2?flip[(v-1)*4+p]:true
+let sides=mode===0?[[v,false]]:mode===3?[[v,false],[other,false]]:[[v,old],[v,!old]]
+id('stage').innerHTML=sides.map(([n,isold],j)=>{
+if(single!==-1&&j!==single)return ''
+let tag=mode===2?(j?'乙':'甲'):(isold?'上轮':'本轮')+' 0'+n
+let alt=tag+' · '+names[p],src=path(n,p,isold),sel=votes[key()]===(isold?'old':'new')
+return '<figure><a href="'+src+'" target="_blank"><img alt="'+alt+'" src="'+src+'"></a>'+(mode?'<figcaption><b>'+tag+'</b>'+(mode===3?title[n]:tab(sel?'已选择':'更喜欢这张',"vote(&quot;"+(isold?'old':'new')+"&quot;)",sel,'solid'))+tab(single<0?'单看':'并排','single='+(single<0?j:-1)+';draw()',false)+'</figcaption>':'')+'</figure>'
+}).join('')
+id('tools').innerHTML=mode===0?'<strong>'+title[v]+'</strong> <small id="note">'+des[v]+'</small>':mode===3?'对比方案 <select onchange="other=Number(this.value);single=-1;draw()">'+versions.filter(n=>n!==v).map(n=>'<option value="'+n+'" '+(n===other?'selected':'')+'>0'+n+' '+title[n]+'</option>').join('')+'</select>':tab('差不多','vote(&quot;same&quot;)',votes[key()]==='same','solid')+tab('都不选','vote(&quot;none&quot;)',votes[key()]==='none','solid')+tab('下一组 →','go(v+(p===3),p+1)',false)
+id('result').textContent='查看投票　'+Object.keys(votes).length+' / 20'
+}
+function report(){let labels={new:'本轮',old:'上轮',none:'都不选',same:'差不多'}
+id('total').innerHTML='<table><tr><th>方案</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'</tr>'+versions.map(n=>'<tr><th>0'+n+'</th>'+names.map((l,k)=>{let a=votes[n+'-'+k];return '<td class="'+(a||'')+'">'+tab(labels[a]||'—','stats.close();mode=1;go('+n+','+k+')',false)+'</td>'}).join('')+'</tr>').join('')+'</table><p>'+Object.keys(labels).map(k=>labels[k]+' '+Object.values(votes).filter(a=>a===k).length).join('　')+'</p>'}
+function saveVotes(){let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff方案,页面,选择\n'+Object.entries(votes).map(([k,t])=>k[0]+','+names[+k[2]]+','+({new:'本轮',old:'上轮',none:'都不选',same:'差不多'})[t]).join('\n'));a.download='小葫芦设计对比.csv';a.click()}
+id('result').onclick=()=>{report();id('stats').showModal()}
+onkeydown=e=>{if(id('stats').open||e.target.tagName==='SELECT')return;if(e.key.startsWith('Arrow')){e.preventDefault();go(v+(e.key==='ArrowRight')-(e.key==='ArrowLeft'),p+(e.key==='ArrowDown')-(e.key==='ArrowUp'))}else if(e.code==='Space'&&mode){e.preventDefault();single=single===0?1:0;draw()}}
+draw()
+</script></html>

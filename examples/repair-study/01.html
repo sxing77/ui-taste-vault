@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>取件交接 · 街角家电维修</title>
+<style>
+:root{--ink:#172f34;--sub:#627075;--accent:#08655b;--line:#e2e6e3;--paper:#f6f6f2}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Arial,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #f49b55;outline-offset:3px}
+.icon{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wrap{width:min(1120px,90%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,.heading,.row,.meta,.actions,.person,.info,.status,.find,.group,.check,.notice{display:flex;align-items:center}
+.bar,.heading,.row,.meta,.actions{justify-content:space-between}
+.bar{height:80px}
+.brand{font-size:20px;letter-spacing:.5px;font-weight:700;gap:11px}
+.logo{width:40px;height:40px}
+.link{color:#45595b;font-size:15px;min-height:44px}
+.link:hover{color:var(--accent);text-decoration:underline}
+.heading{margin:57px 0 29px;gap:17px}
+h1,h2,p{margin:0}
+h1{font-size:36px;letter-spacing:1px;line-height:1.3}
+.group{gap:22px;align-items:baseline}
+.sub{color:var(--sub);font-size:15px}
+.sub b{color:var(--ink);font-size:17px}
+.sub i{margin:0 10px;font-style:normal;color:#95a19c}
+.find{border:1px solid #c8d1cd;border-radius:13px;background:white;height:58px;padding:0 8px 0 18px;gap:12px;box-shadow:0 2px 4px #253e3506}
+.find:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.find label{font-size:15px;color:#536564;white-space:nowrap}
+.find .icon{width:22px;height:22px}
+.find input{border:none;border-left:1px solid #d9dfdd;padding:0 0 0 18px;line-height:1;width:176px;font-size:24px;font-weight:600;letter-spacing:2px;outline:none;border-radius:0;min-width:0}
+.find input::placeholder{font-size:16px;font-weight:400;letter-spacing:0;color:#879392}
+.clear{width:42px;height:44px;color:var(--sub)}
+.clear:hover{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:44px}
+.card,.slip,.empty{background:#fff;overflow:hidden;border:1px solid #e0e4df;border-radius:20px;box-shadow:0 3px 6px #20392f05,0 10px 24px #20392f04}
+.card{position:relative;display:flex;flex-direction:column;--pad:25px}
+.meta{position:absolute;top:21px;left:var(--pad);right:var(--pad);z-index:1}
+.id{font:bold 17px/1.5 Consolas,monospace;color:#54625f;letter-spacing:1px}
+.status{font-size:14px;font-weight:600;color:#066751;background:#d7eee4;border-radius:99px;gap:6px;line-height:29px;padding:0 12px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#139374}
+.wait{background:#ffebce;color:#8f4e0b}
+.wait:before{background:#e18a15}
+.done{background:#e3e7e7;color:#556565}
+.done:before{background:#7c8989}
+.art{height:262px;display:grid;place-items:center;padding:41px 0 2px;background:radial-gradient(ellipse at 50% 72%,#f1ede5,#f6f4ee 60%,#f7f5f0);border-bottom:1px solid #eeece6}
+.art svg{width:100%;height:219px;display:block}
+.details{padding:22px var(--pad) 21px}
+h2{font-size:24px;line-height:1.4;letter-spacing:.3px}
+.person{margin-top:7px;color:#4f6265;gap:8px}
+.person .icon,.info .icon{width:18px;height:18px}
+.person span{font-size:15px;color:var(--sub);border-left:1px solid #dce1df;margin-left:5px;padding-left:13px;line-height:1}
+.info{gap:8px;font-size:15px;color:var(--sub);margin-top:23px}
+.info.att{color:#a14e12}
+.info .icon{width:19px;height:19px}
+.row{margin:0 var(--pad);border-top:1px solid var(--line);padding:22px 0 24px;gap:6px}
+.price{display:flex;align-items:baseline;gap:7px;color:var(--sub);font-size:14px;white-space:nowrap}
+.price strong{color:var(--ink);font-size:26px;line-height:1.2}
+.price small,.amount small{font-size:.7em;margin-right:3px}
+.primary,.secondary,.locked{border-radius:11px;height:48px;padding:0 20px;font-size:16px;font-weight:600}
+.primary{color:#fff;background:var(--accent)}
+.primary:enabled:hover{background:#074940}
+.primary:enabled:active,.secondary:active{transform:translateY(1px)}
+.primary:disabled,.locked{background:#edf0ef;color:#677475}
+.locked{display:flex;gap:6px;align-items:center;justify-content:center;font-weight:400;font-size:15px}
+.locked .icon{width:16px;height:16px}
+.secondary{border:1px solid #cdd5d3;background:#fff}
+.secondary:hover{background:#f8f9f7}
+.empty{padding:72px 12px;text-align:center;grid-column:1/-1}
+.empty p{margin:10px 0 24px;color:var(--sub)}
+.confirm{max-width:940px}
+.confirm .heading{margin:50px 0 26px}
+.pair{display:grid;grid-template-columns:41% 1fr;gap:24px;margin-bottom:32px}
+.pair .card{--pad:30px}
+.pair .art{height:auto;flex:1;min-height:280px}
+.pair .art svg{height:244px}
+.pair .details{padding-block:28px}
+.slip{padding:34px 36px}
+.slip h2{font-size:18px}
+.notice{align-items:flex-start;gap:12px;background:#fff4e3;border:1px solid #fae6c9;border-radius:12px;padding:17px 20px;color:#764318;margin-bottom:27px}
+.notice .icon{margin-top:2px;color:#b06622}
+.notice p{margin-top:5px;font-size:15px;line-height:1.7}
+.notice.quiet{color:#344f4b;background:var(--paper);border:none}
+.notice.quiet .icon{color:var(--accent)}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.amount{font-weight:bold;line-height:1.25;font-size:43px}
+.check{position:relative;margin:18px 0 29px;cursor:pointer;gap:12px;min-height:58px;padding:12px 16px;border-radius:11px;border:1px solid #c8d5d2;font-weight:600}
+.check input{margin:0;width:22px;height:22px;accent-color:var(--accent);cursor:pointer;flex:none}
+.check:has(:checked){border-color:var(--accent);background:#ecf7f3;color:var(--accent)}
+.actions{padding-top:25px;border-top:1px solid var(--line);gap:14px;margin-top:auto}
+.actions button{height:52px}
+.actions .primary{flex:2}
+.actions .secondary{flex:1}
+.slip{display:flex;flex-direction:column}
+.settled{margin:15px 0 26px;color:var(--sub)}
+.success{margin:-7px 0 21px;padding:15px 20px;border-radius:12px;display:flex;align-items:center;gap:10px;background:#dbf0e7;color:#07594c}
+@media(max-width:1100px){
+.wrap{width:94%}.grid{gap:14px}.card{--pad:18px}.row button,.locked{padding:0 13px}.primary{gap:5px}.price{gap:4px}.price strong{font-size:23px}
+}
+@media(min-width:781px) and (max-width:925px){
+.card{--pad:13px}.row .icon{display:none}.price strong{font-size:20px}.row button,.locked{font-size:14px}.slip{padding:22px}.group{gap:12px}.pair{gap:14px}.find input{width:136px}.heading{margin-top:34px}
+}
+@media(max-width:780px){
+.wrap{width:calc(100% - 32px);max-width:520px}.bar{height:60px}.brand{font-size:17px;gap:8px}.logo{width:32px;height:32px}.link{font-size:14px;gap:6px}.link .icon{width:18px}
+.heading{margin:22px 0 16px;display:block}.group{justify-content:space-between;gap:6px;align-items:center}h1{font-size:26px}.sub{font-size:14px}.sub b{font-size:15px}.sub i{margin:0 6px}
+.find{margin-top:15px;height:50px;padding-left:15px;gap:10px;border-radius:11px}.find input{width:0;flex:1;padding-left:14px;font-size:21px}.find label{font-size:14px}.find .icon{width:20px;height:20px}
+.grid,.pair{display:flex;flex-direction:column;gap:12px}.grid{padding-bottom:18px}
+.card,.slip{border-radius:15px}.card,.pair .card{--pad:14px;display:grid;grid-template-columns:108px 1fr;column-gap:14px;padding:var(--pad) var(--pad) 0}
+.meta{position:static;grid-column:2}.status{font-size:12px;line-height:23px;padding:0 9px;gap:5px}.id{font-size:15px}.status:before{width:6px;height:6px}
+.art,.pair .art{grid-area:1/1/3/2;height:auto;min-height:0;padding:0;border:0;border-radius:11px;overflow:hidden}.art svg,.pair .art svg{height:auto;width:100%}
+.details,.pair .details{padding:4px 0 0}h2{font-size:19px}.person,.info{margin-top:3px;font-size:14px;gap:6px;line-height:1.5}.person span{font-size:13px;padding-left:8px;margin-left:2px}.person .icon{display:none}.info .icon{width:15px;height:15px}.info{font-size:13px}
+.row{grid-column:span 2;margin:12px 0 0;padding:10px 0;min-height:63px}.row button,.locked{height:42px;padding:0 16px;font-size:15px;border-radius:9px}.price{gap:7px}.price strong{font-size:23px}.row .icon{width:17px}
+.confirm .heading{margin:17px 0 12px;display:flex}.pair .card{padding-bottom:var(--pad);grid-template-columns:120px 1fr}.pair .details{padding:4px 0 8px}.pair h2{font-size:20px}
+.slip{padding:20px}.notice{padding:13px;gap:9px;margin-bottom:21px}.notice p{font-size:14px}.amount{font-size:36px}.check{margin:15px 0 20px;padding:10px;gap:9px;font-size:15px;min-height:53px}.actions{padding-top:18px;gap:10px}.actions button{height:48px}.success{font-size:14px;margin:0 0 12px;padding:10px 12px}
+}
+@media(max-width:366px){
+.wrap{width:calc(100% - 20px)}.card,.pair .card{grid-template-columns:30% 1fr;column-gap:10px;--pad:11px}.info{font-size:12px}.slip{padding:15px}.actions button{padding-inline:10px}.notice{padding:10px}
+}
+</style>
+<header><div class="bar wrap"><div class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40"><rect x="0" y="0" width="40" height="40" rx="12" fill="#08655b"/><path d="M8 19 20 8l12 11M11 17v13h18V17" stroke="white" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 29v-5a5 5 0 0 1 0-9v5h4v-5a5 5 0 0 1 0 9v5" fill="white"/></svg>街角家电维修</div><button class="link" id="all"></button></div></header>
+<main class="wrap" id="main"></main>
+<script>
+const icons={search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',cross:'<circle fill="#dce2e0" stroke="none" cx="12" cy="12" r="10"/><path d="m9 9 6 6m0-6-6 6"/>',person:'<circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2a7.8 5.5 0 0 1 15 0v2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',box:'<path d="M3 7 12 2l9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5v3"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/>',next:'<path d="m14 6 6 6-6 6M3 12h17"/>',back:'<path d="m10 6-6 6 6 6m11-6H4"/>',list:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>'}
+const icon=n=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+icons[n]+'</svg>';
+const orders=[
+ ['R101','陈女士','0618','白色手冲壶','待取',0,'已付款','check'],
+ ['R102','梁先生','1376','台灯','待取',35,'更换开关','box'],
+ ['R103','陈女士','0618','银色咖啡机','待取',86,'附滤网和接水盘','box'],
+ ['R104','陈先生','0618','黑色咖啡机','维修中',0,'等配件','clock'],
+ ['R105','林女士','7195','除湿机','已取',0,'昨日领取','check'],
+ ['R106','吴先生','2034','空气净化器','待取',0,'保修期内','check']
+].map(([id,name,tel,title,state,price,note,symbol])=>({id,name,tel,title,state,price,note,symbol}))
+Object.defineProperty(window,'getStatuses',{value:()=>Object.fromEntries(orders.map(o=>[o.id,o.state]))})
+function appliance(id){
+ const dark=id==='R104',prefix=id+'-'
+ function paint(name,stops,vertical=false){
+ let c=stops.split(' ')
+ return '<linearGradient id="'+prefix+name+'" '+(vertical?'x2="0%" y2="100%"':'')+'>'+c.map((v,i)=>'<stop offset="'+i/(c.length-1)+'" stop-color="#'+v+'"/>').join('')+'</linearGradient>'
+ }
+ const defs=paint('steel','90948f f8faf8 b3b9b9 e4e3df 8f9191 f6f7f6 7f8281')+paint('blk','121515 414447 2b3032 161819')+paint('light','c4c5bf ffffff f9f9f6 e8e7e1 c6c7c4')+paint('shell',dark?'191d1f 383d40 303336 242729 121415':'a2a6a5 f1f3f1 e2e5e4 c3c6c6 9a9e9f')+paint('side',dark?'36393a 0e1112 25292b':'b6baba 696e70 9b9f9e')+paint('v','626a6d f4f5f5 999d9c 6a6e6e',true)+paint('w','fefefc e8e9e4 c9cac6',true)+paint('h','6a7070 2f3436 101213',true)
+ let drawing=''
+ if(id==='R101'){
+ drawing=`
+ <path d="M151 54 Q201 36 200 66 L186 116 Q183 125 161 123" fill="none" stroke="#15191b" stroke-width="12"/>
+ <path d="M151 51 Q201 33 200 63 L186 113 Q183 122 161 120" fill="none" stroke="#3b3c3c" stroke-width="4"/>
+ <path d="M78 127 C43 133 57 66 20 67" stroke="#a5a9a5" stroke-width="12" fill="none"/>
+ <path d="M78 125 C43 131 57 64 20 65" stroke="url(#light)" stroke-width="10" fill="none"/>
+ <path d="M17 58l10 3-4 11-4-1z" fill="#f4f4f0"/><path d="M17 58l5 13-3-2z" fill="#848686"/>
+ <path d="M69 137q-3 18 3 19c10 7 96 7 102-2l-1-17z" fill="url(#blk)"/>
+ <path d="M89 48 C80 68 67 117 65 139 Q64 149 74 151 C100 157 151 157 171 151 Q178 149 177 139 C174 115 160 67 153 48Z" fill="url(#light)" stroke="#c0c2bc"/>
+ <path d="M88 51Q123 60 154 51" fill="none" stroke="#a1a6a1" stroke-width="1.5"/>
+ <ellipse cx="121" cy="48" rx="33" ry="5" fill="#b3b6b1"/>
+ <path d="M88 48L92 42q30-6 58 0l4 6q-32 8-66 0" fill="url(#light)" stroke="#c9cbc7"/>
+ <ellipse cx="121" cy="42" rx="29" ry="3.5" fill="white"/>
+ <path d="M114 42v-6l-5-5v-5h24v5l-5 5v6z" fill="url(#blk)"/>
+ <ellipse cx="121" cy="26" rx="12" ry="2" fill="#55595a"/><circle cx="122" cy="137" r="2.6" fill="#adaeab"/>
+ `
+ }else if(id==='R103'||dark){
+ drawing=`
+ <path d="M61 149v11h20v-10m65 0v10h20v-11" fill="#1d2020"/>
+ <path d="M63 26 81 17H184Q193 17 193 28v103l-19 19H66z" fill="url(#side)"/>
+ <path d="M60 23 81 16H184Q188 16 189 20l-21 10H62Z" fill="#${dark?'494f51':'d7d9d7'}"/>
+ <rect x="55" y="37" width="120" height="110" rx="7" fill="url(#shell)"/>
+ <path d="M66 56h96v74H66Z" fill="url(#side)"/>
+ <path d="M75 61h86v65H75Z" fill="url(#${dark?'blk':'shell'})"/>
+ <path d="M68 62L160 62V82L75 77Z" fill="#000" opacity=".18"/>
+ <rect x="50" y="132" width="126" height="23" rx="7" fill="url(#blk)"/>
+ <rect x="50" y="133" width="125" height="16" rx="5" fill="url(#shell)"/>
+ <path d="M50 134 65 123h99l12 11z" fill="url(#v)"/>
+ ${Array.from({length:15},(_,i)=>'<path d="M'+(61+i*7)+' 132l5-6" stroke="#363a39" stroke-width="3"/>').join('')}
+ <path d="M150 66v21l-5 7v19q0 5 6 5h9" fill="none" stroke="#464b4b" stroke-width="5"/>
+ <path d="M150 66v21l-5 7v19q0 5 6 5h9" fill="none" stroke="#ecebea" stroke-width="2"/>
+ <rect x="142" y="92" width="7" height="20" rx="2" fill="url(#steel)"/>
+ <rect x="145" y="85" width="11" height="6" rx="3" fill="url(#blk)"/>
+ <rect x="77" y="56" width="48" height="19" rx="5" fill="url(#blk)"/>
+ <rect x="81" y="72" width="40" height="14" rx="4" fill="url(#steel)"/>
+ <path d="M85 85h32l-5 7H90Z" fill="url(#steel)"/>
+ <path d="M97 91v7m9-7v7" stroke="#4d4f50" stroke-width="4"/>
+ <g transform="rotate(-12 93 80)"><rect x="60" y="76" width="33" height="9" rx="3" fill="url(#v)"/><rect x="9" y="74" width="59" height="14" rx="6" fill="url(#h)"/><rect x="62" y="74" width="4" height="14" rx="1" fill="url(#v)"/></g>
+ <rect x="49" y="24" width="128" height="42" rx="9" fill="url(#shell)" stroke="#${dark?'292d2f':'989d9c'}"/>
+ <rect x="53" y="29" width="120" height="32" rx="6" fill="url(#blk)"/>
+ <circle cx="113" cy="45" r="14" fill="url(#steel)"/><circle cx="113" cy="45" r="11.6" fill="#f6f5ed"/>
+ <path d="M104 45A9 9 0 0 1 122 45" stroke="#525654" stroke-width="2" stroke-dasharray="1 2" fill="none"/>
+ <path d="M113 48l4-9" stroke="#ae4e26" stroke-width="1.5"/><circle cx="113" cy="48" r="2" fill="#2d3431"/>
+ ${[67,84,142,159].map(x=>'<circle cx="'+x+'" cy="45" r="6.2" fill="url(#steel)"/><circle cx="'+x+'" cy="45" r="4.8" fill="url(#h)"/><circle cx="'+x+'" cy="45" r="1.3" fill="#efe7d0"/>').join('')}
+ <path d="M182 36q11-7 15-2v20l-15 6z" fill="url(#blk)"/><ellipse cx="196" cy="44" rx="5" ry="11" fill="url(#h)"/>`
+ }else if(id==='R102'){
+ drawing='<path d="M122 145l36-65-52-45" stroke="#676f6a" stroke-width="7" fill="none"/><circle cx="158" cy="80" r="10" fill="#323937"/><path d="M122 147h-39v8h79v-8L122 141Z" fill="url(#blk)"/><g transform="rotate(35 102 44)"><rect x="93" y="15" width="18" height="30" rx="5" fill="#343637"/><path d="M92 35L63 80h78l-29-45z" fill="url(#shell)"/><ellipse cx="102" cy="80" rx="39" ry="6" fill="#efdbad"/></g>'
+ }else{
+ drawing=`<rect x="79" y="27" width="98" height="126" rx="16" fill="url(#side)"/><rect x="62" y="27" width="100" height="129" rx="16" fill="url(#light)" stroke="#cdcfc8"/><rect x="88" y="40" width="48" height="13" rx="6" fill="#263432"/><circle cx="126" cy="46" r="2" fill="#91e3ce"/>${Array.from({length:id==='R105'?6:16},(_,i)=>'<path d="M78 '+(70+i*4.5)+'h67" stroke="#8b908f" stroke-width="2" stroke-dasharray="'+(id==='R105'?'67':'1 3')+'"/>').join('')}`
+ }
+ return `<div class="art"><svg viewBox="0 0 225 185" aria-hidden="true"><defs>${defs}<radialGradient id="${prefix}shadow"><stop stop-color="#49402b" stop-opacity=".32"/><stop offset="1" stop-color="#49402b" stop-opacity="0"/></radialGradient></defs><ellipse cx="118" cy="157" rx="103" ry="15" fill="url(#${prefix}shadow)"/>${drawing.replaceAll('url(#','url(#'+prefix)}</svg></div>`
+}
+const main=document.querySelector('#main'),all=document.querySelector('#all')
+let query='0618',scroll=0
+function card(o,confirm=false){
+ const ready=o.state==='待取',done=o.state==='已取'
+ return `<article class="card"><div class="meta"><span class="id">${o.id}</span><span class="status ${done?'done':ready?'':'wait'}">${o.state}</span></div>
+ ${appliance(o.id)}
+ <div class="details"><h2>${o.title}</h2><div class="person">${icon('person')}${o.name}<span>尾号 ${o.tel}</span></div>
+ ${confirm?'':`<div class="info ${o.id==='R103'&&ready?'att':''}">${icon(o.symbol)}${o.note}</div>`}</div>
+ ${confirm?'':`<div class="row"><div class="price">待收<strong><small>¥</small>${o.price}</strong></div>
+ ${ready?`<button class="primary" data-open="${o.id}" aria-label="办理交接 ${o.title} ${o.id}">办理交接${icon('next')}</button>`:`<span class="locked">${icon('lock')}${done?'已完成交接':'暂不可交接'}</span>`}</div>`}</article>`
+}
+function list(msg=''){
+ main.className='wrap'
+ all.innerHTML=icon('list')+'全部工单'
+ all.onclick=()=>{query='';list();main.querySelector('input').focus()}
+ main.innerHTML=`<div class="heading"><div class="group"><h1>取件交接</h1><div aria-live="polite" class="sub"></div></div>
+ <div class="find">${icon('search')}<label for="search">手机尾号</label><input data-qa="search" inputmode="numeric" id="search" maxlength="4" placeholder="输入后四位" autocomplete="off"><button class="clear" aria-label="清空尾号">${icon('cross')}</button></div></div>
+ <div role="status" id="msg"></div><div class="grid"></div>`
+ const input=main.querySelector('input'),clear=main.querySelector('.clear'),grid=main.querySelector('.grid')
+ if(msg)document.querySelector('#msg').innerHTML='<div class="success">'+icon('check')+msg+'</div>'
+ input.value=query
+ function render(){
+ const matches=orders.filter(o=>o.tel.includes(query))
+ clear.style.visibility=query?'visible':'hidden'
+ main.querySelector('.sub').innerHTML=`共 <b>${matches.length}</b> 件设备<i>·</i><b>${matches.filter(o=>o.state==='待取').length}</b> 件待取`
+ grid.innerHTML=matches.length?matches.map(o=>card(o)).join(''):`<div class="empty"><h2>未找到匹配的工单</h2><p>请核对手机尾号再试</p><button class="secondary">重新输入</button></div>`
+ grid.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{scroll=window.scrollY;confirmOrder(orders.find(o=>o.id===b.dataset.open))})
+ if(!matches.length)grid.querySelector('button').onclick=()=>clear.click()
+ }
+ input.oninput=()=>{query=input.value;document.querySelector('#msg').innerHTML='';render()}
+ input.onfocus=()=>input.select()
+ clear.onclick=()=>{input.value='';input.oninput();input.focus()}
+ render()
+}
+function confirmOrder(o){
+ if(o.state!=='待取')return
+ all.innerHTML=icon('back')+'返回工单'
+ all.onclick=()=>{list();window.scrollTo(0,scroll);main.querySelector('[data-open="'+o.id+'"]')?.focus({preventScroll:true})}
+ main.className='wrap confirm'
+ const due=o.price,extra=o.id==='R103'
+ main.innerHTML=`<div class="heading"><h1>确认交接</h1></div><div class="pair">${card(o,true)}
+ <div class="slip"><div class="notice ${extra?'':'quiet'}">${icon(o.symbol)}<div><b>${extra?'附件核对':'工单备注'}</b><p>${extra?'请提醒陈女士一并带走<strong>滤网</strong>和<strong>接水盘</strong>。':o.note}</p></div></div>
+ <div class="total"><h2>待收金额</h2><div class="amount"><small>¥</small>${due}</div></div>
+ ${due?`<label class="check"><input type="checkbox" data-qa="paid">已确认线下收款 ¥${due}</label>`:'<p class="settled">无需收款，可直接完成交接。</p>'}
+ <div class="actions"><button class="secondary" data-qa="cancel">取消</button><button class="primary" data-qa="submit" ${due?'disabled':''}>完成交接</button></div></div></div>`
+ const paid=main.querySelector('input'),submit=main.querySelector('[data-qa=submit]')
+ if(paid)paid.onchange=()=>submit.disabled=!paid.checked
+ main.querySelector('[data-qa=cancel]').onclick=all.onclick
+ submit.onclick=()=>{
+ if(o.state!=='待取'||due&&!paid.checked||!submit.isConnected)return
+ o.state='已取';o.price=0;o.note=due?'已收款 ¥'+due+' · 已交接':'已交接';o.symbol='check'
+ list(o.id+' '+o.title+' 已交接给'+o.name)
+ window.scrollTo(0,0)
+ }
+ window.scrollTo(0,0)
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&main.classList.contains('confirm'))all.click()})
+if(location.search.includes('state=confirm'))confirmOrder(orders[2]);else list()
+</script>
+</html>

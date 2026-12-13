@@ -3,6 +3,12 @@ _qa/
 qa-out/
 styles/captures/*-deep/*.png
 
+# Local bundles duplicate the checked-in study files
+/examples/hulu-desktop/hulu-desktop.zip
+/examples/hulu-five/hulu-five.zip
+/examples/hulu-round2/hulu-compare.zip
+/examples/ziwei-study/ziwei-designs.zip
+
 # OS & editor junk
 .DS_Store
 Thumbs.db

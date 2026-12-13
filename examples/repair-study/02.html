@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>取件交接 · 小满电器维修</title>
+<style>
+:root{--paper:#f5f4ef;--ink:#182734;--muted:#5f686f;--line:#dedfd9;--sun:#ffbd39}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 Arial,"Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit;border:0;background:transparent}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:bold;padding:0 16px;transition:background .12s;border-radius:9px}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,label:has(:focus-visible){outline:3px solid #1971b5;outline-offset:2px}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+.wrap,main{width:min(1032px,92%);margin:auto}
+header{background:var(--ink);color:white}
+.wrap,.brand,.date,.title,.row,.meta,.note,.money,.blocked,.check,.label,.sum,.line{display:flex;align-items:center}
+.wrap,.row,.sum,.line{justify-content:space-between}
+.wrap{height:72px}
+.brand{font-size:20px;font-weight:bold;letter-spacing:1px;gap:11px}
+.date{font-size:14px;gap:9px;color:#e4e8ea}
+main{padding:40px 0}
+h1{font-size:32px;letter-spacing:.02em}
+form{display:flex;align-items:center;background:white;border:1px solid #cccec9;border-radius:13px;padding:7px 7px 7px 23px;margin-top:19px;box-shadow:0 2px 3px #202a3006}
+form:focus-within{border-color:#53697a;box-shadow:0 0 0 3px #34475414}
+form label{font-weight:bold;padding-right:23px;border-right:1px solid var(--line)}
+#search{flex:1;width:0;padding:0 22px;font-size:24px;font-weight:bold;letter-spacing:.065em;outline:none}
+#search::placeholder{font-weight:normal;color:#737a7d;letter-spacing:0;font-size:17px}
+.icon{width:40px;height:40px;color:var(--muted);padding:0}
+.icon:hover{background:#eee}
+#clear{margin-right:10px}
+.find{height:50px;width:137px;background:var(--sun);font-size:17px}
+.find:hover{background:#f4ad1c}
+.line{margin:32px 0 14px}
+.line h2{font-size:18px}
+#summary{font-size:15px;color:var(--muted)}
+#list{display:grid;gap:16px}
+.ticket{background:white;display:grid;grid-template-columns:148px 1fr 213px;grid-template-rows:1fr auto;position:relative;min-height:166px;border-radius:16px;box-shadow:0 2px 4px #18273406,0 0 0 1px #dedfd9}
+.art{grid-area:1/1/3/2;align-self:center;margin-left:22px;width:124px;height:124px;display:grid;place-items:center;border-radius:12px;background:#f1f1ed}
+.device{width:100%;height:auto}
+.info{align-self:end;padding:23px 22px 0 26px}
+.title{gap:13px}
+h3{font-size:22px}
+.tag{color:#086348;background:#dff4e9;padding:3px 10px;line-height:20px;border-radius:7px;font-size:14px;font-weight:bold;white-space:nowrap}
+.repair{background:#fff0cc;color:#8d5505}
+.done{background:#edeff0;color:#52606a}
+.meta{gap:14px;margin-top:7px;font-size:16px}
+.meta span{display:flex;align-items:center;gap:4px}
+.meta span+span:before{display:block;content:"";width:1px;background:#d4d7d7;height:14px;margin-right:10px}
+.meta span:nth-child(n+2){color:#46535e}
+.note{grid-area:2/2;align-self:start;margin:14px 22px 25px 26px;font-size:15px;gap:7px;color:var(--muted)}
+.alert{color:#8c5004}
+.stub{position:relative;grid-area:1/3/3/4;display:flex;flex-direction:column;justify-content:center;gap:13px;padding:20px 30px;border-left:2px dashed #e0e1dc}
+.stub:before,.stub:after{position:absolute;content:"";background:var(--paper);width:16px;height:8px;border:1px solid #dedfd9;left:-10px}
+.stub:before{top:-1px;border-radius:0 0 12px 12px;border-top:none}
+.stub:after{bottom:-1px;border-radius:12px 12px 0 0;border-bottom:none}
+.money{justify-content:center;gap:8px;font-size:15px;color:var(--muted)}
+.amount{font-size:26px;line-height:1.3;color:var(--ink);font-weight:bold}
+.amount small{font-size:.74em}
+.act,.blocked{height:46px;background:var(--ink);color:white;border-radius:9px}
+.act:enabled:hover{background:#324859}
+.act:disabled,.blocked{background:#eff0ed;color:#656d72}
+.blocked{gap:7px;justify-content:center;font-size:15px}
+.empty{text-align:center;padding:56px 0;background:#fff;border:1px dashed #c9cdcb;border-radius:14px}
+.empty p{margin:8px;color:var(--muted)}
+.empty button{text-decoration:underline;height:44px}
+dialog{color:var(--ink);width:min(500px,calc(100% - 32px));border:none;border-radius:19px;padding:0;box-shadow:0 18px 96px #13223133}
+dialog::backdrop{background:#101c296e;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+dialog .row{padding:20px 22px 19px 29px;border-bottom:1px solid #e5e6e2}
+dialog h2{font-size:23px}
+.inside{padding:24px 29px 28px}
+.item{display:flex;align-items:center;gap:18px}
+.item .art{margin:0;width:106px;height:106px;flex:none}
+.item .meta{font-size:15px;gap:10px}
+.reminder{display:flex;gap:10px;margin-top:19px;color:#704400;border-radius:10px;background:#fff2ce;padding:15px 17px;font-size:15px}
+.reminder svg{margin-top:2px}
+.reminder .accessories{margin:auto 0 auto auto;width:86px}.reminder b{display:block;margin-bottom:4px;font-size:16px}
+.sum{border-top:2px dashed #e0e1dc;margin-top:22px;padding-top:20px;font-size:17px}
+.sum .amount{font-size:34px}
+.check{margin-top:14px;gap:11px;padding:15px;border:1px solid #cdd1d2;border-radius:9px;font-weight:bold;cursor:pointer}
+.check:has(:checked){border-color:#3d8b6f;background:#eefaf4}
+.check input{accent-color:#126048;width:21px;height:21px;margin:0;cursor:pointer}
+.actions{display:grid;grid-template-columns:1fr 2fr;gap:13px;margin-top:26px}
+.actions button{height:50px}
+.cancel{border:1px solid #ccd0d1}
+.cancel:hover{background:#f4f4f1}
+.act:disabled{background:#e3e6e6;color:#666f75}
+#notice{position:fixed;bottom:24px;left:50%;width:max-content;max-width:94%;transform:translateX(-50%);background:var(--ink);box-shadow:0 6px 30px #13223122;color:white;padding:14px 20px;border-radius:12px}
+#notice:empty{display:none}
+@media(max-width:940px){
+.ticket{grid-template-columns:127px 1fr 178px}
+.art{width:109px;height:109px;margin-left:18px}
+.stub{padding:16px 19px}
+.info{padding-left:18px}
+.note{margin-left:18px}
+}
+@media(max-width:760px){
+.wrap,main{width:calc(100% - 32px)}
+.wrap{height:54px}
+.brand{font-size:16px;gap:7px}
+.brand svg{width:29px}
+.date{font-size:13px;gap:5px}
+.date svg{display:none}
+main{padding:19px 0 24px}
+h1{font-size:25px}
+form{margin-top:12px;padding:5px 5px 5px 14px;border-radius:11px}
+form label{font-size:14px;padding-right:12px}
+#search{font-size:20px;padding:0 0 0 13px}
+#search::placeholder{font-size:14px}
+.find{width:79px;height:42px;font-size:15px;padding:0;gap:5px}
+.find svg{width:17px}
+#clear{margin:0 3px 0 0}
+.line{margin:19px 0 11px}
+.line h2{font-size:16px}
+#summary{font-size:13px}
+#list{gap:13px}
+.ticket{grid-template-columns:86px 1fr;grid-template-rows:auto auto auto;min-height:0;border-radius:13px}
+.art{width:72px;height:72px;grid-area:1/1;margin:14px 0 0 14px}
+.info{padding:14px 14px 0 13px;align-self:center}
+.title{gap:7px;justify-content:space-between}
+h3{font-size:18px}
+.tag{font-size:12px;line-height:18px;padding:2px 8px;border-radius:5px}
+.meta,.item .meta{font-size:13px;gap:8px;flex-wrap:wrap;row-gap:2px;margin-top:5px}
+.meta span+span:before{margin-right:4px;height:11px}
+.note{grid-area:2/1/3/3;margin:10px 14px 12px;gap:6px;font-size:14px;align-items:flex-start}
+.note svg{margin-top:2px;width:16px;height:16px}
+.stub{grid-area:3/1/4/3;border-left:0;border-top:1px dashed #d9dad5;flex-direction:row;align-items:center;justify-content:space-between;padding:10px 14px}
+.stub:before,.stub:after{width:6px;height:12px;top:-7px;border:1px solid #dedfd9}
+.stub:before{left:-1px;border-left:0;border-radius:0 15px 15px 0}
+.stub:after{right:-1px;left:auto;border-right:0;border-radius:15px 0 0 15px}
+.money{font-size:14px}
+.amount{font-size:22px}
+.stub button,.blocked{font-size:14px;height:40px;width:118px;gap:6px}
+dialog .row{padding:13px 11px 13px 18px}
+dialog h2{font-size:20px}
+.inside{padding:18px}
+.item{gap:12px}
+.item .art{width:78px;height:78px}
+.reminder{padding:13px;gap:7px;font-size:14px}.reminder .accessories{width:54px}.reminder strong{white-space:nowrap}
+.sum{padding-top:16px;margin-top:19px}
+.sum .amount{font-size:30px}
+.actions{margin-top:20px}
+}
+@media(max-width:365px){
+.title{flex-wrap:wrap}
+.date{font-size:11px}
+.meta,.item .meta{gap:4px;font-size:12px}
+.meta span+span:before{margin-right:0}
+h3{font-size:16px}
+}
+</style>
+<header><div class="wrap"><div class="brand">
+<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffbd39"/><g stroke="#182734" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 19 20 8l12 11M15 18v5m10-5v5M12 23h16c-1 10-15 10-16 0Z"/></g></svg>小满电器维修</div><div class="date"></div></div></header>
+<main>
+<h1>取件交接</h1>
+<form>
+<label for="search">手机尾号</label>
+<input data-qa="search" id="search" inputmode="numeric" maxlength="4" placeholder="输入后 4 位" autocomplete="off" value="0618">
+<button type="button" id="clear" class="icon" aria-label="清空尾号"></button>
+<button class="find" type="submit">查找</button>
+</form>
+<div class="line"><h2 id="heading">查找结果</h2><span id="summary" aria-live="polite"></span></div>
+<section id="list" aria-labelledby="heading"></section>
+</main>
+<dialog aria-labelledby="confirmTitle"><div class="row"><h2 id="confirmTitle">确认取件交接</h2><button id="close" class="icon" aria-label="关闭" autofocus></button></div><div class="inside">
+<div id="details"></div>
+<label class="check"><input type="checkbox" data-qa="paid"><span></span></label>
+<div class="actions"><button class="cancel" data-qa="cancel">取消</button><button class="act" data-qa="submit">完成交接</button></div>
+</div></dialog>
+<div id="notice" role="status"></div>
+<script>
+'use strict';
+(()=>{
+const $=s=>document.querySelector(s)
+const icons={
+date:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/>',
+search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+clear:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" opacity=".2"/><path d="m9 9 6 6m0-6-6 6"/>',
+close:'<path d="m6 6 12 12M18 6 6 18"/>',
+arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',
+note:'<path d="M19 14l-6 6H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2zM13 20v-6h6M8 9h7"/>',
+bell:'<path d="M4 17q2-3 2-8a6 6 0 0 1 12 0q0 5 2 8ZM10 21h4M12 2v1"/>'
+}
+const icon=(type,w=20)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">'+icons[type]+'</svg>'
+$('.date').innerHTML=icon('date',17)+new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'}).replace('日星期','日　星期')
+$('#clear').innerHTML=icon('clear',22)
+$('#close').innerHTML=icon('close',23)
+$('.find').insertAdjacentHTML('afterbegin',icon('search',21))
+const orders=[
+['R101','陈女士','0618','白色手冲壶','待取',0,'已付款'],
+['R102','梁先生','1376','台灯','待取',35,'更换开关'],
+['R103','陈女士','0618','银色咖啡机','待取',86,'随机附带滤网和接水盘，交付时提醒顾客一并带走'],
+['R104','陈先生','0618','黑色咖啡机','维修中',0,'等配件'],
+['R105','林女士','7195','除湿机','已取',0,'昨日领取'],
+['R106','吴先生','2034','空气净化器','待取',0,'保修期内']
+].map(([id,name,phone,item,status,due,note])=>({id,name,phone,item,status,due,note}))
+Object.defineProperty(window,'getStatuses',{value:()=>Object.fromEntries(orders.map(o=>[o.id,o.status]))})
+let serial=0
+function art(o){
+const id='a'+(++serial)
+const gradient=(name,stops,vert=false)=>'<linearGradient id="'+id+name+'" '+(vert?'x2="0" y2="1"':'')+'>'+stops.map((c,i)=>'<stop offset="'+i/(stops.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>'
+const metal='url(#'+id+'metal)', black='url(#'+id+'black)', ivory='url(#'+id+'ivory)', top='url(#'+id+'top)'
+const dark=o.id==='R104'
+const finish=dark?black:metal
+let shape=''
+if(o.id==='R101') shape=`
+<path d="M77 40h12q12 0 12 11v12q0 8-6 12L84 82" stroke="#3a3937" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M78 40h11q12 0 12 10v13" stroke="#716f6b" stroke-width="2" fill="none"/>
+<path d="M45 91Q20 90 16 53L10 45l1-2 9 4Q29 78 47 72Z" fill="${ivory}" stroke="#bab9b4"/>
+<path d="M12 45l6 5q9 34 26 35" stroke="white" stroke-width="2" fill="none"/>
+<ellipse cx="62" cy="92" rx="31" ry="8" fill="#343437"/>
+<path d="M42 38C39 52 31 71 30 87Q30 98 61 98T93 87C91 69 85 53 80 38Z" fill="${ivory}" stroke="#b6b6b2"/>
+<ellipse cx="61" cy="38" rx="19.5" ry="5" fill="#888988"/>
+<ellipse cx="61" cy="36.5" rx="19.5" ry="5" fill="${ivory}" stroke="#b5b5b3"/>
+<ellipse cx="61" cy="35.5" rx="17" ry="4" fill="#fafafa"/>
+<rect x="54" y="25" width="14" height="10" rx="4" fill="${black}"/>
+<ellipse cx="61" cy="26" rx="6.5" ry="2" fill="#686665"/>
+<path d="M43 46Q37 65 35 80" fill="none" stroke="white" stroke-width="2.5"/>
+<circle cx="60" cy="74" r="3" fill="#b19d7b"/>
+`
+else if(o.item.includes('咖啡'))shape=`
+<path d="M34 51L82 51 104 42V89L81 99 34 95Z" fill="${black}"/>
+<path d="M86 42L104 39V86L86 95Z" fill="${dark?'#24272b':'#909597'}"/>
+<path d="M33 45H82V93H33Z" fill="#191b1d"/>
+<path d="M34 50H81V92H34Z" fill="${black}"/>
+<path d="M32 93V50H40V91M75 92V44H86V95" fill="${finish}"/>
+<path d="M25 94V101L79 105 101 93V85L43 83Z" fill="${black}"/>
+<path d="M25 94L46 85 100 85 79 98Z" fill="${metal}" stroke="#525355"/>
+<path d="M33 93L47 87 88 87 75 95Z" fill="#454749"/>
+${Array.from({length:9},(_,i)=>'<path d="M'+(47+i*5)+' 87l-11 7" stroke="#b3b7b7"/>').join('')}
+<path d="M27 95l52 4v4l-52-4Z" fill="${finish}"/>
+<path d="M79 99l22-12v4l-22 12Z" fill="${dark?'#424345':'#838587'}"/>
+<path d="M46 50h24v9q-11 5-24 0Z" fill="${metal}"/>
+<rect x="50" y="58" width="15" height="8" rx="3" fill="${black}"/>
+<path d="M70 78q10-1 5 6l-6 2" fill="none" stroke="#e0ded8" stroke-width="3"/>
+<path d="M44 76Q45 93 54 93H62Q70 92 71 76Z" fill="${ivory}"/>
+<ellipse cx="57.5" cy="76" rx="13.5" ry="3.5" fill="#fbfbfa"/>
+<ellipse cx="57.5" cy="76.5" rx="11.5" ry="2.7" fill="#774324"/>
+<path d="M58 60L29 56" stroke="#b8babb" stroke-width="5"/>
+<path d="M40 58l-22-2" stroke="${black}" stroke-linecap="round" stroke-width="8"/>
+<path d="M40 56l-22-2" stroke="#515356" stroke-linecap="round" stroke-width="1.4"/>
+<path d="M31 30Q31 24 36 22L53 16H99Q104 16 104 23V46L85 56 31 52Z" fill="${finish}"/>
+<path d="M31 30Q31 24 36 22L53 16H99Q104 16 104 23L85 32Z" fill="${dark?'#565a5e':top}"/>
+<path d="M40 23L54 18H98L84 25Z" fill="${dark?'#313438':'#999d9f'}"/>
+<path d="M85 31L104 22V46L85 56Z" fill="${dark?'#181a1e':'#929698'}"/>
+<path d="M31 29L85 32V56L31 52Z" fill="${finish}"/>
+<path d="M32 29L85 32" stroke="#fff" opacity=".46"/>
+<circle cx="59" cy="41" r="9.5" fill="${metal}" stroke="#58595a"/>
+<circle cx="59" cy="41" r="7" fill="#fbf4e7" stroke="#222"/>
+<path d="M54 41a5 5 0 0 1 10 0" fill="none" stroke="#9e9a91" stroke-dasharray="1"/>
+<path d="M59 42l-3-5" stroke="#c54a2b" stroke-width="1.6"/>
+<circle cx="42" cy="40" r="4.8" fill="${black}" stroke="#a5a6a9"/>
+<circle cx="76" cy="42" r="4.8" fill="${black}" stroke="#a5a6a9"/>
+<path d="M91 48v20q0 5 5 8l2 6" stroke="#444" stroke-width="4.5" fill="none"/>
+<path d="M90 48v20q0 5 5 8l2 6" stroke="#e3e4e4" stroke-width="2" fill="none"/>
+`
+else if(o.id==='R102')shape=`<ellipse cx="64" cy="96" rx="29" ry="8" fill="${black}"/><path d="M64 96L86 53 56 26" fill="none" stroke="#424449" stroke-width="6"/><circle cx="86" cy="53" r="6" fill="${metal}"/><path d="M24 42Q48 0 65 43L70 57Z" fill="#eaa437"/><ellipse cx="47" cy="50" rx="24" ry="6" transform="rotate(17 47 50)" fill="#fff5d5"/>`
+else shape=`<rect x="33" y="18" width="60" height="86" rx="11" fill="${ivory}" stroke="#b6b6b2"/><rect x="41" y="23" width="44" height="9" rx="4" fill="${black}"/><circle cx="62" cy="48" r="6" fill="#37393e"/><path d="M44 80H81M44 84H81M44 88H81" stroke="#949697" stroke-width="2"/>`
+return `<div class="art"><svg class="device" viewBox="0 0 124 124" aria-hidden="true"><defs>
+${gradient('metal',['8c8e91','e2e3e3','fbfcfc','c1c4c6','a6a8ab','e3e5e6'])}
+${gradient('black',['141618','44474b','292d31','131517','262a2e'])}
+${gradient('ivory',['d9d9d7','ffffff','f7f7f6','e6e6e4','c4c4c0'])}
+${gradient('top',['f7f8f8','b9babb'],true)}
+<radialGradient id="${id}shadow"><stop stop-opacity=".24"/><stop offset="1" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="63" cy="100" rx="54" ry="11" fill="url(#${id}shadow)"/>${shape}</svg></div>`
+}
+
+const search=$('#search'),dialog=$('dialog'),paid=$('[data-qa=paid]'),submit=$('[data-qa=submit]')
+let active=null,timer
+const price=o=>'<span class="amount"><small>¥</small>'+o.due+'</span>'
+const identity=o=>`<div><div class="title"><h3>${o.item}</h3><span class="tag ${o.status==='维修中'?'repair':o.status==='已取'?'done':''}">${o.status}</span></div><div class="meta"><span>${o.name}</span><span>尾号 ${o.phone}</span><span>${o.id}</span></div></div>`
+function render(){
+ const q=search.value
+ const found=orders.filter(o=>o.phone.endsWith(q))
+ $('#clear').hidden=!q
+ $('#heading').textContent=q?'查找结果':'全部工单'
+ $('#summary').textContent='共 '+found.length+' 件设备'
+ $('#list').innerHTML=found.map(o=>`
+ <article class="ticket">${art(o)}
+ <div class="info">${identity(o)}</div>
+ <div class="note ${o.id==='R103'&&o.status==='待取'?'alert':''}">${icon(o.id==='R103'&&o.status==='待取'?'bell':'note',18)}${o.note}</div>
+ <div class="stub">
+ <div class="money">待收 ${price(o)}</div>
+ ${o.status==='待取'?`<button class="act" data-open="${o.id}" aria-label="办理交接 ${o.id} ${o.item}">办理交接 ${icon('arrow',18)}</button>`:`<div class="blocked">${icon('lock',16)}${o.status==='已取'?'已完成交接':'暂不可交接'}</div>`}
+ </div>
+ </article>`).join('')||'<div class="empty"><h3>未找到匹配的工单</h3><p>请核对手机尾号后重试</p><button id="all">查看全部工单</button></div>'
+}
+function clear(){search.value='';render();search.focus()}
+$('#clear').onclick=clear
+search.oninput=()=>{search.value=search.value.replace(/[^0-9]/g,'').slice(0,4);render()}
+$('form').onsubmit=e=>{e.preventDefault();render();search.blur()}
+$('#list').onclick=e=>{
+ if(e.target.closest('#all'))return clear()
+ const trigger=e.target.closest('[data-open]')
+ if(trigger)openOrder(trigger.dataset.open)
+}
+const accessories='<svg class="accessories" aria-hidden="true" viewBox="0 0 88 52"><defs><linearGradient id="rim"><stop stop-color="#9ea0a0"/><stop offset=".3" stop-color="#fdfcf9"/><stop offset="1" stop-color="#8c9093"/></linearGradient></defs><ellipse cx="46" cy="38" rx="39" ry="8" fill="#654300" opacity=".13"/><path d="M19 25L58 15 85 23 83 34 48 45 20 36Z" fill="#292c30"/><path d="M19 25L57 14 85 23 47 35Z" fill="url(#rim)" stroke="#717278"/><path d="M31 25L57 17m-20 10 26-8m-20 10 26-8m-20 10 26-8" stroke="#424347" stroke-width="2"/><path d="M19 25L47 35 48 45 20 36Z" fill="#53575a"/><path d="M3 15L7 31Q20 38 32 31L36 15Z" fill="url(#rim)" stroke="#808080"/><ellipse cx="19.5" cy="15" rx="17.5" ry="6.5" fill="#f7f7f7" stroke="#808080"/><ellipse cx="19.5" cy="15" rx="14" ry="4.8" fill="#64676a"/><ellipse cx="19.5" cy="17" rx="11" ry="2.5" fill="#a5a6a7"/><path d="M11 16h17m-17 2h17" stroke="#636566" stroke-dasharray="1 1"/></svg>'
+function openOrder(id){
+ const o=orders.find(o=>o.id===id)
+ if(!o||o.status!=='待取'||dialog.open)return
+ active=o;paid.checked=false;submit.disabled=!!o.due
+ $('#notice').textContent=''
+ $('#details').innerHTML=`<div class="item">${art(o)}${identity(o)}</div>
+ <div class="reminder">${icon(o.id==='R103'?'bell':'note',20)}<div>${o.id==='R103'?'<b>交付提醒</b>请提醒顾客带走<strong>滤网</strong>和<strong>接水盘</strong>':o.note}</div>${o.id==='R103'?accessories:''}</div>
+ <div class="sum"><b>待收金额</b>${price(o)}</div>`
+ $('.check').hidden=!o.due
+ $('.check span').textContent='已确认线下收款 ¥'+o.due
+ dialog.showModal()
+}
+paid.onchange=()=>{submit.disabled=!!active?.due&&!paid.checked}
+function cancel(){active=null;paid.checked=false;dialog.close()}
+$('.cancel').onclick=$('#close').onclick=cancel
+dialog.oncancel=e=>{e.preventDefault();cancel()}
+submit.onclick=()=>{
+ const o=active
+ if(!dialog.open||!o||o.status!=='待取'||(o.due&&!paid.checked))return
+ o.status='已取'
+ o.note=o.due?'已线下收款 ¥'+o.due+'，已交接':'已交接 · '+o.note
+ o.due=0
+ cancel();render()
+ $('#notice').textContent=o.id+' '+o.item+' 已完成交接'
+ clearTimeout(timer)
+ timer=setTimeout(()=>$('#notice').textContent='',3200)
+}
+render()
+if(new URLSearchParams(location.search).get('state')==='confirm')openOrder('R103')
+})()
+</script>
+</html>

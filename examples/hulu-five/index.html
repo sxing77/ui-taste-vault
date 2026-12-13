@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小葫芦 · 五稿盲选</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;padding:20px;max-width:1060px;background:#f8f8f6;color:#232e2c;font:15px/1.6 "Microsoft YaHei",sans-serif}header,nav,.scores,.score{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between}b{font-size:20px}button,a{font:inherit;border:1px solid #dededb;background:#fff;padding:6px 14px;border-radius:9px;cursor:pointer;color:inherit;text-decoration:none}button:hover{border-color:#478270}button.sel{color:white;background:#174c42;border-color:#174c42}img{display:block;width:100%;border-radius:14px;margin:15px 0}small{color:#616863}#pic{display:block;padding:0;border:0;background:none}.scores{justify-content:space-between;margin:12px 0 18px}.score{gap:4px}.score button{padding:4px 10px}.score span{margin-right:6px}table{border-collapse:collapse;width:100%}td,th{text-align:left;border-bottom:1px solid #ddd;padding:10px 6px}section a{font-size:13px;padding:2px 6px}summary{cursor:pointer}@media(max-width:600px){body{padding:10px}nav{gap:5px}button{padding:6px 10px}}</style>
+<header><b>小葫芦　/　五稿盲选</b><nav id="nav"></nav></header>
+<a id="pic" target="_blank"><img id="shot" alt="窗口效果图"></a>
+<small>按 ← → 切换，点击图片查看原图。每项 1 至 5 分，5 分最高。评分仅在本页暂存。</small>
+<div class="scores" id="scores"></div>
+<header><button id="reveal">揭晓方法与得分</button><small id="status"></small></header>
+<section id="result" hidden><h3>方法对照</h3><table><thead><tr><th>图</th><th>方法</th><th>三项合计</th></tr></thead><tbody id="rows"></tbody></table>
+<p>A 为同一需求下的自由设计。B 依据现有项目源码中的品牌、晨光颜色和分段导航重新布局。C 参考 <a href="https://www.alfredapp.com/">Alfred</a> 和 <a href="https://manual.raycast.com/ai/quick-ai">Raycast Quick AI</a> 的快速提问思路，突出输入。D 使用 Fluent UI React 的 TabList、Tab、Button，配项目原有标识。五版共用 Lucide 图标。</p>
+<p>E 以第二轮小葫芦概念图为参考，复查后将输入提前、标签移到下面，收敛橙色强调。由同一模型复查，独立评审留给本页盲选。<a href="E-before.png" target="_blank">查看 E 初稿</a></p>
+<p>五版都是静态图。单次偏好不能证明哪种方法更好。可让没看过方法表的人另开页面独立评分，再用长回复和窄窗复测。</p></section>
+<script>
+const order='DEBCA',labels=['第一眼喜欢','提问入口清晰','像轻量桌面工具'],methods={A:'自主设计',B:'现有项目改稿',C:'同类工具参考',D:'成熟组件组合',E:'参考稿复查迭代'},votes=Array.from(order,()=>[0,0,0]);let cur=0
+function draw(){let id='0'+(cur+1);pic.href=shot.src=id+'.png';shot.alt='小葫芦 '+id;nav.innerHTML=Array.from(order,(_,i)=>'<button class="'+(i===cur?'sel':'')+'" onclick="go('+i+')">0'+(i+1)+'</button>').join('');scores.innerHTML=labels.map((l,j)=>'<div class="score"><span>'+l+'</span>'+[1,2,3,4,5].map(k=>'<button class="'+(votes[cur][j]===k?'sel':'')+'" onclick="votes[cur]['+j+']='+k+';draw()">'+k+'</button>').join('')+'</div>').join('');document.getElementById('status').textContent='已评完 '+votes.filter(v=>v.every(Boolean)).length+' / 5';rows.innerHTML=Array.from(order,(m,i)=>'<tr><td>0'+(i+1)+'</td><td>'+m+'　'+methods[m]+'</td><td>'+(votes[i].every(Boolean)?votes[i].reduce((a,b)=>a+b):'—')+'</td></tr>').join('')}
+function go(i){cur=(i+5)%5;draw()}onkeydown=e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)};reveal.onclick=()=>{result.hidden=!result.hidden;reveal.textContent=result.hidden?'揭晓方法与得分':'隐藏方法';if(!result.hidden)result.scrollIntoView()};draw()
+</script></html>
